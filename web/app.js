@@ -124,7 +124,20 @@ prefersDark.addEventListener("change", paintTheme);
    that a given instance keeps the same family forever. The masthead redraws
    itself each time a pack is opened: a family from the set, then weight and
    slant rolled independently on top, so bold italic turns up at the product
-   of the two rates rather than needing a case of its own. */
+   of the two rates rather than needing a case of its own.
+
+   Here every *character* is its own text instance. Each one gets a <span> with
+   exactly one f-* class, so the rule holds as written -- it is the instances
+   that got smaller, not the rule that bent. Three things this has to respect:
+
+     - Words stay whole. Bare per-character spans let the browser break a line
+       between any two letters, so each word is wrapped in a nowrap span and
+       the spaces between them are left as real text nodes to break at.
+     - The accessible name is set once on the <h1>. A screen reader walking 38
+       one-character elements would spell the title out letter by letter.
+     - No family twice in a row. Adjacent matches read as an accident rather
+       than a choice, and excluding the previous pick is also what guarantees
+       a reroll is always visible, the way the whole-title roll used to. */
 
 const TITLE_FAMILIES = [
 	"f-arial",
@@ -144,16 +157,42 @@ const TITLE_FAMILIES = [
 const TITLE_BOLD_CHANCE = 0.25;
 const TITLE_ITALIC_CHANCE = 0.1;
 
-function rerollTitleFont() {
-	// Draw from the others, so a reroll always shows as a change of family.
-	const current = TITLE_FAMILIES.find((f) => el.kicker.classList.contains(f));
-	const choices = TITLE_FAMILIES.filter((f) => f !== current);
-	const family = choices[Math.floor(Math.random() * choices.length)];
+/* Captured before the first reroll replaces the markup with spans, so it stays
+   the one source of the string -- index.html still owns the wording. */
+const TITLE_TEXT = el.kicker.textContent.trim();
+el.kicker.setAttribute("aria-label", TITLE_TEXT);
 
-	el.kicker.classList.remove(...TITLE_FAMILIES, "is-bold", "is-italic");
-	el.kicker.classList.add(family);
-	if (Math.random() < TITLE_BOLD_CHANCE) el.kicker.classList.add("is-bold");
-	if (Math.random() < TITLE_ITALIC_CHANCE) el.kicker.classList.add("is-italic");
+function rerollTitleFont() {
+	const frag = document.createDocumentFragment();
+	let previous = null;
+
+	TITLE_TEXT.split(" ").forEach((word, index) => {
+		// Real spaces between the word spans, so lines still break here -- and
+		// only here. They render in the <h1>'s own face, which is why the
+		// markup keeps its f-* class: word spacing stays even across a roll.
+		if (index) frag.append(" ");
+
+		const wordSpan = document.createElement("span");
+		wordSpan.className = "word";
+
+		for (const char of word) {
+			const choices = TITLE_FAMILIES.filter((f) => f !== previous);
+			previous = choices[Math.floor(Math.random() * choices.length)];
+
+			const span = document.createElement("span");
+			span.className = `ch ${previous}`;
+			// Rolled per character, like the family -- the ransom-note look is
+			// the point. Drop these two lines to weight the whole title at once.
+			if (Math.random() < TITLE_BOLD_CHANCE) span.classList.add("is-bold");
+			if (Math.random() < TITLE_ITALIC_CHANCE) span.classList.add("is-italic");
+			span.textContent = char;
+			wordSpan.append(span);
+		}
+
+		frag.append(wordSpan);
+	});
+
+	el.kicker.replaceChildren(frag);
 }
 
 /* ----------------------------------------------------------------------- */

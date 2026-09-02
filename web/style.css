@@ -276,13 +276,21 @@
 	font-weight: 400;
 }
 
+/* The masthead rolls a family per character, each one an .f-* class on its own
+   span. Words are held together so a line can only break at a space -- without
+   this the browser treats every character as its own break opportunity and the
+   title wraps mid-word. */
+.kicker .word {
+	white-space: nowrap;
+}
+
 /* Weight and slant are rolled separately from the family, so they have to beat
-   the font-weight the .f-* classes set. Scoped to the masthead, which is the
-   only place anything is rolled. */
-.kicker.is-bold {
+   the font-weight the .f-* classes set -- hence two classes deep. Scoped to the
+   masthead, which is the only place anything is rolled. */
+.kicker .ch.is-bold {
 	font-weight: 700;
 }
-.kicker.is-italic {
+.kicker .ch.is-italic {
 	font-style: italic;
 }
 

@@ -95,6 +95,25 @@ utility classes in `style.css` are the only way a font is applied, so no single
 text instance can mix two. The pack itself is drawn in HTML and CSS rather than
 being an image asset, so it stays crisp at any size.
 
+**The masthead.** The title re-sets itself every time a pack is opened, and it
+draws from a wider set than the rest of the page — the six above plus Comic
+Sans, Courier, Impact, Trebuchet, Verdana and Papyrus. Each *character* is
+rolled separately: its own `<span>`, its own single `f-*` class, plus weight
+(25%) and slant (10%) rolled independently on top. The one-family-per-instance
+rule holds exactly as written — it is the instances that got smaller, not the
+rule that bent. Three details keep it from breaking things:
+
+- No family lands twice in a row. Adjacent matches read as an accident rather
+  than a choice, and it is also what guarantees a reroll is always visible.
+- Each word is wrapped in a `white-space: nowrap` span. Bare per-character
+  spans give the browser a break opportunity between every letter, and the
+  title wraps mid-word.
+- The `<h1>` carries an `aria-label`, because a screen reader walking 32
+  one-character elements would spell the title out letter by letter.
+
+`line-height` is pinned on the kicker rather than left to `normal`, so the
+header keeps a fixed line box no matter which metrics the roll drags in.
+
 **Light and dark.** The switch in the masthead writes `data-theme` on `<html>`
 and remembers the choice in `localStorage`; with nothing stored the OS
 preference decides. Light is the base palette in `:root` and dark is the
