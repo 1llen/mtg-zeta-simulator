@@ -54,42 +54,12 @@
 <main>
   <!-- ============ STAGE 1: the unopened pack ============ -->
   <section class="stage" id="stage">
+    <!-- The official pack shot, rendered to web/pack.webp from pack_art.png by
+         build_pack_art. The button carries the accessible name, so the image
+         itself takes an empty alt rather than restating it. -->
     <button class="pack" id="pack" aria-label="Open a Zeta Booster">
-      <span class="pack-paper" aria-hidden="true"></span>
-      <svg class="pack-ellipse" viewBox="0 0 340 560" preserveAspectRatio="none" aria-hidden="true">
-        <ellipse cx="170" cy="280" rx="168" ry="278" />
-      </svg>
-
-      <span class="pack-hole tl" aria-hidden="true"></span>
-      <span class="pack-hole tr" aria-hidden="true"></span>
-
-      <span class="pack-top f-cambria-b">Visit the Shores of Imagination</span>
-      <span class="pack-age f-helvetica-b">13+</span>
-
-      <span class="pack-body">
-        <!-- The whole logo lockup is a single text instance, so it stays in
-             one family (Times) throughout. -->
-        <span class="wotc f-times-b" aria-hidden="true">
-          <span class="wotc-l1">Wizards</span>
-          <span class="wotc-l2"><i>of the</i></span>
-          <span class="wotc-l3">Coast</span>
-          <span class="wotc-echo">Coast</span>
-        </span>
-
-        <span class="collab f-arial-b">Secret Lair <em class="f-garamond">&times;</em> !!!MSCHF</span>
-
-        <span class="pips" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i>
-        </span>
-
-        <span class="tradable f-garamond">Tradable Game Cards</span>
-        <span class="settitle f-times-b">The Zeta Set</span>
-        <span class="mschf-box f-helvetica-b">MSC<br>!!!HF</span>
-      </span>
-
-      <span class="pack-foot f-opensans-b">
-        <i class="dot" aria-hidden="true"></i>Secret Lair x MSCHF<i class="dot" aria-hidden="true"></i>
-      </span>
+      <img class="pack-art" src="pack.webp" alt="" width="800" height="1313"
+           draggable="false" decoding="async" fetchpriority="high">
     </button>
 
     <p class="pack-hint f-opensans">click to open</p>

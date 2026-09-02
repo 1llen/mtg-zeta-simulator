@@ -261,10 +261,6 @@
 	font-family: var(--f-opensans);
 	font-weight: 400;
 }
-.f-opensans-b {
-	font-family: var(--f-opensans);
-	font-weight: 700;
-}
 .f-garamond {
 	font-family: var(--f-garamond);
 	font-weight: 400;
@@ -426,13 +422,6 @@ body {
 	max-width: calc(100% - 2 * (var(--switch-w) + 1.2rem));
 }
 
-.pack-foot .dot {
-	width: 11px;
-	height: 11px;
-	border-radius: 50%;
-	flex: none;
-	display: inline-block;
-}
 
 /* --- light / dark switch ------------------------------------------------
    Sits where the age rating used to. The knob slides between a sun and a
@@ -548,12 +537,16 @@ main > .reveal {
 	position: relative;
 	display: block;
 	width: min(366px, 80vw);
-	aspect-ratio: 340 / 560;
+	/* The master's own proportions, not the drawn pack's old 340/560. Sharing
+     the ratio with the image means the box is the right shape before the art
+     has loaded, so nothing reflows when it arrives. */
+	aspect-ratio: 1044 / 1713;
 	padding: 0;
 	border: none;
 	border-radius: 3px;
 	cursor: pointer;
-	color: var(--pack-line);
+	/* Stands in for the art while it loads, and fills the hairline of alpha
+     along the top edge once it has. */
 	background: var(--pack-stock);
 	box-shadow: var(--pack-shadow);
 	transform-origin: 50% 60%;
@@ -561,209 +554,23 @@ main > .reveal {
 		transform 420ms cubic-bezier(0.2, 0.9, 0.25, 1.06),
 		box-shadow 420ms ease;
 	overflow: hidden;
-	isolation: isolate;
 }
 
-/* Paper stock: fibre + speckle, multiplied into the stock colour. */
-.pack-paper {
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	background-image: var(--fibre), var(--grain);
-	background-size:
-		420px 420px,
-		260px 260px;
-	opacity: 0.3;
-	mix-blend-mode: multiply;
-	pointer-events: none;
-}
-
-.pack-ellipse {
-	position: absolute;
-	z-index: 1;
-	inset: 6% 5% 5%;
-	fill: none;
-	stroke: var(--pack-line);
-	stroke-width: 1.7;
-	vector-effect: non-scaling-stroke;
-}
-
-.pack-hole {
-	position: absolute;
-	z-index: 2;
-	top: 3.6%;
-	width: 11px;
-	height: 11px;
-	border-radius: 50%;
-	background: var(--pack-line);
-}
-.pack-hole.tl {
-	left: 6%;
-}
-.pack-hole.tr {
-	right: 6%;
-}
-
-.pack-top {
-	position: absolute;
-	z-index: 2;
-	top: 2.6%;
-	left: 50%;
-	transform: translateX(-50%);
-	font-size: 0.68rem;
-	white-space: nowrap;
-}
-
-.pack-age {
-	position: absolute;
-	z-index: 2;
-	top: 2.4%;
-	right: 4.5%;
-	display: grid;
-	place-items: center;
-	width: 26px;
-	height: 26px;
-	border-radius: 50%;
-	background: var(--pack-line);
-	color: var(--pack-stock);
-	font-size: 0.6rem;
-}
-
-.pack-body {
-	position: absolute;
-	z-index: 2;
-	inset: 8.5% 10% 7.5%;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: space-between;
-	text-align: center;
-}
-
-/* Wizards of the Coast, stacked, with the photocopy's mirrored under-echo. */
-.wotc {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	padding-top: 0.5rem;
-	font-variant: small-caps;
-	letter-spacing: -0.01em;
-}
-
-.wotc-l1,
-.wotc-l3,
-.wotc-echo {
-	font-size: 2.05rem;
-	line-height: 0.86;
-}
-.wotc-l2 {
-	font-size: 0.92rem;
-	line-height: 1;
-	margin: 0.04em 0 0.02em;
-}
-.wotc-l2 i {
-	font-style: italic;
-}
-
-.wotc-echo {
-	position: absolute;
-	left: 50%;
-	bottom: 0;
-	transform: translate(-50%, 84%) scaleY(-1);
-	opacity: 0.42;
-	pointer-events: none;
-}
-
-.collab {
-	display: block;
-	margin-top: 1.15rem;
-	font-size: 1.02rem;
-	letter-spacing: -0.01em;
-	font-variant: small-caps;
-}
-
-.collab em {
-	font-style: normal;
-	padding: 0 0.18em;
-}
-
-.pips {
-	display: grid;
-	grid-template-columns: repeat(3, 14px);
-	gap: 9px 12px;
-	justify-content: center;
-}
-
-.pips i {
-	width: 14px;
-	height: 14px;
-	border: 1.5px solid var(--pack-line);
-	border-radius: 50%;
-}
-.pips i:nth-child(1) {
-	grid-column: 2;
-}
-.pips i:nth-child(2) {
-	grid-column: 1;
-}
-.pips i:nth-child(3) {
-	grid-column: 3;
-}
-.pips i:nth-child(4) {
-	grid-column: 1;
-}
-.pips i:nth-child(5) {
-	grid-column: 3;
-}
-
-.tradable {
-	font-size: 1.4rem;
-	letter-spacing: 0.01em;
-}
-
-.settitle {
+/* The artwork is the pack now -- the lockup, the holes and the paper texture
+   that used to be built out of elements here are all part of the image. It is
+   ~99% opaque with square corners, so the shadow above still traces the right
+   silhouette and does not need to become a drop-shadow filter. */
+.pack-art {
 	display: block;
 	width: 100%;
-	margin-top: 0.4rem;
-	padding: 0.14em 0.3em;
-	background: var(--pack-line);
-	color: var(--pack-stock);
-	font-size: 1.78rem;
-	letter-spacing: 0.02em;
-	font-variant: small-caps;
+	height: 100%;
+	object-fit: cover;
+	/* A button's child would otherwise start a native image drag on mousedown,
+     which eats the click that opens the pack. */
+	user-select: none;
+	-webkit-user-drag: none;
 }
 
-.mschf-box {
-	margin-top: 0.85rem;
-	padding: 0.26em 0.52em;
-	border: 1.7px solid var(--pack-line);
-	border-radius: 5px;
-	font-size: 0.8rem;
-	line-height: 1.02;
-	letter-spacing: 0.02em;
-}
-
-.pack-foot {
-	position: absolute;
-	z-index: 2;
-	bottom: 2.2%;
-	left: 50%;
-	transform: translateX(-50%);
-	display: flex;
-	align-items: center;
-	gap: 0.85rem;
-	width: 88%;
-	justify-content: space-between;
-	font-size: 0.72rem;
-	text-transform: uppercase;
-	letter-spacing: 0.01em;
-	white-space: nowrap;
-}
-
-.pack-foot .dot {
-	background: var(--pack-line);
-}
 
 .pack-hint {
 	margin: 0;

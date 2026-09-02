@@ -9,8 +9,21 @@ RAW_DIR = DATA_DIR / "raw"
 IMAGE_DIR = ROOT / "images"
 WEB_DIR = ROOT / "web"
 DIST_DIR = ROOT / "dist"
+DOCS_DIR = ROOT / "docs"
 
 CARDS_JSON = DATA_DIR / "cards.json"
+
+# The official pack shot, and the web-sized copy build_pack_art renders from it.
+# The master stays out of web/ because nothing serves it: at 1044x1713 and 1.9 MB
+# it is far more than the page ever paints.
+PACK_ART_PNG = ROOT / "pack_art.png"
+PACK_ART_WEBP = WEB_DIR / "pack.webp"
+
+# The pack renders at 366 CSS px, so 800 covers a 2x display with room to spare.
+# Quality is a step above the card art's 70: the artwork is a photocopy, all
+# fine grain and hard edges, and that is exactly what a low setting smears.
+PACK_ART_WIDTH = 800
+PACK_ART_QUALITY = 82
 
 # --- Sources -----------------------------------------------------------------
 
@@ -133,3 +146,9 @@ PACK_SLOTS = [
 ]
 
 PACK_SIZE = sum(slot["count"] for slot in PACK_SLOTS)
+
+# What one Zeta Booster costs. Nothing scrapes this -- it is not in the card
+# data and there is no Zeta-scoped listing to read it off -- so it lives here
+# as a stated input rather than a derived one. Anything that puts a price on
+# opening packs reads it from here.
+PACK_PRICE_USD = 19.92

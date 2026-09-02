@@ -13,6 +13,8 @@ and the shape of the outcome distribution.
 - [x] Light / dark theme
 - [x] Run from local images or straight from Scryfall
 - [x] Bundle the whole thing into one shippable HTML file
+- [x] Expected value: exact per slot, simulated for the distribution
+- [x] Chart plates for the README, rendered light and dark
 
 ## Setup
 
@@ -31,12 +33,21 @@ python -m mtg_zeta.build_database [--refresh]
 # Download the 363 card images into images/<treatment>/  (optional -- see below)
 python -m mtg_zeta.download_images [--size png] [--treatment negative] [--force]
 
+# Re-render web/pack.webp from pack_art.png (only after replacing the master)
+python -m mtg_zeta.build_pack_art [--width 800] [--quality 82] [--force]
+
 # Open the simulator
 python -m mtg_zeta.serve [--port 8000] [--images local|scryfall] [--no-browser]
 
 # Flatten it into one self-contained HTML file
 python -m mtg_zeta.build_site [--images scryfall|embedded|sidecar|local]
                               [--target standalone|artifact]
+
+# Work out what a pack is worth -> data/ev.json, and a summary on stdout
+python -m mtg_zeta.analyze_ev [--packs 500000] [--seed N]
+
+# Draw the charts from it -> docs/charts/<theme>/
+python -m mtg_zeta.plot_ev [--theme light|dark|both] [--format png|svg|both]
 ```
 
 `build_database` and `download_images` are safe to re-run: sources are cached
@@ -92,8 +103,26 @@ Hard edges, crumpled stock, and a deliberately clashing typeface per text
 instance drawn from Arial, Cambria, Helvetica, Times New Roman, Open Sans and
 Garamond in regular and bold. Each element uses exactly one family; the `f-*`
 utility classes in `style.css` are the only way a font is applied, so no single
-text instance can mix two. The pack itself is drawn in HTML and CSS rather than
-being an image asset, so it stays crisp at any size.
+text instance can mix two.
+
+**The pack.** The unopened pack is the official Secret Lair x MSCHF product
+shot. `pack_art.png` is the master at 1044 × 1713 and 1.9 MB; `build_pack_art`
+renders the copy the page loads, `web/pack.webp` at 800 px and ~80 KB — the
+pack paints at 366 CSS px, so that covers a 2× display with room to spare.
+Quality is set above the card art's, because the artwork is a photocopy and its
+grain is the first thing a low setting smears away.
+
+The `<img>` is the whole pack; it used to be a lockup built from about 200
+lines of elements and CSS, all of which is now in the picture. Two details:
+`.pack` carries the master's own `1044 / 1713` aspect ratio, so the box is the
+right shape before the art arrives and nothing reflows when it does; and the
+image is ~99% opaque with square corners, so the existing `box-shadow` still
+traces the right silhouette and does not have to become a `drop-shadow` filter.
+
+`build_site` inlines the artwork as a data URI in every bundle rather than
+shipping it alongside. An artifact host serves no sibling files at all, and
+even the sidecar build is better off without a round trip for the one image on
+the opening screen.
 
 **The masthead.** The title re-sets itself every time a pack is opened, and it
 draws from a wider set than the rest of the page — 18 families: the six above
@@ -232,13 +261,21 @@ mtg_zeta/
   parsers.py          one parser per HTML source page
   build_database.py   join + validate -> data/cards.json
   download_images.py  resumable image downloader -> images/<treatment>/
+  build_pack_art.py   pack_art.png -> web/pack.webp
   serve.py            local server for the simulator
   build_site.py       flatten web/ into one shippable page -> dist/
+  analyze_ev.py       expected value + pack distribution -> data/ev.json
+  plot_ev.py          the chart plates -> docs/charts/<theme>/
 web/
   index.html          the simulator
   style.css           themes, the paper, the font system, the animations
   app.js              pack simulation, rendering, image source, theme switch
+  pack.webp           the pack shot, rendered from the master below
 data/cards.json       the card database
+pack_art.png          official pack shot, the master build_pack_art reads
+data/ev.json          every number the charts are drawn from
+docs/charts/light/    the plates, warm stock
+docs/charts/dark/     the same plates, negative
 dist/                 build_site output (gitignored)
   site/               --images sidecar: index.html + images/, ready to upload
 images/standard/      121 x 744x1040 RGBA PNG
@@ -294,22 +331,156 @@ Caveats:
 - The set is non-foil only (`nonfoil_only: true` on Scryfall), which is why the
   non-foil tier is the comparable.
 
-## Snapshot
+## Expected value
 
-Scraped 2026-09-01, all 121 cards priced, market basis — what the simulator
-shows:
+`analyze_ev` answers two different questions with two different methods, and
+`plot_ev` draws the result. Everything below is at market prices, non-foil,
+scraped 2026-09-01.
 
-| Rarity | n | Median | Mean | Max |
-| --- | --- | --- | --- | --- |
-| Common | 52 | $0.30 | $0.75 | $5.17 (Gut Shot) |
-| Uncommon | 39 | $1.18 | $2.57 | $11.04 (Clown Car) |
-| Rare | 20 | $9.79 | $14.09 | $50.51 (Mycosynth Golem) |
-| Mythic | 10 | $29.66 | $44.53 | $153.54 (Chrome Mox) |
+**The mean is exact.** Each slot contributes its count times the
+rarity-weighted mean of the pools it draws from, and the pack is the sum of its
+slots. The no-duplicates rule does not disturb this: rejection sampling leaves
+every card in a pool equally likely to fill a given slot, so the marginal stays
+uniform and linearity of expectation carries the rest. No sampling error, no
+seed.
 
-A naive mean-based expected value per pack is about **$32.50**, of which $21.70
-is the rare/mythic slot alone. Mean is a poor summary of a distribution this
-skewed — the point of the simulator is to show the median and the tails instead.
+**Everything else is simulated** — 500,000 packs dealt through the same
+procedure `app.js` runs, so the distribution below is the shipped simulator's.
 
-On the cheapest-listing basis the same figures come out at $25.90 a pack
-($18.70 from the rare slot). The gap is almost entirely the commons, which the
-low tier prices at a $0.01 median against $0.30 at market.
+### A pack is worth $32.50 and most packs are not
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/pack-value-distribution.png">
+  <img alt="Histogram of 500,000 simulated pack values, with the median at $24.76 and the mean at $32.50" src="docs/charts/light/pack-value-distribution.png">
+</picture>
+
+| | |
+| --- | --- |
+| Expected value | **$32.50** (exact) |
+| Median pack | $24.76 |
+| Middle half | $16.26 to $38.77 |
+| Below the mean | 66% of packs |
+| Top 1% | $165.20 and up |
+| Best of 500,000 | $227.44 |
+
+The distribution is lumpy rather than smooth because it is really a mixture
+over *which* rare or mythic the pack opened. The bar on the right collects
+every pack worth $150 or more: 2.76% of them, which is almost exactly the
+2.75% chance of pulling one named mythic. Above $100 the question stops being
+"how did the pack do" and becomes "did you hit Chrome Mox".
+
+### Where the money is
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/value-by-slot.png">
+  <img alt="Bar chart of each pack slot's contribution: the rare/mythic slot is $21.70 of $32.50" src="docs/charts/light/value-by-slot.png">
+</picture>
+
+Six of the seven cards carry a third of the value between them. The wildcard is
+a rare or better only 10% of the time, so most of the time it is a fourth
+common.
+
+| Slot | Cards | EV | Share |
+| --- | --- | --- | --- |
+| Common | 3 | $2.26 | 7% |
+| Uncommon | 2 | $5.14 | 16% |
+| Rare / mythic | 1 | $21.70 | 67% |
+| Wildcard | 1 | $3.39 | 10% |
+
+### The odds you get your money back
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/break-even-odds.png">
+  <img alt="Curve of the share of packs worth at least a given amount, falling from 100% to under 5% by $75" src="docs/charts/light/break-even-odds.png">
+</picture>
+
+No Zeta-scoped price has appeared yet, so read this against whatever a pack
+actually costs. 63% of packs clear $20, 34% clear the $32.50 mean, 16% clear
+$50. Past $75 the curve flattens hard, because nearly every pack above $100 is
+the same pack.
+
+### The pools
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/price-by-rarity.png">
+  <img alt="Every one of the 121 cards plotted by price on a log scale, one row per rarity" src="docs/charts/light/price-by-rarity.png">
+</picture>
+
+| Rarity | n | Median | Mean | Max | One named card is in |
+| --- | --- | --- | --- | --- | --- |
+| Common | 52 | $0.30 | $0.75 | $5.17 (Gut Shot) | 6.92% of packs |
+| Uncommon | 39 | $1.18 | $2.57 | $11.04 (Clown Car) | 5.90% |
+| Rare | 20 | $9.79 | $14.09 | $50.51 (Mycosynth Golem) | 4.12% |
+| Mythic | 10 | $29.66 | $44.53 | $153.54 (Chrome Mox) | 2.75% |
+
+The pools overlap — the best common beats a third of the uncommons, and the
+cheapest mythic is worth less than the best rare — and every one of them is
+dragged right by its own top card.
+
+That last column is the surprise. In a 121-card set the pools are small enough
+that a named mythic is only 2.5x rarer per pack than a named common. The
+rarity gap that matters here is price, not scarcity: mythics cost 59x the
+average common.
+
+### Eleven cards carry half the value
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/top-contributors.png">
+  <img alt="The twelve cards contributing the most expected value per pack, led by Chrome Mox at $4.22" src="docs/charts/light/top-contributors.png">
+</picture>
+
+Price times pull rate is the dollars per pack a card is personally responsible
+for. Chrome Mox alone is 13% of the pack's expected value; the top ten are 49%;
+11 of the 121 cards carry half of it. Gini across the set's expected
+contribution is 0.71.
+
+### Other readings
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/value-by-colour.png">
+  <img alt="Bar chart of expected value by colour: colorless is $18.17 of $32.50" src="docs/charts/light/value-by-colour.png">
+</picture>
+
+**The value is colourless.** Artifacts and lands are 28 of the 121 cards and
+56% of the expected value — more than every coloured card in the set put
+together.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/bulk-floor.png">
+  <img alt="Pack EV recomputed with cheap cards written off: $22.23 survives a $10 floor" src="docs/charts/light/bulk-floor.png">
+</picture>
+
+**None of it is hiding in bulk.** Write off all 100 cards worth under $10 as
+unsellable and $22.23 of the $32.50 still survives. The EV is not an artefact
+of pricing commons at thirty cents.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/packs-to-complete.png">
+  <img alt="Expected packs to complete each rarity: 122 packs for the whole 121-card set" src="docs/charts/light/packs-to-complete.png">
+</picture>
+
+**Collecting it by the pack is the expensive way.** About 122 packs to see all
+121 cards, with the ten mythics the bottleneck at 107 on their own. At $19.92 a
+pack that is $2,433 spent to end up with a set you could have bought outright,
+as singles, for $867 — near enough three times the price. Chasing all 363
+printings — every card in all three treatments — takes about 2,460 packs.
+
+These waits are coupon-collector expectations: each named printing is its own
+Poisson stream at its pull rate, and `E[T]` is the integral of
+`1 - prod(1 - exp(-rate_i * t))`. Poissonising the pack count is an
+approximation, but simulating the 121-card case lands at 121.6 packs against
+the integral's 122.1.
+
+### Caveats
+
+- **Zeta-specific prices do not exist yet.** These are a proxy drawn from other
+  printings of the same cards. See [Pricing](#pricing).
+- **The treatments are priced at a zero premium.** 68% of packs contain at
+  least one negative or colour-banded card and nothing here pays a cent for it,
+  so if those carry a premium the real EV is above $32.50.
+- **Nothing is netted out.** No marketplace fees, no shipping, and no discount
+  for the time it takes to sell 121 different cards one at a time. A realised
+  return is below every figure here.
+- **The bear case.** On the cheapest-listing tier the same pack is worth
+  $25.90, median $17.60. The gap is almost entirely the commons, which the low
+  tier prices at a $0.01 median against $0.30 at market.
