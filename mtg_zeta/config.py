@@ -1,0 +1,135 @@
+"""Shared constants and paths for the Zeta Set pack simulator."""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+DATA_DIR = ROOT / "data"
+RAW_DIR = DATA_DIR / "raw"
+IMAGE_DIR = ROOT / "images"
+WEB_DIR = ROOT / "web"
+DIST_DIR = ROOT / "dist"
+
+CARDS_JSON = DATA_DIR / "cards.json"
+
+# --- Sources -----------------------------------------------------------------
+
+DRAFTSIM_URL = "https://draftsim.com/mtg-spoilers/the-zeta-set/"
+MANAVALUE_URL = "https://www.manavalue.org/secret-lair/the-zeta-set"
+
+SCRYFALL_SET_CODE = "slz"
+SCRYFALL_SEARCH_URL = (
+    "https://api.scryfall.com/cards/search"
+    "?include_extras=true&include_variations=true&order=set"
+    f"&q=e%3A{SCRYFALL_SET_CODE}&unique=prints"
+)
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+# Scryfall serves several renderings of each print. "png" is the largest
+# (745x1040) and the only one with real transparency on the rounded corners.
+SCRYFALL_IMAGE_SIZES = ("small", "normal", "large", "png", "border_crop", "art_crop")
+DEFAULT_IMAGE_SIZE = "png"
+
+# The renderings worth carrying in cards.json. "png" is what download_images
+# pulls for the local copy; the smaller three are what the hosted build links
+# to, so a visitor fetches ~100 KB a card instead of ~500 KB.
+DATABASE_IMAGE_SIZES = ("small", "normal", "large", "png")
+
+# --- Image sources -----------------------------------------------------------
+# The page can draw card art from either the downloaded images/ tree or straight
+# from Scryfall's CDN. Local is the default when running from a checkout; the
+# hosted build flips this so it needs no image files at all.
+
+IMAGE_SOURCES = ("local", "scryfall")
+DEFAULT_IMAGE_SOURCE = "local"
+
+# Which Scryfall rendering the page links to in "scryfall" mode. Cards render at
+# most ~158 CSS px wide, so "normal" (488x680) is already beyond retina.
+REMOTE_IMAGE_SIZE = "normal"
+
+# --- Set composition ---------------------------------------------------------
+
+SET_NAME = "Secret Lair x MSCHF: The Zeta Set"
+SET_SIZE = 121
+
+# Rarity counts published by Wizards. build_database asserts the scraped set
+# matches these, so a source changing shape fails loudly instead of silently
+# skewing every expected-value number downstream.
+RARITY_COUNTS = {"common": 52, "uncommon": 39, "rare": 20, "mythic": 10}
+
+# --- Print treatments --------------------------------------------------------
+# Every card exists in three photocopy treatments, and Scryfall lists all 363
+# prints (121 x 3). Scryfall carries no metadata distinguishing them -- no
+# promo_types, no frame_effects difference -- but the collector numbers fall
+# into three clean blocks of 121, verified against the printed card faces:
+#   #34  Animate Dead -> standard      #155 -> negative      #276 -> banding
+# So treatment is derived from the collector number: (n - 1) // 121.
+#
+# `rate` is the per-card probability of that treatment, per the product page.
+
+TREATMENTS = {
+    "standard": {
+        "rate": 0.85,
+        "block": 0,
+        "label": "Photocopy",
+        "description": "The classic black-and-white photocopy treatment.",
+    },
+    "negative": {
+        "rate": 0.10,
+        "block": 1,
+        "label": "Photocopy Negative",
+        "description": "Inverted colours, for an even more striking look.",
+    },
+    "banding": {
+        "rate": 0.05,
+        "block": 2,
+        "label": "Color Banding",
+        "description": "Jittery cyan/magenta/yellow bands, a temperamental printer.",
+    },
+}
+
+TREATMENT_ORDER = ("standard", "negative", "banding")
+BLOCK_TO_TREATMENT = {t["block"]: name for name, t in TREATMENTS.items()}
+
+TOTAL_PRINTINGS = SET_SIZE * len(TREATMENTS)
+
+
+def treatment_dir(treatment: str) -> Path:
+    """Directory holding the downloaded images for one treatment."""
+    return IMAGE_DIR / treatment
+
+
+def treatment_for_collector_number(number: int) -> str:
+    """Map a 1-based SLZ collector number to its print treatment."""
+    block = (number - 1) // SET_SIZE
+    if block not in BLOCK_TO_TREATMENT:
+        raise ValueError(f"collector number {number} is outside the three SLZ blocks")
+    return BLOCK_TO_TREATMENT[block]
+
+
+# --- Booster composition -----------------------------------------------------
+# Each Zeta Booster is 7 cards. Slots are drawn from the rarity pools below.
+
+# Listed in the order the cards are laid out when a pack is opened.
+PACK_SLOTS = [
+    {"name": "common", "label": "Common", "count": 3, "odds": {"common": 1.0}},
+    {"name": "uncommon", "label": "Uncommon", "count": 2, "odds": {"uncommon": 1.0}},
+    {
+        "name": "rare_slot",
+        "label": "Rare / Mythic",
+        "count": 1,
+        "odds": {"rare": 0.75, "mythic": 0.25},
+    },
+    {
+        "name": "wildcard",
+        "label": "Wildcard",
+        "count": 1,
+        "odds": {"common": 0.60, "uncommon": 0.30, "rare": 0.075, "mythic": 0.025},
+    },
+]
+
+PACK_SIZE = sum(slot["count"] for slot in PACK_SLOTS)

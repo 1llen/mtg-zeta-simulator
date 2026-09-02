@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeta Booster Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* Applied before the first paint so a stored choice never flashes the other
+     theme on reload. app.js owns the switch from here on. */
+  try {
+    var t = localStorage.getItem("zeta-theme");
+    if (t === "light" || t === "dark") {
+      document.documentElement.setAttribute("data-theme", t);
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<!-- Two fixed layers: crumpled stock behind the page, toner speckle over it. -->
+<div class="paper" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="masthead">
+  <!-- The family on this one is rerolled from the f-* set every time a pack
+       is opened, so the masthead never settles into a house style. -->
+  <h1 class="kicker f-times" id="kicker">Magic the Gathering: Zeta Set by MSCHF</h1>
+
+  <!-- role="switch" rather than a checkbox: there is no form here, and the
+       pressed/unpressed reading is exactly what a screen reader should get. -->
+  <button class="theme-switch" id="theme" type="button" role="switch"
+          aria-checked="false" aria-label="Dark mode">
+    <span class="theme-track" aria-hidden="true">
+      <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.4" />
+        <path d="M12 1.6v2.6M12 19.8v2.6M22.4 12h-2.6M4.2 12H1.6
+                 M19.35 4.65l-1.85 1.85M6.5 17.5l-1.85 1.85
+                 M19.35 19.35L17.5 17.5M6.5 6.5L4.65 4.65" />
+      </svg>
+      <svg class="theme-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.5 14.6A8.9 8.9 0 1 1 9.4 3.5a7.2 7.2 0 0 0 11.1 11.1z" />
+      </svg>
+      <span class="theme-knob"></span>
+    </span>
+  </button>
+</header>
+
+<main>
+  <!-- ============ STAGE 1: the unopened pack ============ -->
+  <section class="stage" id="stage">
+    <button class="pack" id="pack" aria-label="Open a Zeta Booster">
+      <span class="pack-paper" aria-hidden="true"></span>
+      <svg class="pack-ellipse" viewBox="0 0 340 560" preserveAspectRatio="none" aria-hidden="true">
+        <ellipse cx="170" cy="280" rx="168" ry="278" />
+      </svg>
+
+      <span class="pack-hole tl" aria-hidden="true"></span>
+      <span class="pack-hole tr" aria-hidden="true"></span>
+
+      <span class="pack-top f-cambria-b">Visit the Shores of Imagination</span>
+      <span class="pack-age f-helvetica-b">13+</span>
+
+      <span class="pack-body">
+        <!-- The whole logo lockup is a single text instance, so it stays in
+             one family (Times) throughout. -->
+        <span class="wotc f-times-b" aria-hidden="true">
+          <span class="wotc-l1">Wizards</span>
+          <span class="wotc-l2"><i>of the</i></span>
+          <span class="wotc-l3">Coast</span>
+          <span class="wotc-echo">Coast</span>
+        </span>
+
+        <span class="collab f-arial-b">Secret Lair <em class="f-garamond">&times;</em> !!!MSCHF</span>
+
+        <span class="pips" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+
+        <span class="tradable f-garamond">Tradable Game Cards</span>
+        <span class="settitle f-times-b">The Zeta Set</span>
+        <span class="mschf-box f-helvetica-b">MSC<br>!!!HF</span>
+      </span>
+
+      <span class="pack-foot f-opensans-b">
+        <i class="dot" aria-hidden="true"></i>Secret Lair x MSCHF<i class="dot" aria-hidden="true"></i>
+      </span>
+    </button>
+
+    <p class="pack-hint f-opensans">click to open</p>
+  </section>
+
+  <!-- ============ STAGE 2: the opened pack ============ -->
+  <section class="reveal" id="reveal" hidden>
+    <div class="row" id="row"></div>
+
+    <div class="ledger" id="ledger">
+      <p class="ledger-total f-cambria-b">
+        <span class="ledger-label f-opensans">Pack value</span>
+        <span class="ledger-value" id="total">$0.00</span>
+      </p>
+      <div class="ledger-actions">
+        <button class="btn f-arial-b" id="again">Open another pack</button>
+        <button class="btn ghost f-garamond-b" id="reset">Back to pack</button>
+      </div>
+      <p class="ledger-run f-cambria" id="run"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon" id="colophon">
+  <p class="f-helvetica" id="status">Loading the set&hellip;</p>
+  <p class="f-garamond" id="odds"></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

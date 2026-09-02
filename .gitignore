@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Cached source HTML and downloaded card art are reproducible; keep them out of git.
+data/raw/
+images/
+
+# Bundled builds are reproducible from the sources above.
+dist/

@@ -1,0 +1,893 @@
+/* =========================================================================
+   The Zeta Set — booster simulator
+   Photocopy zine aesthetic: hard edges, paper stock, and a deliberately
+   clashing typeface per text instance. Light and dark are the same sheet of
+   paper, one of them run through the copier as a negative.
+   ========================================================================= */
+
+/* =========================================================================
+   Tokens
+   Light is the default palette and dark is the override, so a bare :root
+   always carries a complete set -- no colour is only ever defined inside a
+   media query. The switch writes data-theme on <html>; with nothing written,
+   the OS preference decides.
+   ========================================================================= */
+
+:root {
+  /* Every text instance picks exactly one of these. Never two in one element. */
+  --f-arial:     Arial, "Helvetica Neue", sans-serif;
+  --f-helvetica: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --f-cambria:   Cambria, Georgia, "Times New Roman", serif;
+  --f-times:     "Times New Roman", Times, serif;
+  --f-opensans:  "Open Sans", "Segoe UI", sans-serif;
+  --f-garamond:  Garamond, "EB Garamond", "Adobe Garamond Pro", Baskerville, serif;
+
+  /* Only the masthead reaches for these, and only at random. A photocopied
+     zine has no house style; it uses whatever was on the machine. */
+  --f-comic:     "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
+  --f-courier:   "Courier New", Courier, "Nimbus Mono PS", monospace;
+  --f-impact:    Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --f-trebuchet: "Trebuchet MS", "Lucida Grande", Tahoma, sans-serif;
+  --f-verdana:   Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --f-papyrus:   Papyrus, "Segoe Print", "Bradley Hand", fantasy;
+
+  /* The switch is absolutely positioned, so the title cannot be laid out
+     around it -- it has to be told how much room to leave. One pair of tokens
+     drives the switch's own geometry and the title's cap on both. */
+  --switch-w: 58px;
+  --switch-h: 28px;
+
+  /* The pack is a physical object on the table: its stock does not change
+     colour when the room's lights do. */
+  --pack-stock: #e9e6dd;
+  --pack-line:  #16150f;
+
+  /* --- paper stock ------------------------------------------------------
+     Three plain noise fields, no lighting anywhere: tooth (the near-pixel
+     grain of the surface), fibre (strands running with the grain of the
+     sheet), and drift (a very broad tonal unevenness, so it doesn't read as
+     mathematically flat). Lighting noise as a height field -- which is what
+     this used to do -- gives every peak a lit face and a cast shadow, and the
+     result reads as plaster rather than paper.
+
+     Each is greyed before painting, because feTurbulence emits RGB noise and
+     an untreated tile comes out tinted pink and green. The dark variants are
+     the same fields inverted, so both themes are one sheet of paper and its
+     negative. */
+  --tooth-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.0' intercept='0.0000'/%3E%3CfeFuncG type='linear' slope='1.0' intercept='0.0000'/%3E%3CfeFuncB type='linear' slope='1.0' intercept='0.0000'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  --tooth-dark:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.0' intercept='0.0000'/%3E%3CfeFuncG type='linear' slope='1.0' intercept='0.0000'/%3E%3CfeFuncB type='linear' slope='1.0' intercept='0.0000'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  --fibre-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.32 0.08' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.55' intercept='0.2250'/%3E%3CfeFuncG type='linear' slope='0.55' intercept='0.2250'/%3E%3CfeFuncB type='linear' slope='0.55' intercept='0.2250'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='420' height='420' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  --fibre-dark:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.32 0.08' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.55' intercept='0.2250'/%3E%3CfeFuncG type='linear' slope='0.55' intercept='0.2250'/%3E%3CfeFuncB type='linear' slope='0.55' intercept='0.2250'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  --drift-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.5' intercept='0.2500'/%3E%3CfeFuncG type='linear' slope='0.5' intercept='0.2500'/%3E%3CfeFuncB type='linear' slope='0.5' intercept='0.2500'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='900' height='900' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  --drift-dark:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.5' intercept='0.2500'/%3E%3CfeFuncG type='linear' slope='0.5' intercept='0.2500'/%3E%3CfeFuncB type='linear' slope='0.5' intercept='0.2500'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url%28%23p%29'/%3E%3C/svg%3E");
+
+  /* feTurbulence emits RGB noise, so these two desaturate before painting --
+     otherwise the "paper" comes out tinted pink and green. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.36' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url%28%23f%29'/%3E%3C/svg%3E");
+
+  /* --- light theme: black toner on warm stock --------------------------- */
+  color-scheme: light;
+
+  --ink:        #17150f;
+  --ink-dim:    #5b5648;
+  /* Deliberately a couple of steps below --pack-stock: the pack and the cards
+     are objects lying on this, and they need somewhere to cast onto. */
+  --page:       #dcd6c4;
+  --page-glow:  #ebe6d8;
+  --rule:       #bdb6a1;
+  --frame:      #cec7b5;
+
+  --flag-bg:    var(--ink);
+  --flag-fg:    var(--page);
+  --banding-bg: #f2d024;
+  --banding-fg: #17150f;
+
+  --btn-bg:     var(--ink);
+  --btn-fg:     var(--page);
+
+  --rare:       #8a6a12;
+  --mythic:     #b0500d;
+
+  /* Shadows are cast in the stock's own brown in light, flat black in dark. */
+  --shadow-rgb:     44 36 16;
+  --card-shadow:    0 10px 22px rgb(var(--shadow-rgb) / 0.34);
+  --card-shadow-up: 0 22px 38px rgb(var(--shadow-rgb) / 0.44);
+  --pack-shadow:    0 20px 38px rgb(var(--shadow-rgb) / 0.42),
+                    0 2px 0 rgb(var(--shadow-rgb) / 0.3);
+  --pack-shadow-up: 0 42px 66px rgb(var(--shadow-rgb) / 0.5),
+                    0 5px 0 rgb(var(--shadow-rgb) / 0.28);
+
+  --tooth:          var(--tooth-light);
+  --fibre-tex:      var(--fibre-light);
+  --drift:          var(--drift-light);
+  --paper-blend:    multiply;
+  --paper-opacity:  0.16;
+
+  /* Masthead and colophon sit on a wash of white rather than bare stock, so
+     small type is never read straight off the texture. */
+  --band:           rgb(255 255 255 / 0.5);
+  --grain-blend:    multiply;
+  --grain-opacity:  0.14;
+}
+
+/* Dark applies when the user asked for it, or when the OS asks for it and the
+   user has not overridden that. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ink:        #f4f2ec;
+  --ink-dim:    #a8a49a;
+  --page:       #0b0b0b;
+  --page-glow:  #1c1c19;
+  --rule:       #35342f;
+  --frame:      #1b1b18;
+
+  --flag-bg:    var(--ink);
+  --flag-fg:    var(--page);
+  --banding-bg: #f2d024;
+  --banding-fg: #0b0b0b;
+
+  --btn-bg:     var(--ink);
+  --btn-fg:     var(--page);
+
+  --rare:       #d8c07a;
+  --mythic:     #e58b3c;
+
+  --shadow-rgb:     0 0 0;
+  --card-shadow:    0 12px 24px rgb(var(--shadow-rgb) / 0.6);
+  --card-shadow-up: 0 22px 40px rgb(var(--shadow-rgb) / 0.78);
+  --pack-shadow:    0 18px 34px rgb(var(--shadow-rgb) / 0.62),
+                    0 2px 0 rgb(var(--shadow-rgb) / 0.5);
+  --pack-shadow-up: 0 40px 62px rgb(var(--shadow-rgb) / 0.7),
+                    0 5px 0 rgb(var(--shadow-rgb) / 0.45);
+
+  --tooth:          var(--tooth-dark);
+  --fibre-tex:      var(--fibre-dark);
+  --drift:          var(--drift-dark);
+  --paper-blend:    screen;
+  --paper-opacity:  0.14;
+
+  --band:           rgb(255 255 255 / 0.07);
+  --grain-blend:    screen;
+  --grain-opacity:  0.055;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+
+  --ink:        #f4f2ec;
+  --ink-dim:    #a8a49a;
+  --page:       #0b0b0b;
+  --page-glow:  #1c1c19;
+  --rule:       #35342f;
+  --frame:      #1b1b18;
+
+  --flag-bg:    var(--ink);
+  --flag-fg:    var(--page);
+  --banding-bg: #f2d024;
+  --banding-fg: #0b0b0b;
+
+  --btn-bg:     var(--ink);
+  --btn-fg:     var(--page);
+
+  --rare:       #d8c07a;
+  --mythic:     #e58b3c;
+
+  --shadow-rgb:     0 0 0;
+  --card-shadow:    0 12px 24px rgb(var(--shadow-rgb) / 0.6);
+  --card-shadow-up: 0 22px 40px rgb(var(--shadow-rgb) / 0.78);
+  --pack-shadow:    0 18px 34px rgb(var(--shadow-rgb) / 0.62),
+                    0 2px 0 rgb(var(--shadow-rgb) / 0.5);
+  --pack-shadow-up: 0 40px 62px rgb(var(--shadow-rgb) / 0.7),
+                    0 5px 0 rgb(var(--shadow-rgb) / 0.45);
+
+  --tooth:          var(--tooth-dark);
+  --fibre-tex:      var(--fibre-dark);
+  --drift:          var(--drift-dark);
+  --paper-blend:    screen;
+  --paper-opacity:  0.14;
+
+  --band:           rgb(255 255 255 / 0.07);
+  --grain-blend:    screen;
+  --grain-opacity:  0.055;
+}
+}
+
+/* --- font utilities: one class = one family, no mixing ------------------- */
+.f-arial       { font-family: var(--f-arial); font-weight: 400; }
+.f-arial-b     { font-family: var(--f-arial); font-weight: 700; }
+.f-helvetica   { font-family: var(--f-helvetica); font-weight: 400; }
+.f-helvetica-b { font-family: var(--f-helvetica); font-weight: 700; }
+.f-cambria     { font-family: var(--f-cambria); font-weight: 400; }
+.f-cambria-b   { font-family: var(--f-cambria); font-weight: 700; }
+.f-times       { font-family: var(--f-times); font-weight: 400; }
+.f-times-b     { font-family: var(--f-times); font-weight: 700; }
+.f-opensans    { font-family: var(--f-opensans); font-weight: 400; }
+.f-opensans-b  { font-family: var(--f-opensans); font-weight: 700; }
+.f-garamond    { font-family: var(--f-garamond); font-weight: 400; }
+.f-garamond-b  { font-family: var(--f-garamond); font-weight: 700; }
+.f-comic       { font-family: var(--f-comic); font-weight: 400; }
+.f-courier     { font-family: var(--f-courier); font-weight: 400; }
+.f-impact      { font-family: var(--f-impact); font-weight: 400; }
+.f-trebuchet   { font-family: var(--f-trebuchet); font-weight: 400; }
+.f-verdana     { font-family: var(--f-verdana); font-weight: 400; }
+.f-papyrus     { font-family: var(--f-papyrus); font-weight: 400; }
+
+/* Weight and slant are rolled separately from the family, so they have to beat
+   the font-weight the .f-* classes set. Scoped to the masthead, which is the
+   only place anything is rolled. */
+.kicker.is-bold   { font-weight: 700; }
+.kicker.is-italic { font-style: italic; }
+
+/* ------------------------------------------------------------------------ */
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--page);
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, var(--page-glow) 0%, var(--page) 62%);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+/* The stock itself, sat behind the content. A fixed
+   z-index:-1 layer paints over the body's own background but under everything
+   else, so no page element needs a stacking context of its own. */
+.paper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--tooth), var(--fibre-tex), var(--drift);
+  background-size: 300px 300px, 420px 420px, 900px 900px;
+  opacity: var(--paper-opacity);
+  mix-blend-mode: var(--paper-blend);
+}
+
+/* Toner speckle, over everything. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+}
+
+/* --- masthead ----------------------------------------------------------- */
+
+.masthead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem 0.9rem;
+  background: var(--band);
+  /* Blurs the stock showing through, not the header's own text. */
+  backdrop-filter: blur(3px);
+}
+
+.masthead .kicker {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-align: center;
+  /* The family is rerolled on every pack; a fixed line box keeps the header
+     from twitching as the metrics change underneath it. */
+  line-height: 1.5;
+  min-height: 1.5em;
+  /* Stop short of the switch, symmetrically, so the title stays centred and
+     can never run underneath it however wide the rolled face is. */
+  max-width: calc(100% - 2 * (var(--switch-w) + 1.2rem));
+}
+
+.pack-foot .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+}
+
+/* --- light / dark switch ------------------------------------------------
+   Sits where the age rating used to. The knob slides between a sun and a
+   moon; both glyphs stay painted, and the knob covers the inactive one. */
+
+.theme-switch {
+  position: absolute;
+  right: 1.4rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+  border-radius: 999px;
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.theme-track {
+  position: relative;
+  display: block;
+  width: var(--switch-w);
+  height: var(--switch-h);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.theme-icon {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  color: var(--ink);
+}
+
+.theme-icon.sun  { left: 6px; }
+.theme-icon.moon { right: 6px; }
+
+.theme-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  /* 2px inset each side plus the 1.5px track border, top and bottom. */
+  width: calc(var(--switch-h) - 7px);
+  height: calc(var(--switch-h) - 7px);
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 240ms cubic-bezier(.2, .9, .25, 1.05);
+}
+
+/* Knob parks over the moon in dark, over the sun in light -- it covers the
+   glyph for the mode you are already in, leaving the one you'd switch to. */
+.theme-switch[aria-checked="true"] .theme-knob {
+  /* Travel is (track - knob - insets - borders), which reduces to w - h. */
+  transform: translateX(calc(var(--switch-w) - var(--switch-h)));
+}
+
+.theme-switch:hover .theme-track { background: rgb(var(--shadow-rgb) / 0.08); }
+
+/* Stage and reveal share one grid cell so the pack can slide off-screen
+   without leaving a column of empty layout behind, which would shove the
+   card row sideways. */
+main {
+  flex: 1;
+  display: grid;
+  /* minmax(0, 1fr), not 1fr: a bare 1fr keeps an auto minimum, so the seven
+     cards would force this column wider than the viewport and the row would
+     be clipped instead of scrolling. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 1.5rem;
+  min-height: 0;
+}
+
+main > .stage,
+main > .reveal { grid-area: 1 / 1; }
+
+/* =========================================================================
+   STAGE 1 — the unopened pack
+   ========================================================================= */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  transition: transform 900ms cubic-bezier(.6, .01, .2, 1),
+              opacity 700ms ease;
+}
+
+/* The pack exits stage left when opened. */
+.stage.is-gone {
+  transform: translateX(-118vw) rotate(-13deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pack {
+  position: relative;
+  display: block;
+  width: min(366px, 80vw);
+  aspect-ratio: 340 / 560;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--pack-line);
+  background: var(--pack-stock);
+  box-shadow: var(--pack-shadow);
+  transform-origin: 50% 60%;
+  transition: transform 420ms cubic-bezier(.2, .9, .25, 1.06),
+              box-shadow 420ms ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Paper stock: fibre + speckle, multiplied into the stock colour. */
+.pack-paper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--fibre), var(--grain);
+  background-size: 420px 420px, 260px 260px;
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.pack-ellipse {
+  position: absolute;
+  z-index: 1;
+  inset: 6% 5% 5%;
+  fill: none;
+  stroke: var(--pack-line);
+  stroke-width: 1.7;
+  vector-effect: non-scaling-stroke;
+}
+
+.pack-hole {
+  position: absolute;
+  z-index: 2;
+  top: 3.6%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--pack-line);
+}
+.pack-hole.tl { left: 6%; }
+.pack-hole.tr { right: 6%; }
+
+.pack-top {
+  position: absolute;
+  z-index: 2;
+  top: 2.6%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.pack-age {
+  position: absolute;
+  z-index: 2;
+  top: 2.4%;
+  right: 4.5%;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pack-line);
+  color: var(--pack-stock);
+  font-size: 0.6rem;
+}
+
+.pack-body {
+  position: absolute;
+  z-index: 2;
+  inset: 8.5% 10% 7.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+/* Wizards of the Coast, stacked, with the photocopy's mirrored under-echo. */
+.wotc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.5rem;
+  font-variant: small-caps;
+  letter-spacing: -0.01em;
+}
+
+.wotc-l1, .wotc-l3, .wotc-echo { font-size: 2.05rem; line-height: 0.86; }
+.wotc-l2 { font-size: 0.92rem; line-height: 1; margin: 0.04em 0 0.02em; }
+.wotc-l2 i { font-style: italic; }
+
+.wotc-echo {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 84%) scaleY(-1);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.collab {
+  display: block;
+  margin-top: 1.15rem;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+  font-variant: small-caps;
+}
+
+.collab em { font-style: normal; padding: 0 0.18em; }
+
+.pips {
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  gap: 9px 12px;
+  justify-content: center;
+}
+
+.pips i {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--pack-line);
+  border-radius: 50%;
+}
+.pips i:nth-child(1) { grid-column: 2; }
+.pips i:nth-child(2) { grid-column: 1; }
+.pips i:nth-child(3) { grid-column: 3; }
+.pips i:nth-child(4) { grid-column: 1; }
+.pips i:nth-child(5) { grid-column: 3; }
+
+.tradable { font-size: 1.4rem; letter-spacing: 0.01em; }
+
+.settitle {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.14em 0.3em;
+  background: var(--pack-line);
+  color: var(--pack-stock);
+  font-size: 1.78rem;
+  letter-spacing: 0.02em;
+  font-variant: small-caps;
+}
+
+.mschf-box {
+  margin-top: 0.85rem;
+  padding: 0.26em 0.52em;
+  border: 1.7px solid var(--pack-line);
+  border-radius: 5px;
+  font-size: 0.8rem;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+}
+
+.pack-foot {
+  position: absolute;
+  z-index: 2;
+  bottom: 2.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 88%;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.pack-foot .dot { background: var(--pack-line); }
+
+.pack-hint {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 220ms ease;
+}
+
+/* Hover: rise off the page and wiggle, like it's being picked up. */
+.pack:hover,
+.pack:focus-visible {
+  animation: wiggle 620ms ease-in-out infinite;
+  box-shadow: var(--pack-shadow-up);
+  outline: none;
+}
+
+.pack:hover ~ .pack-hint,
+.pack:focus-visible ~ .pack-hint { color: var(--ink); }
+
+@keyframes wiggle {
+  0%   { transform: translateY(-16px) scale(1.035) rotate(-0.9deg); }
+  50%  { transform: translateY(-19px) scale(1.035) rotate(0.9deg); }
+  100% { transform: translateY(-16px) scale(1.035) rotate(-0.9deg); }
+}
+
+/* The tear, on click. */
+.pack.is-opening { animation: tear 260ms ease-in-out; }
+
+@keyframes tear {
+  0%   { transform: translateY(-16px) scale(1.035) rotate(0deg); }
+  30%  { transform: translateY(-22px) scale(1.05) rotate(-3deg); }
+  65%  { transform: translateY(-10px) scale(1.02) rotate(2.4deg); }
+  100% { transform: translateY(-16px) scale(1.035) rotate(0deg); }
+}
+
+/* =========================================================================
+   STAGE 2 — the opened pack
+   ========================================================================= */
+
+.reveal {
+  width: 100%;
+  justify-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.reveal[hidden] { display: none; }
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.4rem, 1.1vw, 1rem);
+  width: 100%;
+  max-width: 100%;
+  /* A hovered card lifts 10px and grows 4.5%, which puts its top edge and its
+     shadow ~28px above the resting line. `overflow-x: auto` forces the block
+     axis to compute as `auto` too -- `overflow-y: visible` is not available
+     here -- so the room has to come from padding or the lift gets sheared off
+     at the top. */
+  padding: 2rem 0 1.1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+/* Auto-margin spacers centre the row when it fits and still let you scroll to
+   both ends when it doesn't -- `justify-content: center` would make the
+   overflowing left edge unreachable. */
+.row::before,
+.row::after {
+  content: "";
+  margin: auto;
+  flex: 0 0 clamp(0.5rem, 2vw, 2rem);
+}
+
+.card {
+  flex: 0 0 auto;
+  /* <figure> carries a UA default of `margin: 1em 40px`; left alone that is
+     80px of dead width per card and the row overflows. */
+  margin: 0;
+  width: clamp(104px, 10.6vw, 158px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  /* Resting state is the default, and the deal is an animation *into* it.
+     Done the other way round -- resting off-screen and transitioning in --
+     any hiccup that stops the animation running leaves the whole row
+     stranded off the left edge. */
+  transform: rotate(var(--tilt, 0deg));
+  opacity: 1;
+}
+
+/* Slide in from where the pack was, staggered by --delay. */
+.card.is-dealing {
+  animation: dealIn 820ms cubic-bezier(.16, .84, .3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes dealIn {
+  from { transform: translateX(-58vw) rotate(-9deg); opacity: 0; }
+  to   { transform: rotate(var(--tilt, 0deg)); opacity: 1; }
+}
+
+.card-frame {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--frame);
+  box-shadow: var(--card-shadow);
+  transition: transform 260ms cubic-bezier(.2, .9, .25, 1.05),
+              box-shadow 260ms ease;
+}
+
+.card:hover .card-frame,
+.card:focus-within .card-frame {
+  transform: translateY(-10px) scale(1.045);
+  box-shadow: var(--card-shadow-up);
+  z-index: 5;
+}
+
+.card-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 744 / 1040;
+  background: var(--frame);
+}
+
+/* Treatment badge, only for the two that aren't the plain photocopy. */
+.flag {
+  flex: none;
+  padding: 0.16em 0.4em;
+  background: var(--flag-bg);
+  color: var(--flag-fg);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.flag.banding { background: var(--banding-bg); color: var(--banding-fg); }
+
+.card-meta { display: flex; flex-direction: column; gap: 0.15rem; padding: 0 2px; }
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-height: 1.1em;
+}
+
+.slot {
+  font-size: 0.58rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Two lines are always reserved. 13 of the 121 names wrap at the widest card
+   and 51 at the narrowest, and none of them needs a third -- so holding the
+   second line costs a few pixels and stops the row, the ledger and the buttons
+   under it from jumping every time a pack with a long name is dealt. */
+.name {
+  font-size: 0.9rem;
+  line-height: 1.16;
+  min-height: 2.32em;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rarity {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.rarity.rare   { color: var(--rare); }
+.rarity.mythic { color: var(--mythic); }
+
+.price { font-size: 0.86rem; }
+
+/* --- ledger ------------------------------------------------------------- */
+
+.ledger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  width: min(680px, 92vw);
+  text-align: center;
+}
+
+.ledger-total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.ledger-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.ledger-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; justify-content: center; }
+
+.btn {
+  padding: 0.6em 1.35em;
+  border: 1.5px solid var(--btn-bg);
+  border-radius: 2px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.78rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.btn:hover { transform: translateY(-2px) rotate(-0.7deg); }
+.btn:active { transform: translateY(0); }
+
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: var(--btn-bg); color: var(--btn-fg); }
+
+/* The session line runs to two lines below ~620px and one above, and it sits
+   under a vertically centred block -- so without a reserved second line, its
+   wrapping nudges the buttons and the whole ledger. Two lines cover every
+   width down to 380px. */
+.ledger-run {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  min-height: 2.9em;
+  color: var(--ink-dim);
+}
+
+/* --- colophon ----------------------------------------------------------- */
+
+.colophon {
+  padding: 0.9rem 1.5rem 1.2rem;
+  text-align: center;
+  color: var(--ink-dim);
+  background: var(--band);
+  backdrop-filter: blur(3px);
+}
+
+.colophon p { margin: 0.2rem 0; font-size: 0.74rem; }
+
+/* --- responsive --------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  :root {
+    --switch-w: 46px;
+    --switch-h: 24px;
+  }
+
+  .row { justify-content: flex-start; }
+  .ledger-total { font-size: 1.5rem; }
+
+  .masthead { padding: 0.85rem 1rem 0.7rem; }
+
+  /* Smaller, and holding two lines whatever the rolled face does with them --
+     a title that grew a line here would resize the header and shift the whole
+     page under it. */
+  .masthead .kicker {
+    font-size: 0.88rem;
+    min-height: 3em;
+  }
+
+  .theme-switch { right: 1rem; }
+  .theme-icon { width: 12px; height: 12px; }
+  .theme-icon.sun  { left: 5px; }
+  .theme-icon.moon { right: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pack:hover, .pack:focus-visible, .pack.is-opening { animation: none; }
+  .theme-knob { transition-duration: 1ms; }
+  .pack:hover, .pack:focus-visible { transform: translateY(-16px) scale(1.035); }
+  .card.is-dealing { animation: none; }
+  .stage, .card-frame, .btn { transition-duration: 1ms; }
+}
