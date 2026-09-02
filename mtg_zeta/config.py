@@ -25,6 +25,26 @@ PACK_ART_WEBP = WEB_DIR / "pack.webp"
 PACK_ART_WIDTH = 800
 PACK_ART_QUALITY = 82
 
+# --- Favicon -----------------------------------------------------------------
+# A circle with a white-to-black vertical gradient, error-diffusion dithered to
+# pure black and white -- which is what a photocopier does to a gradient, and so
+# the same joke the rest of the page is telling.
+#
+# Rendered at both tab sizes rather than one and scaled: resampling a dither is
+# what destroys it, and a 32 shrunk to 16 comes out as flat grey mush.
+FAVICON_SIZES = (16, 32)
+
+
+def favicon_path(size: int) -> Path:
+    """Where the rendered tab icon for one size lives."""
+    return WEB_DIR / f"favicon-{size}.png"
+
+
+# Ring width as a fraction of the diameter; 0 leaves the circle bare. The top of
+# the gradient is white, so without a rim the icon loses its own silhouette
+# against a light tab bar and reads as a half circle.
+FAVICON_RING = 0.05
+
 # --- Sources -----------------------------------------------------------------
 
 DRAFTSIM_URL = "https://draftsim.com/mtg-spoilers/the-zeta-set/"

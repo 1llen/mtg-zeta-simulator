@@ -52,6 +52,7 @@ from .config import (
     SCRYFALL_IMAGE_SIZES,
     TREATMENT_ORDER,
     WEB_DIR,
+    favicon_path,
     treatment_dir,
 )
 
@@ -246,31 +247,40 @@ def page_body(html: str) -> str:
     return body.replace('<script src="app.js"></script>', "").strip()
 
 
-PACK_ART_SRC = 'src="pack.webp"'
+# Binary siblings index.html reaches for, and the attribute each is reached by.
+# Every target inlines all of them, not just the ones that cannot serve sibling
+# files: these are the opening screen's own artwork and its tab icon, all of
+# them wanted before anything else is on screen, and together they are under
+# 90 KB -- cheaper inlined than as three more round trips.
+WEB_ASSETS = (
+    ("src", PACK_ART_WEBP, "image/webp", "build_pack_art"),
+    ("href", favicon_path(32), "image/png", "build_favicon"),
+    ("href", favicon_path(16), "image/png", "build_favicon"),
+)
 
 
-def inline_pack_art(html: str) -> str:
-    """Swap the pack shot's sibling-file src for a data URI.
+def inline_web_assets(html: str) -> str:
+    """Swap each sibling-file reference in index.html for a data URI."""
+    for attribute, path, mime, maker in WEB_ASSETS:
+        needle = f'{attribute}="{path.name}"'
+        found = html.count(needle)
+        if found != 1:
+            raise SystemExit(
+                f"expected exactly one {needle} in index.html, found {found} -- "
+                "the bundler rewrites that one reference and would otherwise "
+                f"ship a page whose {path.name} 404s."
+            )
+        if not path.exists():
+            raise SystemExit(
+                f"{path} is missing -- run 'python -m mtg_zeta.{maker}' to "
+                "render it."
+            )
 
-    Every target wants this, not just the ones that cannot serve sibling files.
-    It is the only image on the opening screen and the first thing painted, so
-    even the sidecar build is better off without a round trip for it -- ~80 KB
-    inlined against a second request before anything is on screen.
-    """
-    if html.count(PACK_ART_SRC) != 1:
-        raise SystemExit(
-            f"expected exactly one {PACK_ART_SRC} in index.html, found "
-            f"{html.count(PACK_ART_SRC)} -- the bundler rewrites that one "
-            "reference and would otherwise ship a page whose pack art 404s."
+        encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+        html = html.replace(
+            needle, f'{attribute}="data:{mime};base64,{encoded}"', 1
         )
-    if not PACK_ART_WEBP.exists():
-        raise SystemExit(
-            f"{PACK_ART_WEBP} is missing -- run "
-            "'python -m mtg_zeta.build_pack_art' to render it from pack_art.png."
-        )
-
-    encoded = base64.b64encode(PACK_ART_WEBP.read_bytes()).decode("ascii")
-    return html.replace(PACK_ART_SRC, f'src="data:image/webp;base64,{encoded}"', 1)
+    return html
 
 
 def head_scripts(html: str) -> str:
@@ -288,7 +298,7 @@ def build(source: str, target: str, size: str, out_dir: Path) -> str:
     js = (WEB_DIR / "app.js").read_text(encoding="utf-8")
 
     # Before either target splits the document up, so both get it.
-    html = inline_pack_art(html)
+    html = inline_web_assets(html)
 
     # The page knows three sources; "sidecar" is a build-time distinction on top
     # of "local", emitting the tree that local mode merely expects to find.

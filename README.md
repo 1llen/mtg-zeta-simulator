@@ -36,6 +36,9 @@ python -m mtg_zeta.download_images [--size png] [--treatment negative] [--force]
 # Re-render web/pack.webp from pack_art.png (only after replacing the master)
 python -m mtg_zeta.build_pack_art [--width 800] [--quality 82] [--force]
 
+# Redraw the tab icon -> web/favicon-16.png, web/favicon-32.png
+python -m mtg_zeta.build_favicon [--ring 0.05] [--force]
+
 # Open the simulator
 python -m mtg_zeta.serve [--port 8000] [--images local|scryfall] [--no-browser]
 
@@ -122,7 +125,23 @@ traces the right silhouette and does not have to become a `drop-shadow` filter.
 `build_site` inlines the artwork as a data URI in every bundle rather than
 shipping it alongside. An artifact host serves no sibling files at all, and
 even the sidecar build is better off without a round trip for the one image on
-the opening screen.
+the opening screen. The tab icons ride along the same way.
+
+**The tab icon.** A circle with a vertical gradient, white at the top and black
+at the bottom, error-diffusion dithered to pure black and white — which is what
+a photocopier does to a gradient, so the icon tells the same joke as the page
+rather than being a smooth ramp that wandered in from another site.
+
+`build_favicon` writes both tab sizes rather than one to be scaled, because
+resampling a dither is exactly what destroys it: a 32 shrunk to 16 by the
+browser arrives as flat grey. The fill is one bit deep but the file is not —
+the circle's edge lives in an anti-aliased alpha channel, so the silhouette
+stays round while the interior stays rough. A hard-edged circular mask would
+put stair steps around the rim at the size they are most visible.
+
+The rim is the one thing the brief did not ask for. The top of the gradient is
+white, so on a light tab bar a bare circle loses its own outline and reads as a
+half circle floating in the tab. `--ring 0` renders it without.
 
 **The masthead.** The title re-sets itself every time a pack is opened, and it
 draws from a wider set than the rest of the page — 18 families: the six above
@@ -262,6 +281,7 @@ mtg_zeta/
   build_database.py   join + validate -> data/cards.json
   download_images.py  resumable image downloader -> images/<treatment>/
   build_pack_art.py   pack_art.png -> web/pack.webp
+  build_favicon.py    the dithered tab icon -> web/favicon-*.png
   serve.py            local server for the simulator
   build_site.py       flatten web/ into one shippable page -> dist/
   analyze_ev.py       expected value + pack distribution -> data/ev.json
@@ -271,6 +291,8 @@ web/
   style.css           themes, the paper, the font system, the animations
   app.js              pack simulation, rendering, image source, theme switch
   pack.webp           the pack shot, rendered from the master below
+  favicon-16.png      tab icon, both sizes rendered rather than scaled
+  favicon-32.png
 data/cards.json       the card database
 pack_art.png          official pack shot, the master build_pack_art reads
 data/ev.json          every number the charts are drawn from
