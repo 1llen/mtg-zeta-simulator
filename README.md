@@ -35,7 +35,7 @@ python -m mtg_zeta.download_images [--size png] [--treatment negative] [--force]
 python -m mtg_zeta.serve [--port 8000] [--images local|scryfall] [--no-browser]
 
 # Flatten it into one self-contained HTML file
-python -m mtg_zeta.build_site [--images scryfall|embedded|local]
+python -m mtg_zeta.build_site [--images scryfall|embedded|sidecar|local]
                               [--target standalone|artifact]
 ```
 
@@ -71,7 +71,7 @@ on an opened pack. (A `build_site` bundle has no `fetch()` to make, so that one
 
 Click the pack and it tears, slides off to the left, and deals its seven cards
 rightwards along a line in pack order — 3 common, 2 uncommon, 1 rare/mythic,
-1 wildcard — each with its slot, rarity, cheapest price, and a flag when the
+1 wildcard — each with its slot, rarity, market price, and a flag when the
 print treatment isn't the plain photocopy.
 
 Everything about the odds comes from `data/cards.json`; nothing is hard-coded in
@@ -122,21 +122,35 @@ the paper pink and green.
 ## Shipping it
 
 `build_site` flattens `web/` plus the database (and optionally the art) into one
-file under `dist/`, trimming the card records down to the four fields the page
-actually reads:
+file under `dist/`, trimming the card records down to the handful of fields
+the page actually reads:
 
-| `--images` | Size | Card art |
-| --- | --- | --- |
-| `scryfall` | ~140 KB | linked from Scryfall's CDN; the visitor fetches only the 7 cards they opened |
-| `embedded` | ~13 MB | all 363 printings inlined as 300 px WebP data URIs; works with no network at all |
-| `local` | ~110 KB | relative to an `images/` tree next to the file |
+| `--images` | Page | Art alongside | Card art |
+| --- | --- | --- | --- |
+| `scryfall` | ~150 KB | — | linked from Scryfall's CDN; the visitor fetches only the 7 cards they opened |
+| `embedded` | ~12.3 MB | — | all 363 printings inlined as 300 px WebP data URIs; works with no network at all |
+| `sidecar` | ~110 KB | 9.5 MB | the same 300 px WebP written to `images/<treatment>/<scryfall-id>.webp` next to the page |
+| `local` | ~110 KB | 141 MB | relative to the full-size PNG `images/` tree `download_images` wrote |
 
 `--target standalone` (default) writes a complete HTML document — drop it on any
 static host, or just open it. `--target artifact` writes only the page content,
 for a host that supplies its own `<!doctype>`, `<head>` and `<body>`.
 
-`--images embedded` is the one to reach for where external images are blocked;
-it is the only variant that renders with the network cut entirely.
+**Which to use.** `sidecar` is the one for a hosted copy: the page loads in
+110 KB and a visitor pulls only the ~30 KB cards a pack actually deals, served
+and cached from your own host rather than billed to Scryfall's CDN. Because the
+art is a sibling directory rather than a single file, the whole `dist/site/`
+folder is the deployable unit — that is why this mode writes `index.html` into
+its own directory instead of another `zeta-*.html` beside its images.
+
+`embedded` is what you reach for where external *and* sibling files are blocked
+— an artifact host, or an email attachment. It is the only variant that renders
+with the network cut entirely, and it pays for that by making the browser pull
+all 363 cards (9.2 MB gzipped) before the pack is clickable.
+
+`sidecar` and `local` both resolve art against sibling files, so neither can be
+combined with `--target artifact`; the build refuses the pair rather than
+writing a page whose every card 404s.
 
 ## Data sources
 
@@ -193,13 +207,14 @@ mtg_zeta/
   build_database.py   join + validate -> data/cards.json
   download_images.py  resumable image downloader -> images/<treatment>/
   serve.py            local server for the simulator
-  build_site.py       flatten web/ into one self-contained file -> dist/
+  build_site.py       flatten web/ into one shippable page -> dist/
 web/
   index.html          the simulator
   style.css           themes, the paper, the font system, the animations
   app.js              pack simulation, rendering, image source, theme switch
 data/cards.json       the card database
 dist/                 build_site output (gitignored)
+  site/               --images sidecar: index.html + images/, ready to upload
 images/standard/      121 x 744x1040 RGBA PNG
 images/negative/      121
 images/banding/       121
@@ -224,9 +239,23 @@ Each card record carries its shared identity and price plus a `printings` map:
 
 ## Pricing
 
-`price_usd` is the **cheapest listed non-foil copy of the card in any printing**
-(TCGplayer low, all printings) — what it actually costs to acquire the card. The
-market-price figures are kept alongside as `price_usd_market` / `price_eur_market`.
+`build_database` records two USD tiers per card, both TCGplayer, both non-foil
+and across all printings:
+
+| Field | Tier | Means |
+| --- | --- | --- |
+| `price_usd_market` | market | what copies actually change hands for |
+| `price_usd` | low | the cheapest single listing — what it costs to acquire |
+
+**The simulator totals `price_usd_market`.** The low tier is one listing, often
+a single optimistic or stale copy, and on a set this thin it sits well below
+what a card really trades at — 52 of the 121 commons list at $0.01 on the low
+tier against a $0.30 median at market. Market is the more honest number to put
+on a pack. Which tier the page uses is `PRICE_FIELD` in `app.js`, and both
+travel in a `build_site` bundle, so it is a one-line change either way.
+
+The euro equivalents (`price_eur`, `price_eur_market`) and `price_usd_foil` are
+recorded too; nothing on the page reads them.
 
 Caveats:
 
@@ -241,15 +270,20 @@ Caveats:
 
 ## Snapshot
 
-Scraped 2026-09-01, all 121 cards priced, cheapest-available basis:
+Scraped 2026-09-01, all 121 cards priced, market basis — what the simulator
+shows:
 
 | Rarity | n | Median | Mean | Max |
 | --- | --- | --- | --- | --- |
-| Common | 52 | $0.01 | $0.33 | $3.49 (Gut Shot) |
-| Uncommon | 39 | $0.95 | $1.80 | $8.14 (Clown Car) |
-| Rare | 20 | $7.50 | $11.67 | $42.00 (Mycosynth Golem) |
-| Mythic | 10 | $26.88 | $39.78 | $147.09 (Chrome Mox) |
+| Common | 52 | $0.30 | $0.75 | $5.17 (Gut Shot) |
+| Uncommon | 39 | $1.18 | $2.57 | $11.04 (Clown Car) |
+| Rare | 20 | $9.79 | $14.09 | $50.51 (Mycosynth Golem) |
+| Mythic | 10 | $29.66 | $44.53 | $153.54 (Chrome Mox) |
 
-A naive mean-based expected value per pack is about **$25.90**, of which $18.70
+A naive mean-based expected value per pack is about **$32.50**, of which $21.70
 is the rare/mythic slot alone. Mean is a poor summary of a distribution this
 skewed — the point of the simulator is to show the median and the tails instead.
+
+On the cheapest-listing basis the same figures come out at $25.90 a pack
+($18.70 from the rare slot). The gap is almost entirely the commons, which the
+low tier prices at a $0.01 median against $0.30 at market.

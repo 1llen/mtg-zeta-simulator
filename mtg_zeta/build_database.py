@@ -203,10 +203,12 @@ def build() -> dict[str, Any]:
         },
         "treatments": TREATMENTS,
         "price_notes": (
-            "price_usd is the cheapest listed non-foil copy of the card in ANY "
-            "printing (TCGplayer low, all printings), i.e. what it costs to "
-            "acquire the card. Zeta-specific prices do not exist yet, and the "
-            "three photocopy treatments have no separate market."
+            "price_usd_market is what non-foil copies trade at (TCGplayer "
+            "market, all printings) and is the tier the simulator totals. "
+            "price_usd is the cheapest single listing (TCGplayer low), i.e. "
+            "what it costs to acquire the card, which runs well under market "
+            "on anything thinly traded. Zeta-specific prices do not exist "
+            "yet, and the three photocopy treatments have no separate market."
         ),
         "cards": cards,
     }

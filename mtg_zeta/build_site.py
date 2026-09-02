@@ -1,28 +1,34 @@
 """Bundle web/ into a single self-contained HTML file.
 
-Run:  python -m mtg_zeta.build_site [--images scryfall|embedded|local]
+Run:  python -m mtg_zeta.build_site [--images scryfall|embedded|sidecar|local]
                                     [--target standalone|artifact]
 
 The served project is three files plus a 390 KB database plus 141 MB of card
-art. This flattens all of that into one page with no sibling files, which is
-what you need to drop the simulator on a static host, mail it to somebody, or
-publish it as an artifact.
+art. This flattens all of that into one page, which is what you need to drop
+the simulator on a static host, mail it to somebody, or publish it as an
+artifact.
 
 --images decides where the card art in the bundle comes from:
 
     scryfall  <img src> points at Scryfall's CDN. ~90 KB of HTML; the visitor
-              fetches the seven cards they actually opened, nothing more. This
-              is the normal choice for a hosted copy.
+              fetches the seven cards they actually opened, nothing more.
+              Cheap to host, but it is Scryfall paying for the bandwidth.
     embedded  every one of the 363 printings is downscaled and inlined as a
               WebP data URI. Tens of MB of HTML and slow to load, but the page
               then works with no network at all -- which is the only thing that
               works somewhere external images are blocked.
+    sidecar   the same downscaled WebP, written as files beside the page
+              instead of into it. ~10 MB across 363 files, of which a visitor
+              fetches only the cards they open, from your host and cached
+              normally. The right choice for a hosted copy.
     local     <img src> stays relative to an images/ tree sitting next to the
-              file. Useful for a local copy that skips the web server.
+              file, the full-size PNGs download_images wrote. Useful for a
+              local copy that skips the web server.
 
 --target standalone writes a complete HTML document. --target artifact writes
 just the page content -- title, styles, markup, scripts -- for a host that
-supplies its own <!doctype>, <head> and <body> wrapper.
+supplies its own <!doctype>, <head> and <body> wrapper. An artifact host serves
+no sibling files, so it rules out --images sidecar and local.
 """
 
 from __future__ import annotations
@@ -50,8 +56,13 @@ from .config import (
 
 log = logging.getLogger(__name__)
 
-BUNDLE_SOURCES = ("scryfall", "embedded", "local")
+BUNDLE_SOURCES = ("scryfall", "embedded", "sidecar", "local")
 TARGETS = ("standalone", "artifact")
+
+# Sources whose <img src> resolves against an images/ tree beside the page
+# rather than a CDN or a data URI. The page calls both of these "local" -- the
+# only difference is whether the build emits that tree or expects one already.
+SIDELOADED = ("local", "sidecar")
 
 FONTS_URL = (
     "https://fonts.googleapis.com/css2"
@@ -60,18 +71,30 @@ FONTS_URL = (
 )
 
 # Cards render at most ~158 CSS px wide, so 300 px covers a 2x display with a
-# little room to spare. Past that the bundle grows much faster than it improves.
-EMBED_WIDTH = 300
-EMBED_QUALITY = 70
+# little room to spare. Past that the art grows much faster than it improves.
+# Shared by --images embedded and --images sidecar: identical encode, and only
+# whether the result lands inside the page or beside it differs.
+ART_WIDTH = 300
+ART_QUALITY = 70
 
 # Fields the page actually reads. Everything else in cards.json -- mana costs,
-# type lines, the other four price tiers -- is real data that nothing on this
+# type lines, the foil and euro price tiers -- is real data that nothing on this
 # page touches, and carrying it would be most of the bundle's JSON.
-CARD_FIELDS = ("oracle_id", "name", "rarity", "price_usd")
+#
+# Both USD tiers travel even though app.js totals only one of them (its
+# PRICE_FIELD, currently price_usd_market). They are 121 floats, ~2 KB against
+# a 110 KB page, and carrying both means flipping that one line in app.js keeps
+# working in a bundle instead of silently pricing every card at "no listings".
+CARD_FIELDS = ("oracle_id", "name", "rarity", "price_usd", "price_usd_market")
 PRINTING_FIELDS = ("scryfall_id", "image_file")
 
 
 # --- database ---------------------------------------------------------------
+
+
+def webp_name(printing: dict[str, Any]) -> str:
+    """Filename for one printing inside an emitted WebP tree."""
+    return f"{printing['scryfall_id']}.webp"
 
 
 def trim_database(db: dict[str, Any], source: str, size: str) -> dict[str, Any]:
@@ -83,7 +106,11 @@ def trim_database(db: dict[str, Any], source: str, size: str) -> dict[str, Any]:
         for treatment in TREATMENT_ORDER:
             printing = card["printings"][treatment]
             kept = {k: printing[k] for k in PRINTING_FIELDS}
-            if source != "local":
+            if source == "sidecar":
+                # The emitted tree is WebP keyed by Scryfall id, not the PNG
+                # download_images wrote, so the page needs the new name.
+                kept["image_file"] = webp_name(printing)
+            if source not in SIDELOADED:
                 # One URL per printing rather than all four renderings. Kept
                 # for the embedded bundle too, as the fallback app.js uses if
                 # a printing is somehow not in window.ZETA_IMAGES.
@@ -104,53 +131,99 @@ def trim_database(db: dict[str, Any], source: str, size: str) -> dict[str, Any]:
     }
 
 
-# --- embedded art -----------------------------------------------------------
+# --- downscaled art ---------------------------------------------------------
+# Two destinations, one encode: --images embedded turns each card into a data
+# URI inside the page, --images sidecar writes the same bytes to a file next
+# to it.
+
+# One print to re-encode: which treatment it belongs to, its record in the
+# database, and the downloaded PNG to read.
+ArtJob = tuple[str, dict[str, Any], Path]
 
 
-def encode_one(path: Path) -> str:
-    """Downscale one card image and return it as a WebP data URI."""
+def encode_one(path: Path) -> bytes:
+    """Downscale one card image and return it as WebP bytes."""
     from PIL import Image
 
     with Image.open(path) as img:
         # Cards are opaque rectangles once rendered; flattening to RGB drops an
         # alpha channel WebP would otherwise carry for nothing.
         rgb = img.convert("RGB")
-        height = round(rgb.height * EMBED_WIDTH / rgb.width)
-        small = rgb.resize((EMBED_WIDTH, height), Image.LANCZOS)
+        height = round(rgb.height * ART_WIDTH / rgb.width)
+        small = rgb.resize((ART_WIDTH, height), Image.LANCZOS)
 
     buffer = io.BytesIO()
-    small.save(buffer, "WEBP", quality=EMBED_QUALITY, method=5)
-    encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
-    return f"data:image/webp;base64,{encoded}"
+    small.save(buffer, "WEBP", quality=ART_QUALITY, method=5)
+    return buffer.getvalue()
 
 
-def embed_images(db: dict[str, Any]) -> dict[str, str]:
-    """Inline every printing, keyed by Scryfall id -- what app.js looks up."""
-    jobs = []
+def art_jobs(db: dict[str, Any], source: str) -> list[ArtJob]:
+    """Every printing paired with its downloaded PNG, checked to be present."""
+    jobs: list[ArtJob] = []
     for card in db["cards"]:
         for treatment in TREATMENT_ORDER:
             printing = card["printings"][treatment]
             path = treatment_dir(treatment) / printing["image_file"]
             if not path.exists():
                 raise SystemExit(
-                    f"{path} is missing -- '--images embedded' inlines the "
+                    f"{path} is missing -- '--images {source}' re-encodes the "
                     "downloaded art, so run 'python -m mtg_zeta.download_images' "
                     "first (or bundle with '--images scryfall' instead)."
                 )
-            jobs.append((printing["scryfall_id"], path))
+            jobs.append((treatment, printing, path))
+    return jobs
 
+
+def encode_all(jobs: list[ArtJob]) -> list[bytes]:
+    """Re-encode every job in parallel, in the order given."""
     started = time.monotonic()
     with ThreadPoolExecutor(max_workers=8) as pool:
         # Pillow drops the GIL across resize and encode, so threads are enough.
-        encoded = list(pool.map(lambda job: encode_one(job[1]), jobs))
+        blobs = list(pool.map(lambda job: encode_one(job[2]), jobs))
 
-    images = {scryfall_id: uri for (scryfall_id, _), uri in zip(jobs, encoded)}
-    total = sum(len(v) for v in images.values())
     log.info(
-        "embedded %d images at %dpx in %.1fs (%.1f MB of data URIs)",
-        len(images), EMBED_WIDTH, time.monotonic() - started, total / 1e6,
+        "encoded %d images at %dpx in %.1fs (%.1f MB of WebP)",
+        len(blobs), ART_WIDTH, time.monotonic() - started,
+        sum(len(b) for b in blobs) / 1e6,
     )
+    return blobs
+
+
+def embed_images(db: dict[str, Any]) -> dict[str, str]:
+    """Inline every printing, keyed by Scryfall id -- what app.js looks up."""
+    jobs = art_jobs(db, "embedded")
+    blobs = encode_all(jobs)
+
+    images = {
+        printing["scryfall_id"]: "data:image/webp;base64,"
+        + base64.b64encode(blob).decode("ascii")
+        for (_, printing, _), blob in zip(jobs, blobs)
+    }
+    total = sum(len(v) for v in images.values())
+    log.info("inlined %.1f MB of data URIs", total / 1e6)
     return images
+
+
+def write_images(db: dict[str, Any], out_dir: Path) -> None:
+    """Write every printing under out_dir/images/<treatment>/<id>.webp.
+
+    The same encode embed_images inlines, laid out where the page's "local"
+    mode already looks for it, so a visitor fetches only the seven cards a
+    pack actually deals instead of all 363 up front.
+    """
+    jobs = art_jobs(db, "sidecar")
+    blobs = encode_all(jobs)
+
+    root = out_dir / "images"
+    for treatment in TREATMENT_ORDER:
+        (root / treatment).mkdir(parents=True, exist_ok=True)
+
+    written = 0
+    for (treatment, printing, _), blob in zip(jobs, blobs):
+        (root / treatment / webp_name(printing)).write_bytes(blob)
+        written += len(blob)
+
+    log.info("wrote %d images to %s (%.1f MB)", len(jobs), root, written / 1e6)
 
 
 # --- assembly ---------------------------------------------------------------
@@ -180,16 +253,20 @@ def head_scripts(html: str) -> str:
     return "\n".join(re.findall(r"<script>.*?</script>", head, re.S))
 
 
-def build(source: str, target: str, size: str) -> str:
+def build(source: str, target: str, size: str, out_dir: Path) -> str:
     db = json.loads(CARDS_JSON.read_text(encoding="utf-8"))
     html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
     css = (WEB_DIR / "style.css").read_text(encoding="utf-8")
     js = (WEB_DIR / "app.js").read_text(encoding="utf-8")
 
-    config: dict[str, Any] = {"imageSource": source}
+    # The page knows three sources; "sidecar" is a build-time distinction on top
+    # of "local", emitting the tree that local mode merely expects to find.
+    config: dict[str, Any] = {
+        "imageSource": "local" if source == "sidecar" else source
+    }
     if source == "scryfall":
         config["remoteSize"] = size
-    if source == "local":
+    if source in SIDELOADED:
         # A bundle sits at the top of the tree, not inside web/.
         config["localBase"] = "images"
 
@@ -201,6 +278,9 @@ def build(source: str, target: str, size: str) -> str:
         blocks.append(
             f"<script>window.ZETA_IMAGES = {js_literal(embed_images(db))};</script>"
         )
+    elif source == "sidecar":
+        # Nothing to add to the page -- the art lands beside it instead.
+        write_images(db, out_dir)
     blocks.append(f"<script>\n{js}\n</script>")
     scripts = "\n".join(blocks)
 
@@ -254,9 +334,25 @@ def main() -> None:
             f"{CARDS_JSON} not found -- run 'python -m mtg_zeta.build_database' first."
         )
 
-    out = args.out or DIST_DIR / f"zeta-{args.target}-{args.images}.html"
+    if args.target == "artifact" and args.images in SIDELOADED:
+        raise SystemExit(
+            f"--images {args.images} resolves card art against sibling files, "
+            "which an artifact host does not serve -- use '--images embedded' "
+            "with '--target artifact'."
+        )
+
+    if args.out:
+        out = args.out
+    elif args.images == "sidecar":
+        # Page and art are one deployable unit here, so the whole directory is
+        # what gets uploaded. Give it a name that says so, rather than dropping
+        # another zeta-*.html into dist/ beside an images/ tree only it uses.
+        out = DIST_DIR / "site" / "index.html"
+    else:
+        out = DIST_DIR / f"zeta-{args.target}-{args.images}.html"
+
     out.parent.mkdir(parents=True, exist_ok=True)
-    page = build(args.images, args.target, args.size)
+    page = build(args.images, args.target, args.size, out.parent)
     out.write_text(page, encoding="utf-8")
 
     log.info("wrote %s (%.2f MB)", out, len(page.encode("utf-8")) / 1e6)
@@ -264,6 +360,8 @@ def main() -> None:
         log.info("copy images/ next to it: %s", out.parent / "images")
     elif args.images == "embedded":
         log.info("no network needed -- the art travels inside the file")
+    elif args.images == "sidecar":
+        log.info("deploy the whole directory: %s", out.parent)
 
 
 if __name__ == "__main__":

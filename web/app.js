@@ -158,6 +158,17 @@ function rerollTitleFont() {
 
 /* ----------------------------------------------------------------------- */
 
+/* Which price tier from cards.json the page shows and totals. "market" is what
+   copies actually change hands for; price_usd is the cheapest single listing,
+   which reads optimistically on anything with a thin market -- and every card
+   here has a thin market, since nothing Zeta-specific has traded yet. Both
+   tiers are in the database, so this is the only line to change to switch. */
+const PRICE_FIELD = "price_usd_market";
+
+// Null rather than 0 when a card has no price on this tier, so money() can tell
+// "no listings" apart from "free" -- the arithmetic below coalesces its own.
+const priceOf = (card) => card[PRICE_FIELD] ?? null;
+
 const money = (n) =>
 	n == null
 		? "—"
@@ -222,7 +233,9 @@ const pct = (n) => `${Number((n * 100).toFixed(2))}%`;
 
 /** "Rare / Mythic" -> "rare/mythic"; pluralised when the slot repeats. */
 function slotName(slot) {
-	const label = (slot.label || slot.name).toLowerCase().replace(/\s*\/\s*/g, "/");
+	const label = (slot.label || slot.name)
+		.toLowerCase()
+		.replace(/\s*\/\s*/g, "/");
 	return slot.count > 1 ? `${label}s` : label;
 }
 
@@ -245,7 +258,9 @@ function slotOdds(slot) {
 
 /** "3 commons, 2 uncommons, 1 rare/mythic (3:1 odds), and 1 wildcard (...)" */
 function slotSentence() {
-	const parts = db.pack.slots.map((s) => `${s.count} ${slotName(s)}${slotOdds(s)}`);
+	const parts = db.pack.slots.map(
+		(s) => `${s.count} ${slotName(s)}${slotOdds(s)}`,
+	);
 	const last = parts.pop();
 	return parts.length ? `${parts.join(", ")}, and ${last}` : last;
 }
@@ -403,7 +418,7 @@ function buildCard(pull, index) {
 
 	const price = document.createElement("span");
 	price.className = "price f-times-b";
-	price.textContent = money(pull.card.price_usd);
+	price.textContent = money(priceOf(pull.card));
 
 	line.append(rarity, price);
 	meta.append(slotRow, name, line);
@@ -413,20 +428,20 @@ function buildCard(pull, index) {
 }
 
 function renderLedger(pulls) {
-	const value = pulls.reduce((sum, p) => sum + (p.card.price_usd || 0), 0);
+	const value = pulls.reduce((sum, p) => sum + (priceOf(p.card) || 0), 0);
 	el.total.textContent = money(value);
 
 	// Only for the session line below -- this pack's own treatments are already
 	// flagged on the cards themselves, so the ledger doesn't restate them.
 	const best = pulls.reduce((a, b) =>
-		(b.card.price_usd || 0) > (a.card.price_usd || 0) ? b : a,
+		(priceOf(b.card) || 0) > (priceOf(a.card) || 0) ? b : a,
 	);
 
 	session.packs += 1;
 	session.value += value;
 	for (const p of pulls) session.treatments[p.treatment] += 1;
-	if (!session.best || (best.card.price_usd || 0) > (session.best.price || 0)) {
-		session.best = { name: best.card.name, price: best.card.price_usd };
+	if (!session.best || (priceOf(best.card) || 0) > (session.best.price || 0)) {
+		session.best = { name: best.card.name, price: priceOf(best.card) };
 	}
 
 	const avg = session.value / session.packs;
