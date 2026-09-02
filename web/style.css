@@ -24,13 +24,35 @@
 		Garamond, "EB Garamond", "Adobe Garamond Pro", Baskerville, serif;
 
 	/* Only the masthead reaches for these, and only at random. A photocopied
-     zine has no house style; it uses whatever was on the machine. */
+     zine has no house style; it uses whatever was on the machine.
+
+     Every chain leads with a face no other chain leads with, because two
+     entries resolving to the same installed font would put a repeat on screen
+     that the roll believes it avoided -- it de-duplicates class names and
+     cannot see through to what actually rendered. That is also why Baskerville
+     is not in this list: it is already the fallback --f-garamond lands on where
+     EB Garamond is missing.
+
+     Two chains further down still alias onto another's lead and cannot be
+     written out of it -- Helvetica is Arial on Windows, which ships no
+     Helvetica and resolves generic sans-serif to Arial as well; Cambria lands
+     on a Times clone wherever neither it nor Georgia is installed. app.js
+     carries those two pairs in TITLE_ALIASES and treats each as one family
+     for the no-repeat rule. */
 	--f-comic: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
 	--f-courier: "Courier New", Courier, "Nimbus Mono PS", monospace;
-	--f-impact: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
 	--f-trebuchet: "Trebuchet MS", "Lucida Grande", Tahoma, sans-serif;
 	--f-verdana: Verdana, Geneva, "DejaVu Sans", sans-serif;
 	--f-papyrus: Papyrus, "Segoe Print", "Bradley Hand", fantasy;
+	--f-palatino:
+		"Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", serif;
+	--f-brush: "Brush Script MT", "Snell Roundhand", "Segoe Script", cursive;
+	--f-copperplate: Copperplate, "Copperplate Gothic Light", Luminari, fantasy;
+	--f-franklin:
+		"Franklin Gothic Medium", "Arial Narrow", "Nimbus Sans Narrow", sans-serif;
+	--f-century: "Century Gothic", Futura, "URW Gothic", sans-serif;
+	--f-rockwell: Rockwell, "Bookman Old Style", "Roboto Slab", serif;
+	--f-consolas: Consolas, Monaco, "Lucida Console", "DejaVu Sans Mono", monospace;
 
 	/* The switch is absolutely positioned, so the title cannot be laid out
      around it -- it has to be told how much room to leave. One pair of tokens
@@ -259,8 +281,32 @@
 	font-family: var(--f-courier);
 	font-weight: 400;
 }
-.f-impact {
-	font-family: var(--f-impact);
+.f-palatino {
+	font-family: var(--f-palatino);
+	font-weight: 400;
+}
+.f-brush {
+	font-family: var(--f-brush);
+	font-weight: 400;
+}
+.f-copperplate {
+	font-family: var(--f-copperplate);
+	font-weight: 400;
+}
+.f-franklin {
+	font-family: var(--f-franklin);
+	font-weight: 400;
+}
+.f-century {
+	font-family: var(--f-century);
+	font-weight: 400;
+}
+.f-rockwell {
+	font-family: var(--f-rockwell);
+	font-weight: 400;
+}
+.f-consolas {
+	font-family: var(--f-consolas);
 	font-weight: 400;
 }
 .f-trebuchet {

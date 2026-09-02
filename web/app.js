@@ -148,11 +148,30 @@ const TITLE_FAMILIES = [
 	"f-garamond",
 	"f-comic",
 	"f-courier",
-	"f-impact",
 	"f-trebuchet",
 	"f-verdana",
 	"f-papyrus",
+	"f-palatino",
+	"f-brush",
+	"f-copperplate",
+	"f-franklin",
+	"f-century",
+	"f-rockwell",
+	"f-consolas",
 ];
+
+/* Families that can come out as the same installed face, which the roll has to
+   treat as one -- it compares class names and cannot see what actually
+   rendered, so without this two "different" families land side by side looking
+   identical, exactly the accident the no-repeat rule exists to prevent.
+   style.css keeps every other chain clear of this; these two are unavoidable. */
+const TITLE_ALIASES = [
+	["f-arial", "f-helvetica"],
+	["f-cambria", "f-times"],
+];
+
+const aliasesOf = (family) =>
+	TITLE_ALIASES.find((group) => group.includes(family)) ?? [family];
 
 const TITLE_BOLD_CHANCE = 0.25;
 const TITLE_ITALIC_CHANCE = 0.1;
@@ -176,7 +195,8 @@ function rerollTitleFont() {
 		wordSpan.className = "word";
 
 		for (const char of word) {
-			const choices = TITLE_FAMILIES.filter((f) => f !== previous);
+			const blocked = previous ? aliasesOf(previous) : [];
+			const choices = TITLE_FAMILIES.filter((f) => !blocked.includes(f));
 			previous = choices[Math.floor(Math.random() * choices.length)];
 
 			const span = document.createElement("span");

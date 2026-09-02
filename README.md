@@ -96,15 +96,22 @@ text instance can mix two. The pack itself is drawn in HTML and CSS rather than
 being an image asset, so it stays crisp at any size.
 
 **The masthead.** The title re-sets itself every time a pack is opened, and it
-draws from a wider set than the rest of the page — the six above plus Comic
-Sans, Courier, Impact, Trebuchet, Verdana and Papyrus. Each *character* is
-rolled separately: its own `<span>`, its own single `f-*` class, plus weight
-(25%) and slant (10%) rolled independently on top. The one-family-per-instance
-rule holds exactly as written — it is the instances that got smaller, not the
-rule that bent. Three details keep it from breaking things:
+draws from a wider set than the rest of the page — 18 families: the six above
+plus Comic Sans, Courier, Trebuchet, Verdana, Papyrus, Palatino, Brush Script,
+Copperplate, Franklin Gothic, Century Gothic, Rockwell and Consolas. Each
+*character* is rolled separately: its own `<span>`, its own single `f-*` class,
+plus weight (25%) and slant (10%) rolled independently on top. The
+one-family-per-instance rule holds exactly as written — it is the instances that
+got smaller, not the rule that bent. Four details keep it from breaking things:
 
 - No family lands twice in a row. Adjacent matches read as an accident rather
   than a choice, and it is also what guarantees a reroll is always visible.
+- Families that alias onto one installed face count as one for that rule. The
+  roll compares class names and cannot see what actually rendered, so Helvetica
+  next to Arial would look like a repeat on Windows, which ships no Helvetica.
+  `TITLE_ALIASES` in `app.js` holds the two pairs that cannot be written out of
+  their font stacks; every other chain in `style.css` leads with a face no other
+  chain names.
 - Each word is wrapped in a `white-space: nowrap` span. Bare per-character
   spans give the browser a break opportunity between every letter, and the
   title wraps mid-word.
