@@ -786,7 +786,16 @@ main > .reveal {
 .row {
 	display: flex;
 	align-items: flex-start;
-	gap: clamp(0.4rem, 1.1vw, 1rem);
+	/* The floor has to clear the tilt, not just separate the frames. Each card
+     rotates +/-1.5deg (app.js sets --tilt) about its own centre, so its bottom
+     corners -- exactly where .rarity and .price sit -- swing sideways by
+     (height / 2) * sin(1.5deg). Two neighbours leaning toward each other close
+     the gap by the full height * sin(1.5deg): ~6px at the 104px card the
+     clamp bottoms out at. Against the old 0.4rem floor that left ~4px of
+     daylight between two pieces of text, which mobile font-boosting was enough
+     to swallow. 0.625rem restores ~8px, in line with what wider viewports get,
+     and only binds below ~910px so the desktop row is unchanged. */
+	gap: clamp(0.625rem, 1.1vw, 1rem);
 	width: 100%;
 	max-width: 100%;
 	/* A hovered card lifts 10px and grows 4.5%, which puts its top edge and its

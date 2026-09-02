@@ -364,7 +364,10 @@ function imageFor(pull) {
 function buildCard(pull, index) {
 	const wrap = document.createElement("figure");
 	wrap.className = "card is-dealing";
-	// A little hand-laid tilt so the row doesn't read as a spreadsheet.
+	// A little hand-laid tilt so the row doesn't read as a spreadsheet. Widening
+	// this past 1.5deg means widening the .row gap floor in style.css to match:
+	// a tilted card's bottom corners carry its rarity and price out toward its
+	// neighbours, and the gap is sized to absorb exactly this much lean.
 	wrap.style.setProperty(
 		"--tilt",
 		`${(Math.random() * 3 - 1.5).toFixed(2)}deg`,
