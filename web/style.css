@@ -1057,18 +1057,6 @@ main > .reveal {
 	color: var(--btn-fg);
 }
 
-/* The session line runs to two lines below ~620px and one above, and it sits
-   under a vertically centred block -- so without a reserved second line, its
-   wrapping nudges the buttons and the whole ledger. Two lines cover every
-   width down to 380px. */
-.ledger-run {
-	margin: 0;
-	font-size: 0.82rem;
-	line-height: 1.45;
-	min-height: 2.9em;
-	color: var(--ink-dim);
-}
-
 /* --- session stats ------------------------------------------------------ */
 
 .stats-toggle {
@@ -1093,23 +1081,15 @@ main > .reveal {
 	width: 22px;
 	height: 22px;
 	animation: nudge 1.8s ease-in-out infinite;
-	transition: transform 240ms ease;
 }
 
-.stats-toggle:hover,
-.stats-toggle[aria-expanded="true"] {
+.stats-toggle:hover {
 	color: var(--ink);
 }
 
 .stats-toggle:focus-visible {
 	outline: 2px solid var(--ink);
 	outline-offset: 2px;
-}
-
-/* Open, it points back up and stops nudging. */
-.stats-toggle[aria-expanded="true"] .stats-arrow {
-	animation: none;
-	transform: rotate(180deg);
 }
 
 @keyframes nudge {
@@ -1130,25 +1110,6 @@ main > .reveal {
 	/* The smooth scroll stops here rather than tucking the title under the
 	   top edge. */
 	scroll-margin-top: 1rem;
-}
-
-.stats[hidden] {
-	display: none;
-}
-
-.stats.is-entering {
-	animation: slideDown 520ms cubic-bezier(0.16, 0.84, 0.3, 1) both;
-}
-
-@keyframes slideDown {
-	from {
-		opacity: 0;
-		transform: translateY(-24px);
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
 }
 
 .stats-title {
@@ -1355,22 +1316,23 @@ main > .reveal {
 		padding: 0.85rem 1rem 0.7rem;
 	}
 
-	/* Smaller, and holding two lines whatever the rolled face does with them --
-     a title that grew a line here would resize the header and shift the whole
-     page under it. Left-aligned here: centring would reserve the tools' width
-     on both sides, and a phone can't spare it. */
-	.masthead {
-		justify-content: flex-start;
-	}
+	/* Two fixed lines, centred: "Magic the Gathering: Zeta Set" over
+     "by MSCHF". The first needs nearly the whole width of a phone, so it gets
+     all of it -- the tools drop to sit beside the short second line instead
+     of reserving their width on both sides of the first. */
 	.masthead .kicker {
 		font-size: 0.95rem;
 		min-height: 3em;
-		text-align: left;
-		max-width: calc(100% - var(--tools-w) - 0.8rem);
+		max-width: 100%;
+	}
+
+	.masthead .kicker .title-line {
+		display: block;
 	}
 
 	.masthead-tools {
 		right: 1rem;
+		bottom: 0.7rem;
 	}
 	.theme-icon {
 		width: 12px;
@@ -1398,7 +1360,6 @@ main > .reveal {
 		transform: translateY(-16px) scale(1.035);
 	}
 	.card.is-dealing,
-	.stats.is-entering,
 	.stats-arrow {
 		animation: none;
 	}

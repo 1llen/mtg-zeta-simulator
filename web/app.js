@@ -57,7 +57,6 @@ const el = {
 	totalCheapest: document.getElementById("total-cheapest"),
 	note: document.getElementById("note"),
 	tip: document.getElementById("tip"),
-	run: document.getElementById("run"),
 	again: document.getElementById("again"),
 	reset: document.getElementById("reset"),
 	status: document.getElementById("status"),
@@ -74,8 +73,8 @@ let pools = {};
 let opening = false;
 
 /* Every pack opened this visit, in order: { number, pulls, exact, cheapest },
-   where exact and cheapest are totalOf() results. The ledger line and the
-   stats section are both derived from this, so they can't disagree. */
+   where exact and cheapest are totalOf() results. The stats section is
+   derived from this on every redraw. */
 const session = { packs: [] };
 let sortBy = "recent";
 
@@ -192,37 +191,49 @@ const TITLE_ITALIC_CHANCE = 0.1;
 /* Captured before the first reroll replaces the markup with spans, so it stays
    the one source of the string -- index.html still owns the wording. */
 const TITLE_TEXT = el.kicker.textContent.trim();
+const TITLE_LINES = [...el.kicker.querySelectorAll(".title-line")].map((line) =>
+	line.textContent.trim(),
+);
 el.kicker.setAttribute("aria-label", TITLE_TEXT);
 
 function rerollTitleFont() {
 	const frag = document.createDocumentFragment();
 	let previous = null;
 
-	TITLE_TEXT.split(" ").forEach((word, index) => {
-		// Real spaces between the word spans, so lines still break here -- and
-		// only here. They render in the <h1>'s own face, which is why the
-		// markup keeps its f-* class: word spacing stays even across a roll.
-		if (index) frag.append(" ");
+	// One .title-line per line of the markup; style.css decides whether they
+	// sit side by side or stack. The family chain runs on across the break.
+	TITLE_LINES.forEach((text, lineIndex) => {
+		if (lineIndex) frag.append(" ");
+		const line = document.createElement("span");
+		line.className = "title-line";
+		frag.append(line);
 
-		const wordSpan = document.createElement("span");
-		wordSpan.className = "word";
+		text.split(" ").forEach((word, index) => {
+			// Real spaces between the word spans, so lines still break here --
+			// and only here. They render in the <h1>'s own face, which is why
+			// the markup keeps its f-* class: word spacing stays even.
+			if (index) line.append(" ");
 
-		for (const char of word) {
-			const blocked = previous ? aliasesOf(previous) : [];
-			const choices = TITLE_FAMILIES.filter((f) => !blocked.includes(f));
-			previous = choices[Math.floor(Math.random() * choices.length)];
+			const wordSpan = document.createElement("span");
+			wordSpan.className = "word";
 
-			const span = document.createElement("span");
-			span.className = `ch ${previous}`;
-			// Rolled per character, like the family -- the ransom-note look is
-			// the point. Drop these two lines to weight the whole title at once.
-			if (Math.random() < TITLE_BOLD_CHANCE) span.classList.add("is-bold");
-			if (Math.random() < TITLE_ITALIC_CHANCE) span.classList.add("is-italic");
-			span.textContent = char;
-			wordSpan.append(span);
-		}
+			for (const char of word) {
+				const blocked = previous ? aliasesOf(previous) : [];
+				const choices = TITLE_FAMILIES.filter((f) => !blocked.includes(f));
+				previous = choices[Math.floor(Math.random() * choices.length)];
 
-		frag.append(wordSpan);
+				const span = document.createElement("span");
+				span.className = `ch ${previous}`;
+				// Rolled per character, like the family -- the ransom-note look
+				// is the point. Drop these two lines to weight the title at once.
+				if (Math.random() < TITLE_BOLD_CHANCE) span.classList.add("is-bold");
+				if (Math.random() < TITLE_ITALIC_CHANCE) span.classList.add("is-italic");
+				span.textContent = char;
+				wordSpan.append(span);
+			}
+
+			line.append(wordSpan);
+		});
 	});
 
 	el.kicker.replaceChildren(frag);
@@ -730,7 +741,7 @@ function record(pulls) {
 	return pack;
 }
 
-/** Everything the ledger line and the stats section report, in one pass. */
+/** Everything the stats section reports, in one pass. */
 function summarise() {
 	const packs = session.packs;
 	const pulls = packs.flatMap((p) => p.pulls);
@@ -761,7 +772,6 @@ function summarise() {
 		rare: count((p) => p.rarity === "rare"),
 		mythic: count((p) => p.rarity === "mythic"),
 		unique: new Set(pulls.map((p) => p.card.oracle_id)).size,
-		cheapestPulls: count(isCheapest),
 	};
 }
 
@@ -770,22 +780,11 @@ function renderLedger(pack) {
 	el.totalExact.textContent = starred(exact.total, exact.missing);
 	el.totalCheapest.textContent = starred(cheapest.total, cheapest.missing);
 	el.note.textContent = missingNote(Math.max(exact.missing, cheapest.missing));
-
-	const s = summarise();
-	const n = s.packs;
-	el.run.textContent =
-		`${plural(n, "pack")} this session · ` +
-		`average ${starred(s.exact / n, s.exactMissing)} Zeta, ` +
-		`${starred(s.cheapest / n, s.cheapestMissing)} cheapest · ` +
-		`${s.negative + s.banding} of ${s.cards} cards non-standard` +
-		(s.best ? ` · best ${s.best.card.name} ${money(exactOf(s.best))}` : "");
-
-	if (!el.stats.hidden) renderStats();
 }
 
 /* --- session stats -------------------------------------------------------
-   Revealed by the arrow under the ledger, and redrawn after every pack while
-   it is open. Tiles first, then every card pulled this visit. */
+   Always shown under the ledger, redrawn after every pack; the arrow there
+   just scrolls down to it. Tiles first, then every card pulled this visit. */
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -861,24 +860,23 @@ function renderStats() {
 			`${s.unique} of ${db.set_size}`,
 			`${pct(s.unique / db.set_size)} of the set`,
 		),
-		statTile(
-			"Cheapest printings pulled",
-			String(s.cheapestPulls),
-			"pulls that were already the card's cheapest printing",
-		),
 	);
 	el.statsNote.textContent = missingNote(Math.max(s.exactMissing, s.cheapestMissing));
 	renderPulls();
 }
 
-/* Most recent: newest pack first, each in the order it was dealt. Price: by
-   Zeta price, high to low, with the unpriced last (ranked on cheapest). */
+/* Most recent: newest pack first, each in the order it was dealt. Price and
+   Zeta price: high to low on the cheapest printing or the Zeta printing, the
+   unpriced last, ties broken on the other price. */
+const byPrice = (first, second) => (a, b) =>
+	(first(b) ?? -1) - (first(a) ?? -1) ||
+	(second(b) ?? -1) - (second(a) ?? -1) ||
+	SORTS.recent(a, b);
+
 const SORTS = {
 	recent: (a, b) => b.pack - a.pack || a.slot - b.slot,
-	price: (a, b) =>
-		(exactOf(b) ?? -1) - (exactOf(a) ?? -1) ||
-		(cheapestOf(b) ?? -1) - (cheapestOf(a) ?? -1) ||
-		SORTS.recent(a, b),
+	price: byPrice(cheapestOf, exactOf),
+	zeta: byPrice(exactOf, cheapestOf),
 	name: (a, b) => a.card.name.localeCompare(b.card.name) || SORTS.recent(a, b),
 };
 
@@ -896,16 +894,7 @@ function setSort(key) {
 	renderPulls();
 }
 
-function setStatsOpen(open) {
-	el.stats.hidden = !open;
-	el.statsToggle.setAttribute("aria-expanded", String(open));
-	if (!open) return;
-
-	renderStats();
-	// Replay the slide-in each time it opens.
-	el.stats.classList.remove("is-entering");
-	void el.stats.offsetWidth;
-	el.stats.classList.add("is-entering");
+function jumpToStats() {
 	el.stats.scrollIntoView({
 		behavior: reducedMotion.matches ? "auto" : "smooth",
 		block: "start",
@@ -937,6 +926,7 @@ function deal(pulls) {
 	const pack = record(pulls);
 	el.row.replaceChildren(...pulls.map((p, i) => buildCard(p, i)));
 	renderLedger(pack);
+	renderStats();
 	el.reveal.hidden = false;
 }
 
@@ -969,7 +959,6 @@ function again() {
 
 function reset() {
 	hideTip();
-	setStatsOpen(false);
 	el.reveal.hidden = true;
 	el.row.replaceChildren();
 	el.stage.classList.remove("is-gone");
@@ -985,7 +974,7 @@ el.info.addEventListener("click", infoBackdropClick);
 el.pack.addEventListener("click", open);
 el.again.addEventListener("click", again);
 el.reset.addEventListener("click", reset);
-el.statsToggle.addEventListener("click", () => setStatsOpen(el.stats.hidden));
+el.statsToggle.addEventListener("click", jumpToStats);
 el.sortButtons.forEach((btn) =>
 	btn.addEventListener("click", () => setSort(btn.dataset.sort)),
 );

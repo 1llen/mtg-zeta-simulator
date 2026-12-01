@@ -33,7 +33,8 @@
 <header class="masthead">
   <!-- The family on this one is rerolled from the f-* set every time a pack
        is opened, so the masthead never settles into a house style. -->
-  <h1 class="kicker f-times" id="kicker">Magic the Gathering: Zeta Set by MSCHF</h1>
+  <!-- Two .title-line spans: one line on desktop, stacked on phones. -->
+  <h1 class="kicker f-times" id="kicker"><span class="title-line">Magic the Gathering: Zeta Set</span> <span class="title-line">by MSCHF</span></h1>
 
   <div class="masthead-tools">
   <button class="info-btn" id="info-open" type="button" aria-label="About this simulator"
@@ -101,10 +102,8 @@
         <button class="btn f-arial-b" id="again">Open another pack</button>
         <button class="btn ghost f-garamond-b" id="reset">Back to pack</button>
       </div>
-      <p class="ledger-run f-cambria" id="run"></p>
-
       <button class="stats-toggle" id="stats-toggle" type="button"
-              aria-expanded="false" aria-controls="stats">
+              aria-label="Jump to session stats">
         <span class="stats-toggle-label f-opensans">stats</span>
         <svg class="stats-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -113,8 +112,8 @@
       </button>
     </div>
 
-    <!-- ============ Session stats, revealed by the arrow above ============ -->
-    <section class="stats" id="stats" aria-labelledby="stats-title" hidden>
+    <!-- ============ Session stats; the arrow above scrolls here ============ -->
+    <section class="stats" id="stats" aria-labelledby="stats-title">
       <h2 class="stats-title f-times-b" id="stats-title">Stats from this session</h2>
       <dl class="stats-grid" id="stats-grid"></dl>
       <p class="stats-note f-helvetica" id="stats-note"></p>
@@ -124,6 +123,7 @@
         <div class="sort" role="group" aria-label="Sort cards by">
           <button class="sort-btn f-arial-b" type="button" data-sort="recent" aria-pressed="true">Most recent</button>
           <button class="sort-btn f-arial-b" type="button" data-sort="price" aria-pressed="false">Price</button>
+          <button class="sort-btn f-arial-b" type="button" data-sort="zeta" aria-pressed="false">Zeta price</button>
           <button class="sort-btn f-arial-b" type="button" data-sort="name" aria-pressed="false">A&ndash;Z</button>
         </div>
       </div>
@@ -141,16 +141,14 @@
   <button class="info-close f-arial" id="info-close" type="button" aria-label="Close">&times;</button>
 
   <p class="f-garamond">
-    Open simulated boosters of Secret Lair x MSCHF: The Zeta Set. Every card
-    shows two prices:
+    On the 2nd of September 2026, Wizards of the Coast released the Zeta Set, a
+    collaboration with MSCHF reimagining the arts for many classic cards.
+    Alongside their initial announcement, they released both the pack
+    structure, as well as the exact rates for each rarity and printing.
   </p>
   <p class="f-garamond">
-    <b>Zeta printing</b> is what that exact printing sells for &mdash; the
-    treatment you pulled. Some have not sold yet and show no price.
-  </p>
-  <p class="f-garamond">
-    <b>Cheapest</b> is the lowest price for the same card in any
-    tournament-legal printing, any set and any finish, Zeta's own included.
+    This simulator uses those rates, and compares their current pricing
+    (refreshed daily) along with their cheapest tournament-legal printing.
   </p>
 
   <hr class="info-rule">
