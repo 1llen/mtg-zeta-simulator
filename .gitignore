@@ -8,3 +8,7 @@ images/
 
 # Bundled builds are reproducible from the sources above.
 dist/
+
+# Wrangler local state.
+.wrangler/
+node_modules/

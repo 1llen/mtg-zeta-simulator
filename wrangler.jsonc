@@ -1,0 +1,14 @@
+// Static-assets Worker serving zetaset.site. Cloudflare Workers Builds runs
+// the build command from the dashboard, then `npx wrangler deploy`:
+//   python3 -m mtg_zeta.build_site --images scryfall --out dist/site/index.html
+{
+	"name": "mtgzeta",
+	"compatibility_date": "2026-11-01",
+	"assets": {
+		"directory": "./dist/site"
+	},
+	// Mirrors the dashboard, so a deploy never adds or drops a domain.
+	"routes": [{ "pattern": "zetaset.site", "custom_domain": true }],
+	"workers_dev": true,
+	"preview_urls": false
+}

@@ -210,12 +210,13 @@ the page actually reads:
 static host, or just open it. `--target artifact` writes only the page content,
 for a host that supplies its own `<!doctype>`, `<head>` and `<body>`.
 
-**Which to use.** `sidecar` is the one for a hosted copy: the page loads in
-110 KB and a visitor pulls only the ~30 KB cards a pack actually deals, served
-and cached from your own host rather than billed to Scryfall's CDN. Because the
-art is a sibling directory rather than a single file, the whole `dist/site/`
-folder is the deployable unit — that is why this mode writes `index.html` into
-its own directory instead of another `zeta-*.html` beside its images.
+**Which to use.** `scryfall` is what zetaset.site runs (see
+[Deploying](#deploying)): one file built from the standard library alone, so
+the build needs no image downloads. `sidecar` serves the art from your own
+host instead — the page loads in 110 KB and a visitor pulls only the ~30 KB
+cards a pack actually deals — at the cost of the 141 MB `download_images` step
+before every build. Because its art is a sibling directory, the whole
+`dist/site/` folder is the deployable unit.
 
 `embedded` is what you reach for where external *and* sibling files are blocked
 — an artifact host, or an email attachment. It is the only variant that renders
@@ -225,6 +226,19 @@ all 363 cards (9.2 MB gzipped) before the pack is clickable.
 `sidecar` and `local` both resolve art against sibling files, so neither can be
 combined with `--target artifact`; the build refuses the pair rather than
 writing a page whose every card 404s.
+
+### Deploying
+
+zetaset.site is the `mtgzeta` Cloudflare Worker, serving `dist/site/` as static
+assets ([wrangler.jsonc](wrangler.jsonc)). Workers Builds watches `main`: every
+push runs
+
+```sh
+python3 -m mtg_zeta.build_site --images scryfall --out dist/site/index.html
+npx wrangler deploy
+```
+
+To deploy by hand, run the same two commands after `npx wrangler login`.
 
 ## Data sources
 
@@ -299,7 +313,7 @@ data/ev.json          every number the charts are drawn from
 docs/charts/light/    the plates, warm stock
 docs/charts/dark/     the same plates, negative
 dist/                 build_site output (gitignored)
-  site/               --images sidecar: index.html + images/, ready to upload
+  site/               what wrangler deploys: index.html (+ images/ for sidecar)
 images/standard/      121 x 744x1040 RGBA PNG
 images/negative/      121
 images/banding/       121
