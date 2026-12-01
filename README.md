@@ -240,6 +240,14 @@ npx wrangler deploy
 
 To deploy by hand, run the same two commands after `npx wrangler login`.
 
+### Price updates
+
+`python -m mtg_zeta.update_prices` refreshes every price in `data/cards.json`
+from Scryfall and leaves the file untouched if nothing moved. The
+[Update prices](.github/workflows/update-prices.yml) workflow runs it daily
+(or on demand from the Actions tab) and opens a PR from
+`automated/price-update`, described with what changed; merging it deploys.
+
 ## Data sources
 
 | Source | Provides |

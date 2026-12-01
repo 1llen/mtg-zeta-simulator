@@ -8,17 +8,20 @@ Two prices per pull:
             tournament-legal paper printing of the card, Zeta's own included.
             card.cheapest_other is the same with Zeta's printings left out.
 
-Safe to re-run; only the price fields are touched. Needs network, ~20 requests.
+Safe to re-run; only the price fields are touched, and the file is left alone
+entirely when no price changed. Needs network, ~10 requests.
 
-Run:  python -m mtg_zeta.update_prices [--dry-run]
+Run:  python -m mtg_zeta.update_prices [--dry-run] [--summary changes.md]
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import logging
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from .config import (
@@ -138,22 +141,126 @@ def write_database(db: dict[str, Any]) -> None:
     )
 
 
+# --- what changed ------------------------------------------------------------
+# The scheduled workflow puts this in the PR description, so a price update can
+# be reviewed without reading a 7,000-line JSON diff.
+
+
+def _offer(o: dict[str, Any] | None):
+    """The parts of a cheapest offer that matter for "did it change"."""
+    return o and (o["price_usd"], o["set"], o["collector_number"], o["finish"])
+
+
+def diff(old: dict[str, Any], new: dict[str, Any]) -> dict[str, list]:
+    """Every exact and cheapest price that differs between two databases."""
+    before = {c["oracle_id"]: c for c in old["cards"]}
+    exact, cheapest = [], []
+    for card in new["cards"]:
+        was = before.get(card["oracle_id"], {})
+        for treatment, p in card["printings"].items():
+            old_price = was.get("printings", {}).get(treatment, {}).get("price_usd")
+            if old_price != p["price_usd"]:
+                exact.append((card["name"], treatment, p["collector_number"], old_price, p["price_usd"]))
+        for field in ("cheapest", "cheapest_other"):
+            if _offer(was.get(field)) != _offer(card[field]):
+                cheapest.append((card["name"], field, was.get(field), card[field]))
+    return {"exact": exact, "cheapest": cheapest}
+
+
+def _money(v: float | None) -> str:
+    return "—" if v is None else f"${v:,.2f}"
+
+
+def _delta(was: float | None, now: float | None) -> str:
+    if was is None or now is None:
+        return ""
+    sign = "+" if now >= was else "−"
+    pct = f" ({sign}{abs(now - was) / was:.0%})" if was else ""
+    return f"{sign}${abs(now - was):,.2f}{pct}"
+
+
+def summary_markdown(changes: dict[str, list], db: dict[str, Any], top: int = 15) -> str:
+    exact = changes["exact"]
+    cheapest = [c for c in changes["cheapest"] if c[1] == "cheapest"]
+    n_printings = sum(len(c["printings"]) for c in db["cards"])
+    date = db.get("prices_updated_at", "")[:10]
+
+    lines = [f"Scryfall prices as of {date}.", ""]
+    if not exact and not changes["cheapest"]:
+        return "\n".join(lines + ["No prices changed."]) + "\n"
+
+    lines += [
+        f"- **{len(exact)}** of {n_printings} Zeta printing prices changed",
+        f"- **{len(cheapest)}** of {len(db['cards'])} cheapest-printing prices changed",
+    ]
+
+    gained = [e for e in exact if e[3] is None]
+    lost = [e for e in exact if e[4] is None]
+    if gained:
+        lines += ["", "**Newly priced**", ""]
+        lines += [f"- {n} #{num} ({t}): {_money(now)}" for n, t, num, _, now in gained]
+    if lost:
+        lines += ["", "**No longer priced**", ""]
+        lines += [f"- {n} #{num} ({t}): was {_money(was)}" for n, t, num, was, _ in lost]
+
+    movers = sorted(
+        (e for e in exact if e[3] is not None and e[4] is not None),
+        key=lambda e: abs(e[4] - e[3]),
+        reverse=True,
+    )[:top]
+    if movers:
+        lines += ["", f"**Biggest Zeta printing moves** (top {len(movers)})", ""]
+        lines += ["| Card | Printing | Was | Now | Change |", "| --- | --- | --- | ---: | ---: |"]
+        lines += [
+            f"| {n} | #{num} {t} | {_money(was)} | {_money(now)} | {_delta(was, now)} |"
+            for n, t, num, was, now in movers
+        ]
+
+    cheap_movers = sorted(
+        cheapest,
+        key=lambda c: abs((c[3] or {}).get("price_usd", 0) - (c[2] or {}).get("price_usd", 0)),
+        reverse=True,
+    )[:top]
+    if cheap_movers:
+        lines += ["", f"**Biggest cheapest-printing moves** (top {len(cheap_movers)})", ""]
+        lines += ["| Card | Was | Now | Now from | Change |", "| --- | ---: | ---: | --- | ---: |"]
+        for name, _, was, now in cheap_movers:
+            w, n = (was or {}).get("price_usd"), (now or {}).get("price_usd")
+            source = f"{now['set_name']} #{now['collector_number']}" if now else "—"
+            lines.append(f"| {name} | {_money(w)} | {_money(n)} | {source} | {_delta(w, n)} |")
+
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Refresh Scryfall prices in cards.json.")
     parser.add_argument("--dry-run", action="store_true", help="fetch and check, don't write")
+    parser.add_argument("--summary", type=Path, help="write a Markdown summary of the changes here")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)-7s %(message)s")
 
-    db = json.loads(CARDS_JSON.read_text(encoding="utf-8"))
+    old = json.loads(CARDS_JSON.read_text(encoding="utf-8"))
+    db = copy.deepcopy(old)
     apply_prices(db)
     check(db)
 
     zeta_cheapest = sum(bool(c["cheapest"] and c["cheapest"]["zeta"]) for c in db["cards"])
     log.info("Zeta is the cheapest printing for %d/%d cards", zeta_cheapest, len(db["cards"]))
 
+    changes = diff(old, db)
+    log.info(
+        "%d Zeta printing and %d cheapest prices changed",
+        len(changes["exact"]), len(changes["cheapest"]),
+    )
+    if args.summary:
+        args.summary.write_text(summary_markdown(changes, db), encoding="utf-8")
+
     if args.dry_run:
         log.info("dry run, %s not written", CARDS_JSON.name)
+    elif not changes["exact"] and not changes["cheapest"]:
+        # Leave the file, timestamp and all, untouched: no change, no PR.
+        log.info("no price changes, %s left as is", CARDS_JSON.name)
     else:
         write_database(db)
         log.info("wrote %s", CARDS_JSON)

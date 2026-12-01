@@ -1,0 +1,56 @@
+# Daily Scryfall price refresh. Opens (or refreshes) one PR with the new
+# data/cards.json and a summary of what moved; merging it deploys the site via
+# Cloudflare Workers Builds. Runs on a schedule, or from the Actions tab.
+name: Update prices
+
+on:
+  schedule:
+    # Daily at 15:17 UTC. Scryfall refreshes prices once a day; the odd minute
+    # stays clear of the top-of-the-hour rush on shared runners.
+    - cron: "17 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      # update_prices needs only requests; the rest of requirements.txt is for
+      # scraping, images and charts.
+      - run: pip install "requests>=2.32"
+
+      - name: Fetch prices
+        run: python -m mtg_zeta.update_prices --summary "$RUNNER_TEMP/prices.md"
+
+      - name: Add summary to the run page
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/prices.md" ]; then
+            cat "$RUNNER_TEMP/prices.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # No-op when cards.json is unchanged. The branch is fixed, so an unmerged
+      # PR is updated in place each day rather than a new one piling up.
+      - name: Open or update the PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automated/price-update
+          delete-branch: true
+          add-paths: data/cards.json
+          commit-message: Update Scryfall prices
+          title: Update Scryfall prices
+          body-path: ${{ runner.temp }}/prices.md
