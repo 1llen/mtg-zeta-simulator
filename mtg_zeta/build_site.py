@@ -80,15 +80,13 @@ ART_WIDTH = 300
 ART_QUALITY = 70
 
 # Fields the page actually reads. Everything else in cards.json -- mana costs,
-# type lines, the foil and euro price tiers -- is real data that nothing on this
-# page touches, and carrying it would be most of the bundle's JSON.
-#
-# Both USD tiers travel even though app.js totals only one of them (its
-# PRICE_FIELD, currently price_usd_market). They are 121 floats, ~2 KB against
-# a 110 KB page, and carrying both means flipping that one line in app.js keeps
-# working in a bundle instead of silently pricing every card at "no listings".
-CARD_FIELDS = ("oracle_id", "name", "rarity", "price_usd", "price_usd_market")
-PRINTING_FIELDS = ("scryfall_id", "image_file")
+# type lines, the older manavalue price tiers -- is real data that nothing on
+# this page touches, and carrying it would be most of the bundle's JSON.
+CARD_FIELDS = ("oracle_id", "name", "rarity")
+# collector_number lets the "?" say which treatment a Zeta "cheapest" is.
+PRINTING_FIELDS = ("scryfall_id", "image_file", "price_usd", "collector_number")
+# card.cheapest and card.cheapest_other, minus the Scryfall link nothing shows.
+CHEAPEST_FIELDS = ("price_usd", "finish", "set_name", "collector_number", "zeta")
 
 
 # --- database ---------------------------------------------------------------
@@ -104,6 +102,9 @@ def trim_database(db: dict[str, Any], source: str, size: str) -> dict[str, Any]:
     cards = []
     for card in db["cards"]:
         trimmed = {k: card[k] for k in CARD_FIELDS}
+        for field in ("cheapest", "cheapest_other"):
+            offer = card[field]
+            trimmed[field] = offer and {k: offer[k] for k in CHEAPEST_FIELDS}
         printings = {}
         for treatment in TREATMENT_ORDER:
             printing = card["printings"][treatment]

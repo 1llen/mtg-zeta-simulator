@@ -75,10 +75,18 @@
     <div class="row" id="row"></div>
 
     <div class="ledger" id="ledger">
-      <p class="ledger-total f-cambria-b">
-        <span class="ledger-label f-opensans">Pack value</span>
-        <span class="ledger-value" id="total">$0.00</span>
-      </p>
+      <div class="ledger-totals">
+        <p class="ledger-total f-cambria-b">
+          <span class="ledger-label f-opensans">Exact value</span>
+          <span class="ledger-value" id="total-exact">$0.00</span>
+        </p>
+        <p class="ledger-total f-cambria-b">
+          <span class="ledger-label f-opensans">Cheapest value</span>
+          <span class="ledger-value" id="total-cheapest">$0.00</span>
+        </p>
+      </div>
+      <!-- Explains the asterisk; always present so it never shifts the buttons. -->
+      <p class="ledger-note f-helvetica" id="note"></p>
       <div class="ledger-actions">
         <button class="btn f-arial-b" id="again">Open another pack</button>
         <button class="btn ghost f-garamond-b" id="reset">Back to pack</button>
@@ -87,6 +95,9 @@
     </div>
   </section>
 </main>
+
+<!-- Shared by every "?" on the cards; app.js fills and positions it. -->
+<div class="tip" id="tip" role="tooltip" hidden></div>
 
 <footer class="colophon" id="colophon">
   <p class="f-helvetica" id="status">Loading the set&hellip;</p>

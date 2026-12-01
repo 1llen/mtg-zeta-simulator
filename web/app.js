@@ -49,7 +49,10 @@ const el = {
 	pack: document.getElementById("pack"),
 	reveal: document.getElementById("reveal"),
 	row: document.getElementById("row"),
-	total: document.getElementById("total"),
+	totalExact: document.getElementById("total-exact"),
+	totalCheapest: document.getElementById("total-cheapest"),
+	note: document.getElementById("note"),
+	tip: document.getElementById("tip"),
 	run: document.getElementById("run"),
 	again: document.getElementById("again"),
 	reset: document.getElementById("reset"),
@@ -61,7 +64,10 @@ let pools = {};
 let opening = false;
 const session = {
 	packs: 0,
-	value: 0,
+	exact: 0,
+	cheapest: 0,
+	exactMissing: 0,
+	cheapestMissing: 0,
 	best: null,
 	treatments: { standard: 0, negative: 0, banding: 0 },
 };
@@ -217,16 +223,34 @@ function rerollTitleFont() {
 
 /* ----------------------------------------------------------------------- */
 
-/* Which price tier from cards.json the page shows and totals. "market" is what
-   copies actually change hands for; price_usd is the cheapest single listing,
-   which reads optimistically on anything with a thin market -- and every card
-   here has a thin market, since nothing Zeta-specific has traded yet. Both
-   tiers are in the database, so this is the only line to change to switch. */
-const PRICE_FIELD = "price_usd_market";
+/* Two prices per pull, both Scryfall (TCGplayer market), from update_prices:
+     exact     this exact Zeta printing -- null until a copy has sold
+     cheapest  the cheapest tournament-legal printing of the card, any finish,
+               Zeta's own included: what it costs to play the card
+   card.cheapest_other is the same with Zeta left out, shown behind the "?".
+   Null rather than 0 when there is no price, so money() can tell "no price"
+   apart from "free" -- the arithmetic below coalesces its own. */
+const exactOf = (pull) => pull.printing.price_usd ?? null;
+const cheapestOf = (pull) => pull.card.cheapest?.price_usd ?? null;
 
-// Null rather than 0 when a card has no price on this tier, so money() can tell
-// "no listings" apart from "free" -- the arithmetic below coalesces its own.
-const priceOf = (card) => card[PRICE_FIELD] ?? null;
+/** True when the pulled printing is itself the cheapest way to own the card. */
+function isCheapest(pull) {
+	const exact = exactOf(pull);
+	const cheapest = cheapestOf(pull);
+	return exact != null && cheapest != null && exact <= cheapest;
+}
+
+/** Sum one price over a pack, counting the cards that had none. */
+function totalOf(pulls, priceOf) {
+	let total = 0;
+	let missing = 0;
+	for (const p of pulls) {
+		const price = priceOf(p);
+		if (price == null) missing += 1;
+		else total += price;
+	}
+	return { total, missing };
+}
 
 const money = (n) =>
 	n == null
@@ -471,53 +495,238 @@ function buildCard(pull, index) {
 	name.className = "name f-cambria-b";
 	name.textContent = pull.card.name;
 
-	const line = document.createElement("span");
-	line.className = "line";
-
 	const rarity = document.createElement("span");
 	rarity.className = `rarity ${pull.rarity} f-arial-b`;
 	rarity.textContent = pull.rarity;
 
-	const price = document.createElement("span");
-	price.className = "price f-times-b";
-	price.textContent = money(priceOf(pull.card));
-
-	line.append(rarity, price);
-	meta.append(slotRow, name, line);
+	meta.append(slotRow, name, rarity, exactRow(pull), cheapestRow(pull));
 	wrap.append(frame, meta);
 
 	return wrap;
 }
 
-function renderLedger(pulls) {
-	const value = pulls.reduce((sum, p) => sum + (priceOf(p.card) || 0), 0);
-	el.total.textContent = money(value);
+function priceLabel(text) {
+	const label = document.createElement("span");
+	label.className = "price-label f-opensans";
+	label.textContent = text;
+	return label;
+}
 
-	// Only for the session line below -- this pack's own treatments are already
-	// flagged on the cards themselves, so the ledger doesn't restate them.
+/** "EXACT  $348.28", or "No price available" when nothing has sold. */
+function exactRow(pull) {
+	const row = document.createElement("span");
+	row.className = "price-row";
+
+	const exact = exactOf(pull);
+	const value = document.createElement("span");
+	if (exact == null) {
+		value.className = "price is-missing f-times";
+		value.textContent = "No price available";
+	} else {
+		value.className = "price f-times-b";
+		value.textContent = money(exact);
+	}
+
+	row.append(priceLabel("Exact"), value);
+	return row;
+}
+
+/** "CHEAPEST  $150.97 (?)", or the note when this printing is the cheapest. */
+function cheapestRow(pull) {
+	const row = document.createElement("span");
+	row.className = "price-row";
+
+	const value = document.createElement("span");
+	if (isCheapest(pull)) {
+		value.className = "price-note f-garamond-b";
+		value.textContent = "This is the cheapest printing!";
+		row.append(value);
+	} else {
+		const cheapest = cheapestOf(pull);
+		value.className =
+			cheapest == null ? "price is-missing f-times" : "price f-times-b";
+		value.textContent =
+			cheapest == null ? "No price available" : money(cheapest);
+		row.append(priceLabel("Cheapest"), value);
+	}
+
+	value.append(tipButton(pull));
+	return row;
+}
+
+/* --- the "?" behind the cheapest price ----------------------------------
+   One shared #tip, position: fixed on <body>. It can't live inside the card:
+   the row scrolls horizontally, so it clips anything that pokes out, and the
+   card's tilt transform would become the containing block for a fixed child.
+   Hover and keyboard focus show it; a click or tap pins it open, which is
+   the only way in on a touch screen; a tap anywhere else, Escape, or a
+   scroll closes it. */
+
+let tipOwner = null;
+let tipPinned = false;
+
+function tipButton(pull) {
+	const btn = document.createElement("button");
+	btn.type = "button";
+	btn.className = "tip-btn f-arial-b";
+	btn.textContent = "?";
+	btn.setAttribute("aria-label", "Cheapest printing outside the Zeta Set");
+	btn.setAttribute("aria-expanded", "false");
+
+	btn.addEventListener("pointerenter", (e) => {
+		if (e.pointerType === "mouse") showTip(btn, pull);
+	});
+	btn.addEventListener("pointerleave", (e) => {
+		if (e.pointerType === "mouse" && !tipPinned) hideTip();
+	});
+	btn.addEventListener("focus", () => {
+		if (btn.matches(":focus-visible")) showTip(btn, pull);
+	});
+	btn.addEventListener("blur", hideTip);
+	btn.addEventListener("click", () => {
+		if (tipOwner === btn && tipPinned) {
+			hideTip();
+		} else {
+			showTip(btn, pull);
+			tipPinned = true;
+		}
+	});
+	return btn;
+}
+
+function tipLine(className, text) {
+	const span = document.createElement("span");
+	span.className = className;
+	span.textContent = text;
+	return span;
+}
+
+/** "Eternal Masters #219", with the finish when it isn't plain non-foil. */
+function printingName(p) {
+	const finish = p.finish === "nonfoil" ? "" : ` · ${p.finish}`;
+	return `${p.set_name} #${p.collector_number}${finish}`;
+}
+
+function fillTip(pull) {
+	const lines = [];
+	const cheapest = pull.card.cheapest;
+	const other = pull.card.cheapest_other;
+
+	// The cheapest line shows another Zeta printing's price -- say which, so a
+	// negative pull showing the standard's price doesn't read as a mistake.
+	if (cheapest?.zeta && !isCheapest(pull)) {
+		const treatment = Object.entries(pull.card.printings).find(
+			([, p]) => String(p.collector_number) === cheapest.collector_number,
+		)?.[0];
+		const label = treatment ? db.treatments[treatment].label : "Zeta";
+		lines.push(
+			tipLine("tip-label f-opensans", "Cheapest overall"),
+			tipLine("tip-where f-helvetica", `The ${label} printing, #${cheapest.collector_number}`),
+		);
+	}
+
+	lines.push(tipLine("tip-label f-opensans", "Cheapest outside the Zeta Set"));
+	if (other) {
+		lines.push(
+			tipLine("tip-value f-times-b", money(other.price_usd)),
+			tipLine("tip-where f-helvetica", printingName(other)),
+		);
+	} else {
+		lines.push(tipLine("tip-where f-helvetica", "No price available"));
+	}
+	el.tip.replaceChildren(...lines);
+}
+
+function showTip(btn, pull) {
+	if (tipOwner && tipOwner !== btn) tipOwner.setAttribute("aria-expanded", "false");
+	tipOwner = btn;
+	tipPinned = false;
+	btn.setAttribute("aria-expanded", "true");
+	btn.setAttribute("aria-describedby", "tip");
+	fillTip(pull);
+	el.tip.hidden = false;
+
+	// Above the button, clamped to the viewport; below it if there's no room.
+	const margin = 8;
+	const b = btn.getBoundingClientRect();
+	const t = el.tip.getBoundingClientRect();
+	const left = Math.min(
+		Math.max(margin, b.left + b.width / 2 - t.width / 2),
+		window.innerWidth - t.width - margin,
+	);
+	let top = b.top - t.height - margin;
+	if (top < margin) top = b.bottom + margin;
+	el.tip.style.left = `${left}px`;
+	el.tip.style.top = `${top}px`;
+}
+
+function hideTip() {
+	if (!tipOwner) return;
+	tipOwner.setAttribute("aria-expanded", "false");
+	tipOwner.removeAttribute("aria-describedby");
+	tipOwner = null;
+	tipPinned = false;
+	el.tip.hidden = true;
+}
+
+document.addEventListener("pointerdown", (e) => {
+	if (tipOwner && !tipOwner.contains(e.target)) hideTip();
+});
+document.addEventListener("keydown", (e) => {
+	if (e.key === "Escape") hideTip();
+});
+// Capture, so the row's own horizontal scroll counts too.
+document.addEventListener("scroll", hideTip, true);
+window.addEventListener("resize", hideTip);
+
+/* --- ledger --------------------------------------------------------------
+   A total with a card missing its price is a floor, not a total, so it
+   carries an asterisk and the note under it says how many were left out. */
+
+const starred = (amount, missing) => money(amount) + (missing ? "*" : "");
+
+function renderLedger(pulls) {
+	const exact = totalOf(pulls, exactOf);
+	const cheapest = totalOf(pulls, cheapestOf);
+	el.totalExact.textContent = starred(exact.total, exact.missing);
+	el.totalCheapest.textContent = starred(cheapest.total, cheapest.missing);
+
+	const missing = Math.max(exact.missing, cheapest.missing);
+	el.note.textContent = missing
+		? `* Leaves out ${missing} card${missing === 1 ? "" : "s"} with no price available.`
+		: "";
+
+	// Best pull by exact price. Only for the session line below -- this pack's
+	// own treatments are already flagged on the cards, so the ledger doesn't
+	// restate them.
 	const best = pulls.reduce((a, b) =>
-		(priceOf(b.card) || 0) > (priceOf(a.card) || 0) ? b : a,
+		(exactOf(b) || 0) > (exactOf(a) || 0) ? b : a,
 	);
 
 	session.packs += 1;
-	session.value += value;
+	session.exact += exact.total;
+	session.cheapest += cheapest.total;
+	session.exactMissing += exact.missing;
+	session.cheapestMissing += cheapest.missing;
 	for (const p of pulls) session.treatments[p.treatment] += 1;
-	if (!session.best || (priceOf(best.card) || 0) > (session.best.price || 0)) {
-		session.best = { name: best.card.name, price: priceOf(best.card) };
+	if (exactOf(best) != null && exactOf(best) > (session.best?.price || 0)) {
+		session.best = { name: best.card.name, price: exactOf(best) };
 	}
 
-	const avg = session.value / session.packs;
+	const n = session.packs;
 	const nonStandard = session.treatments.negative + session.treatments.banding;
 	el.run.textContent =
-		`${session.packs} pack${session.packs === 1 ? "" : "s"} this session · ` +
-		`average ${money(avg)} · ` +
-		`${nonStandard} of ${session.packs * db.pack.size} cards non-standard · ` +
-		`best ${session.best.name} ${money(session.best.price)}`;
+		`${n} pack${n === 1 ? "" : "s"} this session · ` +
+		`average ${starred(session.exact / n, session.exactMissing)} exact, ` +
+		`${starred(session.cheapest / n, session.cheapestMissing)} cheapest · ` +
+		`${nonStandard} of ${n * db.pack.size} cards non-standard` +
+		(session.best ? ` · best ${session.best.name} ${money(session.best.price)}` : "");
 }
 
 /* --- flow --------------------------------------------------------------- */
 
 function deal(pulls) {
+	hideTip();
 	rerollTitleFont();
 	el.row.replaceChildren(...pulls.map(buildCard));
 	renderLedger(pulls);
@@ -552,6 +761,7 @@ function again() {
 }
 
 function reset() {
+	hideTip();
 	el.reveal.hidden = true;
 	el.row.replaceChildren();
 	el.stage.classList.remove("is-gone");
