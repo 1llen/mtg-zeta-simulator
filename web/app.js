@@ -571,7 +571,7 @@ function cheapestRow(pull) {
 	const value = document.createElement("span");
 	if (isCheapest(pull)) {
 		value.className = "price-note f-opensans";
-		value.textContent = "Cheapest printing!";
+		value.textContent = "Cheapest printing";
 		row.append(value);
 	} else {
 		const cheapest = cheapestOf(pull);
@@ -822,6 +822,11 @@ function renderStats() {
 	el.statsGrid.replaceChildren(
 		statTile("Packs opened", String(n), plural(s.cards, "card")),
 		statTile(
+			"Unique cards",
+			`${s.unique} of ${db.set_size}`,
+			`${pct(s.unique / db.set_size)} of the set`,
+		),
+		statTile(
 			"Average pack · Zeta",
 			starred(s.exact / n, s.exactMissing),
 			`${starred(s.exact, s.exactMissing)} in all`,
@@ -832,14 +837,14 @@ function renderStats() {
 			`${starred(s.cheapest, s.cheapestMissing)} in all`,
 		),
 		statTile(
-			"Cheapest pack",
-			starred(s.lowest.exact.total, s.lowest.exact.missing),
-			`Pack ${s.lowest.number} · Zeta prices`,
-		),
-		statTile(
 			"Most expensive pack",
 			starred(s.highest.exact.total, s.highest.exact.missing),
 			`Pack ${s.highest.number} · Zeta prices`,
+		),
+		statTile(
+			"Cheapest pack",
+			starred(s.lowest.exact.total, s.lowest.exact.missing),
+			`Pack ${s.lowest.number} · Zeta prices`,
 		),
 		statTile(
 			"Best pull",
@@ -848,18 +853,13 @@ function renderStats() {
 				? `${money(exactOf(best))} · ${db.treatments[best.treatment].label} · pack ${best.pack}`
 				: "Nothing priced yet",
 		),
-		treatmentTile("Negative prints", s.negative, s, "negative"),
-		treatmentTile("Color banding prints", s.banding, s, "banding"),
 		statTile(
 			"Rares · mythics",
 			`${s.rare} · ${s.mythic}`,
 			`${pct((s.rare + s.mythic) / s.cards)} of cards`,
 		),
-		statTile(
-			"Unique cards",
-			`${s.unique} of ${db.set_size}`,
-			`${pct(s.unique / db.set_size)} of the set`,
-		),
+		treatmentTile("Negative prints", s.negative, s, "negative"),
+		treatmentTile("Color banding prints", s.banding, s, "banding"),
 	);
 	el.statsNote.textContent = missingNote(Math.max(s.exactMissing, s.cheapestMissing));
 	renderPulls();

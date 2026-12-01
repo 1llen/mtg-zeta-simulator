@@ -1112,9 +1112,14 @@ main > .reveal {
 	scroll-margin-top: 1rem;
 }
 
+/* Set like the ledger's "Zeta printings" / "Cheapest printings" labels. */
 .stats-title {
 	margin: 0 0 1rem;
-	font-size: 1.5rem;
+	font-size: 0.66rem;
+	font-weight: 400;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--ink-dim);
 	text-align: center;
 }
 
@@ -1269,15 +1274,16 @@ main > .reveal {
 	outline: 2px solid var(--ink);
 }
 
+/* Paragraphs and the facts under the rule share one face and size; only the
+   colour sets the facts apart. */
 .info p {
-	margin: 0 0 0.65rem;
-	font-size: 0.84rem;
-	line-height: 1.45;
+	margin: 0 0 0.7rem;
+	font-size: 0.9rem;
+	line-height: 1.5;
 }
 
 .info .info-meta {
-	margin-bottom: 0.25rem;
-	font-size: 0.74rem;
+	margin-bottom: 0.35rem;
 	color: var(--ink-dim);
 }
 
