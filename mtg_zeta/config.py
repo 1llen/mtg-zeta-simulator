@@ -57,10 +57,33 @@ SCRYFALL_SEARCH_URL = (
     f"&q=e%3A{SCRYFALL_SET_CODE}&unique=prints"
 )
 
+SCRYFALL_SEARCH_BASE = "https://api.scryfall.com/cards/search"
+
+# Browser UA for the HTML spoiler pages. Scryfall asks API clients to name
+# themselves instead, so it gets its own.
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+SCRYFALL_USER_AGENT = "ZetaPackSimulator/1.0"
+
+# --- Prices ------------------------------------------------------------------
+# Scryfall's usd / usd_foil / usd_etched are TCGplayer market prices, refreshed
+# once a day. A card's "cheapest" price is the lowest of those across every
+# printing that can be played in a sanctioned game, Zeta's own included.
+PRICE_FINISHES = {"usd": "nonfoil", "usd_foil": "foil", "usd_etched": "etched"}
+
+# Scryfall's `legalities` belongs to the card, not the printing -- the
+# gold-bordered World Championship Chrome Mox reads as vintage-legal -- so
+# tournament legality has to be judged from the printing itself.
+ILLEGAL_SET_TYPES = {"memorabilia", "token", "minigame"}  # WC decks, CE, 30A, art series
+ILLEGAL_BORDERS = {"gold", "silver"}
+ILLEGAL_PROMO_TYPES = {"playtest"}
+ILLEGAL_SECURITY_STAMPS = {"acorn"}
+
+# update_prices refuses to write if Scryfall returns less than this. At launch,
+# 352 of 363 printings had a price and every card had a legal priced printing.
+MIN_EXACT_PRICED = 0.80
 
 # Scryfall serves several renderings of each print. "png" is the largest
 # (745x1040) and the only one with real transparency on the rounded corners.

@@ -1,9 +1,10 @@
 """Join Scryfall, manavalue and draftsim into data/cards.json.
 
-Scryfall is authoritative for card identity and for the three print treatments;
-manavalue supplies prices; draftsim is kept as an independent cross-check on the
-rarities. Each of the 121 cards ends up with a `printings` map holding its
-standard, negative and banding versions.
+Scryfall is authoritative for card identity, the three print treatments and
+prices (see update_prices); manavalue supplies the older all-printings price
+tiers; draftsim is kept as an independent cross-check on the rarities. Each of
+the 121 cards ends up with a `printings` map holding its standard, negative and
+banding versions.
 
 Run:  python -m mtg_zeta.build_database [--refresh]
 """
@@ -11,7 +12,6 @@ Run:  python -m mtg_zeta.build_database [--refresh]
 from __future__ import annotations
 
 import argparse
-import json
 import logging
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -36,6 +36,7 @@ from .config import (
 from .fetch import fetch_draftsim, fetch_manavalue
 from .parsers import parse_draftsim, parse_manavalue
 from .scryfall import fetch_prints
+from .update_prices import apply_prices, check, write_database
 
 log = logging.getLogger(__name__)
 
@@ -264,10 +265,9 @@ def main() -> None:
         fetch_manavalue(refresh=True)
 
     database = build()
-    CARDS_JSON.parent.mkdir(parents=True, exist_ok=True)
-    CARDS_JSON.write_text(
-        json.dumps(database, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
+    apply_prices(database)
+    check(database)
+    write_database(database)
 
     cards = database["cards"]
     priced = [c["price_usd"] for c in cards if c["price_usd"] is not None]
