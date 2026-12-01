@@ -512,7 +512,7 @@ function priceLabel(text) {
 	return label;
 }
 
-/** "EXACT  $348.28", or "No price available" when nothing has sold. */
+/** "ZETA PRINTING  $348.28", or "No price available" when nothing has sold. */
 function exactRow(pull) {
 	const row = document.createElement("span");
 	row.className = "price-row";
@@ -527,11 +527,13 @@ function exactRow(pull) {
 		value.textContent = money(exact);
 	}
 
-	row.append(priceLabel("Exact"), value);
+	row.append(priceLabel("Zeta printing"), value);
 	return row;
 }
 
-/** "CHEAPEST  $150.97 (?)", or the note when this printing is the cheapest. */
+/** "CHEAPEST  $150.97 (?)", or the note when this printing is the cheapest.
+    The "?" only appears when the cheapest copy is a Zeta printing -- otherwise
+    the cheapest non-Zeta printing it would name is this same price. */
 function cheapestRow(pull) {
 	const row = document.createElement("span");
 	row.className = "price-row";
@@ -539,7 +541,7 @@ function cheapestRow(pull) {
 	const value = document.createElement("span");
 	if (isCheapest(pull)) {
 		value.className = "price-note f-garamond-b";
-		value.textContent = "This is the cheapest printing!";
+		value.textContent = "Cheapest printing!";
 		row.append(value);
 	} else {
 		const cheapest = cheapestOf(pull);
@@ -550,7 +552,7 @@ function cheapestRow(pull) {
 		row.append(priceLabel("Cheapest"), value);
 	}
 
-	value.append(tipButton(pull));
+	if (pull.card.cheapest?.zeta) value.append(tipButton(pull));
 	return row;
 }
 
@@ -717,7 +719,7 @@ function renderLedger(pulls) {
 	const nonStandard = session.treatments.negative + session.treatments.banding;
 	el.run.textContent =
 		`${n} pack${n === 1 ? "" : "s"} this session · ` +
-		`average ${starred(session.exact / n, session.exactMissing)} exact, ` +
+		`average ${starred(session.exact / n, session.exactMissing)} Zeta, ` +
 		`${starred(session.cheapest / n, session.cheapestMissing)} cheapest · ` +
 		`${nonStandard} of ${n * db.pack.size} cards non-standard` +
 		(session.best ? ` · best ${session.best.name} ${money(session.best.price)}` : "");

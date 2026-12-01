@@ -807,14 +807,13 @@ main > .reveal {
 	color: var(--mythic);
 }
 
-/* Label left, value right; a long value ("No price available") wraps under
-   its label on the narrowest cards rather than squeezing it. */
+/* Value under its label. Side by side, "ZETA PRINTING  $348.28" needs ~145px
+   and cards shrink to 104px, so captions would wrap wherever each overflowed;
+   stacked, all seven break the same way at every width. */
 .price-row {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	column-gap: 0.4rem;
+	flex-direction: column;
+	align-items: flex-start;
 }
 
 .price-label {
@@ -825,7 +824,6 @@ main > .reveal {
 }
 
 .price {
-	margin-left: auto;
 	font-size: 0.86rem;
 	white-space: nowrap;
 }
@@ -835,9 +833,10 @@ main > .reveal {
 	color: var(--ink-dim);
 }
 
+/* Sized so "Cheapest printing!" and its "?" hold one line on a 104px card. */
 .price-note {
-	font-size: 0.74rem;
-	line-height: 1.2;
+	font-size: 0.68rem;
+	white-space: nowrap;
 }
 
 /* The "?" draws at ~13px but takes taps across ~29px, via the inset ::before. */
@@ -938,12 +937,27 @@ main > .reveal {
 	font-size: 1.9rem;
 }
 
+/* Stacked, with the labels right-aligned and the amounts left-aligned on one
+   shared axis, so the two dollar figures line up whatever the label widths. */
 .ledger-totals {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	column-gap: 2rem;
-	row-gap: 0.2rem;
+	display: grid;
+	grid-template-columns: auto auto;
+	column-gap: 0.7rem;
+	row-gap: 0.15rem;
+}
+
+.ledger-totals .ledger-total {
+	display: grid;
+	grid-template-columns: subgrid;
+	grid-column: span 2;
+}
+
+.ledger-totals .ledger-label {
+	justify-self: end;
+}
+
+.ledger-totals .ledger-value {
+	justify-self: start;
 }
 
 .ledger-note {
