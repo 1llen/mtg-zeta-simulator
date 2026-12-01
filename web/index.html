@@ -35,6 +35,15 @@
        is opened, so the masthead never settles into a house style. -->
   <h1 class="kicker f-times" id="kicker">Magic the Gathering: Zeta Set by MSCHF</h1>
 
+  <div class="masthead-tools">
+  <button class="info-btn" id="info-open" type="button" aria-label="About this simulator"
+          aria-haspopup="dialog" aria-controls="info">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="12" cy="5" r="2.2" />
+      <path d="M9.6 9.6h3.9v9.2h2v2.4H8.6v-2.4h2v-6.8h-1z" />
+    </svg>
+  </button>
+
   <!-- role="switch" rather than a checkbox: there is no form here, and the
        pressed/unpressed reading is exactly what a screen reader should get. -->
   <button class="theme-switch" id="theme" type="button" role="switch"
@@ -54,6 +63,7 @@
       <span class="theme-knob"></span>
     </span>
   </button>
+  </div>
 </header>
 
 <main>
@@ -67,7 +77,7 @@
            draggable="false" decoding="async" fetchpriority="high">
     </button>
 
-    <p class="pack-hint f-opensans">click to open</p>
+    <p class="pack-hint f-opensans" id="hint">click to open</p>
   </section>
 
   <!-- ============ STAGE 2: the opened pack ============ -->
@@ -92,17 +102,63 @@
         <button class="btn ghost f-garamond-b" id="reset">Back to pack</button>
       </div>
       <p class="ledger-run f-cambria" id="run"></p>
+
+      <button class="stats-toggle" id="stats-toggle" type="button"
+              aria-expanded="false" aria-controls="stats">
+        <span class="stats-toggle-label f-opensans">stats</span>
+        <svg class="stats-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" />
+        </svg>
+      </button>
     </div>
+
+    <!-- ============ Session stats, revealed by the arrow above ============ -->
+    <section class="stats" id="stats" aria-labelledby="stats-title" hidden>
+      <h2 class="stats-title f-times-b" id="stats-title">Stats from this session</h2>
+      <dl class="stats-grid" id="stats-grid"></dl>
+      <p class="stats-note f-helvetica" id="stats-note"></p>
+
+      <div class="pulls-head">
+        <h3 class="pulls-title f-opensans">Every card pulled</h3>
+        <div class="sort" role="group" aria-label="Sort cards by">
+          <button class="sort-btn f-arial-b" type="button" data-sort="recent" aria-pressed="true">Most recent</button>
+          <button class="sort-btn f-arial-b" type="button" data-sort="price" aria-pressed="false">Price</button>
+          <button class="sort-btn f-arial-b" type="button" data-sort="name" aria-pressed="false">A&ndash;Z</button>
+        </div>
+      </div>
+      <div class="pulls" id="pulls"></div>
+    </section>
   </section>
 </main>
 
 <!-- Shared by every "?" on the cards; app.js fills and positions it. -->
 <div class="tip" id="tip" role="tooltip" hidden></div>
 
-<footer class="colophon" id="colophon">
-  <p class="f-helvetica" id="status">Loading the set&hellip;</p>
-  <p class="f-garamond" id="odds"></p>
-</footer>
+<!-- What the footer used to say, behind the "i" in the masthead. -->
+<dialog class="info" id="info" aria-labelledby="info-title">
+  <h2 class="info-title f-cambria-b" id="info-title">About</h2>
+  <button class="info-close f-arial" id="info-close" type="button" aria-label="Close">&times;</button>
+
+  <p class="f-garamond">
+    Open simulated boosters of Secret Lair x MSCHF: The Zeta Set. Every card
+    shows two prices:
+  </p>
+  <p class="f-garamond">
+    <b>Zeta printing</b> is what that exact printing sells for &mdash; the
+    treatment you pulled. Some have not sold yet and show no price.
+  </p>
+  <p class="f-garamond">
+    <b>Cheapest</b> is the lowest price for the same card in any
+    tournament-legal printing, any set and any finish, Zeta's own included.
+  </p>
+
+  <hr class="info-rule">
+
+  <p class="info-meta f-helvetica" id="status">Loading the set&hellip;</p>
+  <p class="info-meta f-helvetica" id="odds"></p>
+  <p class="info-meta f-helvetica" id="prices"></p>
+</dialog>
 
 <script src="app.js"></script>
 </body>

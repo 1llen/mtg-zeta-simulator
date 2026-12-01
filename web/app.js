@@ -43,10 +43,14 @@ if (imageSource === "embedded" && !window.ZETA_IMAGES) {
 const el = {
 	theme: document.getElementById("theme"),
 	kicker: document.getElementById("kicker"),
-	colophon: document.getElementById("colophon"),
+	info: document.getElementById("info"),
+	infoOpen: document.getElementById("info-open"),
+	infoClose: document.getElementById("info-close"),
 	odds: document.getElementById("odds"),
+	prices: document.getElementById("prices"),
 	stage: document.getElementById("stage"),
 	pack: document.getElementById("pack"),
+	hint: document.getElementById("hint"),
 	reveal: document.getElementById("reveal"),
 	row: document.getElementById("row"),
 	totalExact: document.getElementById("total-exact"),
@@ -57,20 +61,23 @@ const el = {
 	again: document.getElementById("again"),
 	reset: document.getElementById("reset"),
 	status: document.getElementById("status"),
+	statsToggle: document.getElementById("stats-toggle"),
+	stats: document.getElementById("stats"),
+	statsGrid: document.getElementById("stats-grid"),
+	statsNote: document.getElementById("stats-note"),
+	pulls: document.getElementById("pulls"),
+	sortButtons: document.querySelectorAll(".sort-btn"),
 };
 
 let db = null;
 let pools = {};
 let opening = false;
-const session = {
-	packs: 0,
-	exact: 0,
-	cheapest: 0,
-	exactMissing: 0,
-	cheapestMissing: 0,
-	best: null,
-	treatments: { standard: 0, negative: 0, banding: 0 },
-};
+
+/* Every pack opened this visit, in order: { number, pulls, exact, cheapest },
+   where exact and cheapest are totalOf() results. The ledger line and the
+   stats section are both derived from this, so they can't disagree. */
+const session = { packs: [] };
+let sortBy = "recent";
 
 /* --- light / dark ------------------------------------------------------
    The choice lives in localStorage and is written to <html data-theme>; with
@@ -273,7 +280,8 @@ async function load() {
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
 			db = await res.json();
 		} catch (err) {
-			el.status.textContent =
+			el.hint.classList.add("is-error");
+			el.hint.textContent = el.status.textContent =
 				"Could not load data/cards.json — serve the project root over HTTP " +
 				"(python -m mtg_zeta.serve) rather than opening this file directly.";
 			el.pack.disabled = true;
@@ -295,13 +303,22 @@ async function load() {
 		`${db.pack.size}-card boosters`;
 	el.odds.textContent = `${slotSentence()} · ${treatmentSentence()}`;
 
-	// Which of the three image sources this copy is running is worth being able
-	// to check, but not worth a line of its own in the colophon.
-	el.colophon.title = {
-		local: "Card art: the local images/ tree",
-		scryfall: `Card art: Scryfall, ${remoteSize} rendering`,
-		embedded: "Card art: embedded in this page",
+	const updated = db.prices_updated_at
+		? new Date(db.prices_updated_at).toLocaleDateString("en-US", {
+				year: "numeric",
+				month: "long",
+				day: "numeric",
+			})
+		: null;
+	const art = {
+		local: "card art from the local images/ tree",
+		scryfall: "card art from Scryfall",
+		embedded: "card art embedded in this page",
 	}[imageSource];
+	el.prices.textContent =
+		"Prices: Scryfall (TCGplayer market, USD)" +
+		(updated ? `, updated ${updated}` : "") +
+		` · ${art}`;
 
 	// Deep link straight to an opened pack, handy when tweaking the layout.
 	if (location.hash === "#open") open();
@@ -418,6 +435,8 @@ function openPack() {
 				// the rarity line beneath it.
 				slotLabel: slot.count > 1 ? `${label} ${i + 1}` : label,
 				printing: card.printings[treatment],
+				// Rolled once, so the card keeps its lean in the stats grid.
+				tilt: `${(Math.random() * 3 - 1.5).toFixed(2)}deg`,
 			});
 		}
 	}
@@ -444,20 +463,19 @@ function imageFor(pull) {
 	return urls[remoteSize] || urls.normal || printing.image_url;
 }
 
-function buildCard(pull, index) {
+/** One card. Dealt into the row by default; `inGrid` builds the stats-grid
+    copy instead, which skips the deal and is labelled by pack, not slot. */
+function buildCard(pull, index, inGrid = false) {
 	const wrap = document.createElement("figure");
-	wrap.className = "card is-dealing";
+	wrap.className = inGrid ? "card" : "card is-dealing";
 	// A little hand-laid tilt so the row doesn't read as a spreadsheet. Widening
 	// this past 1.5deg means widening the .row gap floor in style.css to match:
 	// a tilted card's bottom corners carry its rarity and price out toward its
 	// neighbours, and the gap is sized to absorb exactly this much lean.
-	wrap.style.setProperty(
-		"--tilt",
-		`${(Math.random() * 3 - 1.5).toFixed(2)}deg`,
-	);
+	wrap.style.setProperty("--tilt", pull.tilt);
 	// The stagger lives in CSS as an animation-delay, so no timers are needed
 	// and nothing can leave a card behind if a callback is dropped.
-	wrap.style.setProperty("--delay", `${120 + index * 105}ms`);
+	if (!inGrid) wrap.style.setProperty("--delay", `${120 + index * 105}ms`);
 
 	const frame = document.createElement("div");
 	frame.className = "card-frame";
@@ -465,7 +483,8 @@ function buildCard(pull, index) {
 	const img = document.createElement("img");
 	img.src = imageFor(pull);
 	img.alt = `${pull.card.name} — ${db.treatments[pull.treatment].label}`;
-	img.loading = "eager";
+	// The grid can run to hundreds of cards; only fetch what scrolls into view.
+	img.loading = inGrid ? "lazy" : "eager";
 	img.decoding = "async";
 	frame.appendChild(img);
 
@@ -480,7 +499,7 @@ function buildCard(pull, index) {
 
 	const slot = document.createElement("span");
 	slot.className = "slot f-opensans";
-	slot.textContent = pull.slotLabel;
+	slot.textContent = inGrid ? `Pack ${pull.pack}` : pull.slotLabel;
 	slotRow.appendChild(slot);
 
 	if (pull.treatment !== "standard") {
@@ -540,7 +559,7 @@ function cheapestRow(pull) {
 
 	const value = document.createElement("span");
 	if (isCheapest(pull)) {
-		value.className = "price-note f-garamond-b";
+		value.className = "price-note f-opensans";
 		value.textContent = "Cheapest printing!";
 		row.append(value);
 	} else {
@@ -686,43 +705,228 @@ window.addEventListener("resize", hideTip);
    carries an asterisk and the note under it says how many were left out. */
 
 const starred = (amount, missing) => money(amount) + (missing ? "*" : "");
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-function renderLedger(pulls) {
-	const exact = totalOf(pulls, exactOf);
-	const cheapest = totalOf(pulls, cheapestOf);
-	el.totalExact.textContent = starred(exact.total, exact.missing);
-	el.totalCheapest.textContent = starred(cheapest.total, cheapest.missing);
-
-	const missing = Math.max(exact.missing, cheapest.missing);
-	el.note.textContent = missing
-		? `* Leaves out ${missing} card${missing === 1 ? "" : "s"} with no price available.`
+function missingNote(missing) {
+	return missing
+		? `* Leaves out ${plural(missing, "card")} with no price available.`
 		: "";
+}
 
-	// Best pull by exact price. Only for the session line below -- this pack's
-	// own treatments are already flagged on the cards, so the ledger doesn't
-	// restate them.
-	const best = pulls.reduce((a, b) =>
-		(exactOf(b) || 0) > (exactOf(a) || 0) ? b : a,
-	);
+/** File a dealt pack under the session, numbering it and its cards. */
+function record(pulls) {
+	const number = session.packs.length + 1;
+	pulls.forEach((p, i) => {
+		p.pack = number;
+		p.slot = i;
+	});
+	const pack = {
+		number,
+		pulls,
+		exact: totalOf(pulls, exactOf),
+		cheapest: totalOf(pulls, cheapestOf),
+	};
+	session.packs.push(pack);
+	return pack;
+}
 
-	session.packs += 1;
-	session.exact += exact.total;
-	session.cheapest += cheapest.total;
-	session.exactMissing += exact.missing;
-	session.cheapestMissing += cheapest.missing;
-	for (const p of pulls) session.treatments[p.treatment] += 1;
-	if (exactOf(best) != null && exactOf(best) > (session.best?.price || 0)) {
-		session.best = { name: best.card.name, price: exactOf(best) };
+/** Everything the ledger line and the stats section report, in one pass. */
+function summarise() {
+	const packs = session.packs;
+	const pulls = packs.flatMap((p) => p.pulls);
+	const sum = (key, part) => packs.reduce((a, p) => a + p[key][part], 0);
+	const count = (test) => pulls.filter(test).length;
+
+	// Ranked on the Zeta total; a pack missing a price ranks on what it has.
+	const byValue = [...packs].sort((a, b) => a.exact.total - b.exact.total);
+
+	let best = null;
+	for (const p of pulls) {
+		const price = exactOf(p);
+		if (price != null && (!best || price > exactOf(best))) best = p;
 	}
 
-	const n = session.packs;
-	const nonStandard = session.treatments.negative + session.treatments.banding;
+	return {
+		packs: packs.length,
+		cards: pulls.length,
+		exact: sum("exact", "total"),
+		exactMissing: sum("exact", "missing"),
+		cheapest: sum("cheapest", "total"),
+		cheapestMissing: sum("cheapest", "missing"),
+		lowest: byValue[0],
+		highest: byValue[byValue.length - 1],
+		best,
+		negative: count((p) => p.treatment === "negative"),
+		banding: count((p) => p.treatment === "banding"),
+		rare: count((p) => p.rarity === "rare"),
+		mythic: count((p) => p.rarity === "mythic"),
+		unique: new Set(pulls.map((p) => p.card.oracle_id)).size,
+		cheapestPulls: count(isCheapest),
+	};
+}
+
+function renderLedger(pack) {
+	const { exact, cheapest } = pack;
+	el.totalExact.textContent = starred(exact.total, exact.missing);
+	el.totalCheapest.textContent = starred(cheapest.total, cheapest.missing);
+	el.note.textContent = missingNote(Math.max(exact.missing, cheapest.missing));
+
+	const s = summarise();
+	const n = s.packs;
 	el.run.textContent =
-		`${n} pack${n === 1 ? "" : "s"} this session · ` +
-		`average ${starred(session.exact / n, session.exactMissing)} Zeta, ` +
-		`${starred(session.cheapest / n, session.cheapestMissing)} cheapest · ` +
-		`${nonStandard} of ${n * db.pack.size} cards non-standard` +
-		(session.best ? ` · best ${session.best.name} ${money(session.best.price)}` : "");
+		`${plural(n, "pack")} this session · ` +
+		`average ${starred(s.exact / n, s.exactMissing)} Zeta, ` +
+		`${starred(s.cheapest / n, s.cheapestMissing)} cheapest · ` +
+		`${s.negative + s.banding} of ${s.cards} cards non-standard` +
+		(s.best ? ` · best ${s.best.card.name} ${money(exactOf(s.best))}` : "");
+
+	if (!el.stats.hidden) renderStats();
+}
+
+/* --- session stats -------------------------------------------------------
+   Revealed by the arrow under the ledger, and redrawn after every pack while
+   it is open. Tiles first, then every card pulled this visit. */
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function statTile(label, value, sub) {
+	const tile = document.createElement("div");
+	tile.className = "stat";
+	const dt = document.createElement("dt");
+	dt.className = "stat-label f-opensans";
+	dt.textContent = label;
+	const dd = document.createElement("dd");
+	dd.className = "stat-value f-cambria-b";
+	dd.textContent = value;
+	const note = document.createElement("dd");
+	note.className = "stat-sub f-garamond";
+	note.textContent = sub;
+	tile.append(dt, dd, note);
+	return tile;
+}
+
+/** "4" over "4.8% of cards · 5% expected" */
+function treatmentTile(label, count, s, treatment) {
+	return statTile(
+		label,
+		String(count),
+		`${pct(count / s.cards)} of cards · ${pct(db.treatments[treatment].rate)} expected`,
+	);
+}
+
+function renderStats() {
+	const s = summarise();
+	if (!s.packs) return;
+	const n = s.packs;
+	const best = s.best;
+
+	el.statsGrid.replaceChildren(
+		statTile("Packs opened", String(n), plural(s.cards, "card")),
+		statTile(
+			"Average pack · Zeta",
+			starred(s.exact / n, s.exactMissing),
+			`${starred(s.exact, s.exactMissing)} in all`,
+		),
+		statTile(
+			"Average pack · cheapest",
+			starred(s.cheapest / n, s.cheapestMissing),
+			`${starred(s.cheapest, s.cheapestMissing)} in all`,
+		),
+		statTile(
+			"Cheapest pack",
+			starred(s.lowest.exact.total, s.lowest.exact.missing),
+			`Pack ${s.lowest.number} · Zeta prices`,
+		),
+		statTile(
+			"Most expensive pack",
+			starred(s.highest.exact.total, s.highest.exact.missing),
+			`Pack ${s.highest.number} · Zeta prices`,
+		),
+		statTile(
+			"Best pull",
+			best ? best.card.name : "—",
+			best
+				? `${money(exactOf(best))} · ${db.treatments[best.treatment].label} · pack ${best.pack}`
+				: "Nothing priced yet",
+		),
+		treatmentTile("Negative prints", s.negative, s, "negative"),
+		treatmentTile("Color banding prints", s.banding, s, "banding"),
+		statTile(
+			"Rares · mythics",
+			`${s.rare} · ${s.mythic}`,
+			`${pct((s.rare + s.mythic) / s.cards)} of cards`,
+		),
+		statTile(
+			"Unique cards",
+			`${s.unique} of ${db.set_size}`,
+			`${pct(s.unique / db.set_size)} of the set`,
+		),
+		statTile(
+			"Cheapest printings pulled",
+			String(s.cheapestPulls),
+			"pulls that were already the card's cheapest printing",
+		),
+	);
+	el.statsNote.textContent = missingNote(Math.max(s.exactMissing, s.cheapestMissing));
+	renderPulls();
+}
+
+/* Most recent: newest pack first, each in the order it was dealt. Price: by
+   Zeta price, high to low, with the unpriced last (ranked on cheapest). */
+const SORTS = {
+	recent: (a, b) => b.pack - a.pack || a.slot - b.slot,
+	price: (a, b) =>
+		(exactOf(b) ?? -1) - (exactOf(a) ?? -1) ||
+		(cheapestOf(b) ?? -1) - (cheapestOf(a) ?? -1) ||
+		SORTS.recent(a, b),
+	name: (a, b) => a.card.name.localeCompare(b.card.name) || SORTS.recent(a, b),
+};
+
+function renderPulls() {
+	const pulls = session.packs.flatMap((p) => p.pulls).sort(SORTS[sortBy]);
+	el.pulls.replaceChildren(...pulls.map((p, i) => buildCard(p, i, true)));
+}
+
+function setSort(key) {
+	sortBy = key;
+	el.sortButtons.forEach((btn) =>
+		btn.setAttribute("aria-pressed", String(btn.dataset.sort === key)),
+	);
+	hideTip();
+	renderPulls();
+}
+
+function setStatsOpen(open) {
+	el.stats.hidden = !open;
+	el.statsToggle.setAttribute("aria-expanded", String(open));
+	if (!open) return;
+
+	renderStats();
+	// Replay the slide-in each time it opens.
+	el.stats.classList.remove("is-entering");
+	void el.stats.offsetWidth;
+	el.stats.classList.add("is-entering");
+	el.stats.scrollIntoView({
+		behavior: reducedMotion.matches ? "auto" : "smooth",
+		block: "start",
+	});
+}
+
+/* --- info dialog --------------------------------------------------------- */
+
+function openInfo() {
+	hideTip();
+	el.info.showModal();
+}
+
+// A click on the backdrop lands on the <dialog> itself, but so does one on its
+// padding -- so close only when the click is outside the dialog's box.
+function infoBackdropClick(e) {
+	const r = el.info.getBoundingClientRect();
+	const inside =
+		e.clientX >= r.left && e.clientX <= r.right &&
+		e.clientY >= r.top && e.clientY <= r.bottom;
+	if (e.target === el.info && !inside) el.info.close();
 }
 
 /* --- flow --------------------------------------------------------------- */
@@ -730,8 +934,9 @@ function renderLedger(pulls) {
 function deal(pulls) {
 	hideTip();
 	rerollTitleFont();
-	el.row.replaceChildren(...pulls.map(buildCard));
-	renderLedger(pulls);
+	const pack = record(pulls);
+	el.row.replaceChildren(...pulls.map((p, i) => buildCard(p, i)));
+	renderLedger(pack);
 	el.reveal.hidden = false;
 }
 
@@ -764,16 +969,25 @@ function again() {
 
 function reset() {
 	hideTip();
+	setStatsOpen(false);
 	el.reveal.hidden = true;
 	el.row.replaceChildren();
 	el.stage.classList.remove("is-gone");
+	window.scrollTo(0, 0);
 }
 
 paintTheme();
 el.theme.addEventListener("click", toggleTheme);
+el.infoOpen.addEventListener("click", openInfo);
+el.infoClose.addEventListener("click", () => el.info.close());
+el.info.addEventListener("click", infoBackdropClick);
 
 el.pack.addEventListener("click", open);
 el.again.addEventListener("click", again);
 el.reset.addEventListener("click", reset);
+el.statsToggle.addEventListener("click", () => setStatsOpen(el.stats.hidden));
+el.sortButtons.forEach((btn) =>
+	btn.addEventListener("click", () => setSort(btn.dataset.sort)),
+);
 
 load();

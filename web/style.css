@@ -129,9 +129,6 @@
 	--paper-blend: multiply;
 	--paper-opacity: 0.16;
 
-	/* Masthead and colophon sit on a wash of white rather than bare stock, so
-     small type is never read straight off the texture. */
-	--band: rgb(255 255 255 / 0.5);
 	--grain-blend: multiply;
 	--grain-opacity: 0.14;
 }
@@ -175,7 +172,6 @@
 	--paper-blend: screen;
 	--paper-opacity: 0.14;
 
-	--band: rgb(255 255 255 / 0.07);
 	--grain-blend: screen;
 	--grain-opacity: 0.055;
 }
@@ -218,7 +214,6 @@
 		--paper-blend: screen;
 		--paper-opacity: 0.14;
 
-		--band: rgb(255 255 255 / 0.07);
 		--grain-blend: screen;
 		--grain-opacity: 0.055;
 	}
@@ -342,8 +337,10 @@
 	box-sizing: border-box;
 }
 
-html,
-body {
+/* At least a screen tall, never pinned to one: the stats section grows the
+   page well past the viewport, and a fixed-height body would centre the
+   overflow, pushing its top out of reach above the fold. */
+html {
 	height: 100%;
 }
 
@@ -358,6 +355,9 @@ body {
 		var(--page-glow) 0%,
 		var(--page) 62%
 	);
+	/* The tile is one screen tall; repeated down a long page it leaves a hard
+	   edge at every screen-height. Past the first, the plain --page shows. */
+	background-repeat: no-repeat;
 	color: var(--ink);
 	overflow-x: hidden;
 	transition:
@@ -402,14 +402,11 @@ body {
 	justify-content: center;
 	gap: 1rem;
 	padding: 1.15rem 1.5rem 0.9rem;
-	background: var(--band);
-	/* Blurs the stock showing through, not the header's own text. */
-	backdrop-filter: blur(3px);
 }
 
 .masthead .kicker {
 	margin: 0;
-	font-size: 1.02rem;
+	font-size: 1.15rem;
 	font-weight: 400;
 	letter-spacing: 0.02em;
 	text-align: center;
@@ -417,9 +414,50 @@ body {
      from twitching as the metrics change underneath it. */
 	line-height: 1.5;
 	min-height: 1.5em;
-	/* Stop short of the switch, symmetrically, so the title stays centred and
-     can never run underneath it however wide the rolled face is. */
-	max-width: calc(100% - 2 * (var(--switch-w) + 1.2rem));
+	/* Stop short of the tools, symmetrically, so the title stays centred and
+     can never run underneath them however wide the rolled face is. */
+	max-width: calc(100% - 2 * (var(--tools-w) + 1.2rem));
+}
+
+/* The info button and the theme switch, pinned top right. The info button is
+   a circle as tall as the switch, so the two read as one set. */
+.masthead {
+	--tools-w: calc(var(--switch-w) + var(--switch-h) + 0.55rem);
+}
+
+.masthead-tools {
+	position: absolute;
+	right: 1.4rem;
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+}
+
+.info-btn {
+	display: grid;
+	place-items: center;
+	width: var(--switch-h);
+	height: var(--switch-h);
+	padding: 0;
+	border: 1.5px solid var(--ink);
+	border-radius: 50%;
+	background: transparent;
+	color: var(--ink);
+	cursor: pointer;
+}
+
+.info-btn svg {
+	width: 55%;
+	height: 55%;
+}
+
+.info-btn:hover {
+	background: rgb(var(--shadow-rgb) / 0.08);
+}
+
+.info-btn:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
 }
 
 
@@ -428,8 +466,6 @@ body {
    moon; both glyphs stay painted, and the knob covers the inactive one. */
 
 .theme-switch {
-	position: absolute;
-	right: 1.4rem;
 	padding: 0;
 	border: none;
 	background: none;
@@ -833,10 +869,18 @@ main > .reveal {
 	color: var(--ink-dim);
 }
 
-/* Sized so "Cheapest printing!" and its "?" hold one line on a 104px card. */
+/* Set like the labels above it, in the rare gold so it reads as a callout.
+   Tracked a touch tighter than they are, so it and its "?" fit a 104px card. */
 .price-note {
-	font-size: 0.68rem;
+	font-size: 0.56rem;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--rare);
 	white-space: nowrap;
+}
+
+.price-note .tip-btn {
+	margin-left: 0.2em;
 }
 
 /* The "?" draws at ~13px but takes taps across ~29px, via the inset ::before. */
@@ -1025,19 +1069,271 @@ main > .reveal {
 	color: var(--ink-dim);
 }
 
-/* --- colophon ----------------------------------------------------------- */
+/* --- session stats ------------------------------------------------------ */
 
-.colophon {
-	padding: 0.9rem 1.5rem 1.2rem;
-	text-align: center;
+.stats-toggle {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.1rem;
+	padding: 0.3rem 0.8rem;
+	border: none;
+	background: none;
 	color: var(--ink-dim);
-	background: var(--band);
-	backdrop-filter: blur(3px);
+	cursor: pointer;
 }
 
-.colophon p {
-	margin: 0.2rem 0;
+.stats-toggle-label {
+	font-size: 0.66rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.stats-arrow {
+	width: 22px;
+	height: 22px;
+	animation: nudge 1.8s ease-in-out infinite;
+	transition: transform 240ms ease;
+}
+
+.stats-toggle:hover,
+.stats-toggle[aria-expanded="true"] {
+	color: var(--ink);
+}
+
+.stats-toggle:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+
+/* Open, it points back up and stops nudging. */
+.stats-toggle[aria-expanded="true"] .stats-arrow {
+	animation: none;
+	transform: rotate(180deg);
+}
+
+@keyframes nudge {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(4px);
+	}
+}
+
+.stats {
+	width: min(1100px, 100%);
+	padding-top: 1.4rem;
+	border-top: 1px solid var(--rule);
+	color: var(--ink);
+	/* The smooth scroll stops here rather than tucking the title under the
+	   top edge. */
+	scroll-margin-top: 1rem;
+}
+
+.stats[hidden] {
+	display: none;
+}
+
+.stats.is-entering {
+	animation: slideDown 520ms cubic-bezier(0.16, 0.84, 0.3, 1) both;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-24px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.stats-title {
+	margin: 0 0 1rem;
+	font-size: 1.5rem;
+	text-align: center;
+}
+
+.stats-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+	gap: 0.6rem;
+	margin: 0;
+}
+
+.stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	padding: 0.7rem 0.8rem;
+	border: 1px solid var(--rule);
+	border-radius: 2px;
+	background: rgb(var(--shadow-rgb) / 0.04);
+}
+
+.stat dd {
+	margin: 0;
+}
+
+.stat-label {
+	font-size: 0.56rem;
+	letter-spacing: 0.11em;
+	text-transform: uppercase;
+	color: var(--ink-dim);
+}
+
+.stat-value {
+	font-size: 1.35rem;
+	line-height: 1.15;
+	overflow-wrap: anywhere;
+}
+
+.stat-sub {
+	font-size: 0.78rem;
+	line-height: 1.3;
+	color: var(--ink-dim);
+}
+
+.stats-note {
+	margin: 0.6rem 0 0;
+	min-height: 1.3em;
 	font-size: 0.74rem;
+	color: var(--ink-dim);
+	text-align: center;
+}
+
+.pulls-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6rem 1rem;
+	margin: 1.4rem 0 0.4rem;
+}
+
+.pulls-title {
+	margin: 0;
+	font-size: 0.66rem;
+	font-weight: 400;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--ink-dim);
+}
+
+.sort {
+	display: flex;
+}
+
+.sort-btn {
+	padding: 0.45em 0.9em;
+	border: 1.5px solid var(--btn-bg);
+	background: transparent;
+	color: var(--ink);
+	font-size: 0.66rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.sort-btn + .sort-btn {
+	border-left: none;
+}
+
+.sort-btn[aria-pressed="true"] {
+	background: var(--btn-bg);
+	color: var(--btn-fg);
+}
+
+.sort-btn:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+
+/* Same cards as the row, flowed into a grid. The top padding leaves room for
+   a hovered card's lift, as in the row. */
+.pulls {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+	gap: 1.4rem 0.9rem;
+	padding-top: 0.8rem;
+}
+
+.pulls .card {
+	width: auto;
+}
+
+/* --- info dialog --------------------------------------------------------
+   What the footer used to say, plus what the two prices mean. A native
+   <dialog>: Escape, focus trapping and the backdrop come with it. */
+
+.info {
+	width: min(30rem, calc(100vw - 2rem));
+	max-height: calc(100dvh - 2rem);
+	padding: 1.4rem 1.5rem 1.3rem;
+	border: 1.5px solid var(--ink);
+	border-radius: 2px;
+	background: var(--page);
+	color: var(--ink);
+	box-shadow: var(--pack-shadow);
+}
+
+.info::backdrop {
+	background: rgb(var(--shadow-rgb) / 0.45);
+}
+
+.info-title {
+	margin: 0 2rem 0.8rem 0;
+	font-size: 1.25rem;
+}
+
+.info-close {
+	position: absolute;
+	top: 0.7rem;
+	right: 0.8rem;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: none;
+	background: none;
+	color: var(--ink);
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.info-close:focus-visible {
+	outline: 2px solid var(--ink);
+}
+
+.info p {
+	margin: 0 0 0.65rem;
+	font-size: 0.84rem;
+	line-height: 1.45;
+}
+
+.info .info-meta {
+	margin-bottom: 0.25rem;
+	font-size: 0.74rem;
+	color: var(--ink-dim);
+}
+
+.info-rule {
+	margin: 0.9rem 0 0.8rem;
+	border: none;
+	border-top: 1px solid var(--rule);
+}
+
+/* A load failure is shown where the pack is, since the info dialog that
+   used to carry status lines is closed by default. */
+.pack-hint.is-error {
+	max-width: min(32rem, 90vw);
+	white-space: normal;
+	text-align: center;
+	text-transform: none;
+	letter-spacing: normal;
 }
 
 /* --- responsive --------------------------------------------------------- */
@@ -1061,13 +1357,19 @@ main > .reveal {
 
 	/* Smaller, and holding two lines whatever the rolled face does with them --
      a title that grew a line here would resize the header and shift the whole
-     page under it. */
+     page under it. Left-aligned here: centring would reserve the tools' width
+     on both sides, and a phone can't spare it. */
+	.masthead {
+		justify-content: flex-start;
+	}
 	.masthead .kicker {
-		font-size: 0.88rem;
+		font-size: 0.95rem;
 		min-height: 3em;
+		text-align: left;
+		max-width: calc(100% - var(--tools-w) - 0.8rem);
 	}
 
-	.theme-switch {
+	.masthead-tools {
 		right: 1rem;
 	}
 	.theme-icon {
@@ -1095,7 +1397,9 @@ main > .reveal {
 	.pack:focus-visible {
 		transform: translateY(-16px) scale(1.035);
 	}
-	.card.is-dealing {
+	.card.is-dealing,
+	.stats.is-entering,
+	.stats-arrow {
 		animation: none;
 	}
 	.stage,

@@ -127,6 +127,7 @@ def trim_database(db: dict[str, Any], source: str, size: str) -> dict[str, Any]:
         "set_size": db["set_size"],
         "total_printings": db["total_printings"],
         "generated_at": db["generated_at"],
+        "prices_updated_at": db.get("prices_updated_at"),
         "pack": db["pack"],
         "treatments": db["treatments"],
         "images": {"remote_size": size},
