@@ -19,6 +19,18 @@ Two things are computed, and they answer different questions:
               chance a pack clears what you paid for it. Packs are dealt
               through the same procedure app.js uses, duplicate rejection
               included, so the distribution is the shipped simulator's.
+
+Both run on two price tiers, the two the simulator shows:
+
+    zeta      the exact Zeta printing pulled, so the treatment rolled matters.
+              A printing Scryfall has no price for falls back to the card's
+              cheapest legal printing.
+    cheapest  the cheapest tournament-legal printing of the card, any set and
+              finish -- the same whatever the treatment.
+
+The exact mean stays exact with per-printing prices: the treatment roll is
+independent of the card, so each card enters the pool means at its
+treatment-weighted average price.
 """
 
 from __future__ import annotations
@@ -30,6 +42,7 @@ import math
 import random
 import statistics
 from collections import Counter, defaultdict
+from pathlib import Path
 from typing import Any
 
 from .config import CARDS_JSON, DATA_DIR, PACK_SIZE, PACK_SLOTS, RARITY_COUNTS, TREATMENTS
@@ -40,9 +53,9 @@ EV_JSON = DATA_DIR / "ev.json"
 
 RARITY_ORDER = ("common", "uncommon", "rare", "mythic")
 
-# Both USD tiers build_database records. "market" is what the simulator totals;
-# "low" is the cheapest single listing, carried through as the bear case.
-PRICE_TIERS = {"market": "price_usd_market", "low": "price_usd"}
+TIERS = ("zeta", "cheapest")
+PRIMARY_TIER = "zeta"
+TREATMENT_ORDER = tuple(TREATMENTS)
 
 # Pack totals a buyer would actually ask about, in dollars.
 THRESHOLDS = (5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200)
@@ -68,11 +81,34 @@ def load_db() -> dict[str, Any]:
     return db
 
 
-def pools(cards: list[dict], field: str) -> dict[str, list[float]]:
-    """Prices per rarity pool, on one price tier. A missing price reads as 0."""
+def cheapest_price(card: dict) -> float:
+    return (card.get("cheapest") or {}).get("price_usd") or 0.0
+
+
+def is_fallback(card: dict, treatment: str) -> bool:
+    """True when the Zeta tier has to borrow the cheapest price for a printing."""
+    return card["printings"][treatment].get("price_usd") is None
+
+
+def printing_price(card: dict, treatment: str, tier: str) -> float:
+    """What one printing is worth on a tier."""
+    if tier == "zeta" and not is_fallback(card, treatment):
+        return card["printings"][treatment]["price_usd"]
+    return cheapest_price(card)
+
+
+def card_value(card: dict, tier: str) -> float:
+    """One pull of the card, averaged over the treatment it might roll."""
+    return sum(
+        TREATMENTS[t]["rate"] * printing_price(card, t, tier) for t in TREATMENT_ORDER
+    )
+
+
+def pools(cards: list[dict], tier: str) -> dict[str, list[float]]:
+    """Treatment-weighted card values per rarity pool, on one tier."""
     out: dict[str, list[float]] = defaultdict(list)
     for card in cards:
-        out[card["rarity"]].append(card.get(field) or 0.0)
+        out[card["rarity"]].append(card_value(card, tier))
     return dict(out)
 
 
@@ -150,19 +186,22 @@ def pool_stats(price_pools: dict[str, list[float]]) -> dict[str, Any]:
 # --- Simulation --------------------------------------------------------------
 
 
-def simulate(cards: list[dict], field: str, packs: int, seed: int) -> dict[str, Any]:
+def simulate(cards: list[dict], tier: str, packs: int, seed: int) -> dict[str, Any]:
     """Deal `packs` boosters the way app.js does and record what came out.
 
     Rarity is rolled per slot, the card is drawn uniformly from that pool, and
     a card already in the pack is redrawn -- the same procedure, so the
-    distribution below is the one the shipped simulator shows.
+    distribution below is the one the shipped simulator shows. Each card is
+    priced as the treatment it actually rolled.
     """
     rng = random.Random(seed)
 
     by_rarity: dict[str, list[int]] = defaultdict(list)
     for i, card in enumerate(cards):
         by_rarity[card["rarity"]].append(i)
-    price = [card.get(field) or 0.0 for card in cards]
+    price = [
+        {t: printing_price(card, t, tier) for t in TREATMENT_ORDER} for card in cards
+    ]
 
     # Slots flattened to one draw each, with the rarity odds pre-split into the
     # parallel lists random.choices wants.
@@ -199,14 +238,14 @@ def simulate(cards: list[dict], field: str, packs: int, seed: int) -> dict[str, 
                 idx = pool[randrange(len(pool))]
             seen.add(idx)
 
-            value = price[idx]
+            treatment = choices(treatments, treat_weights)[0]
+            treatment_counts[treatment] += 1
+
+            value = price[idx][treatment]
             total += value
             best = max(best, value)
             slot_totals[slot_name] += value
             rarity_counts[rarity] += 1
-
-            treatment = choices(treatments, treat_weights)[0]
-            treatment_counts[treatment] += 1
 
             if rarity in ("rare", "mythic"):
                 n_rare_plus += 1
@@ -285,21 +324,51 @@ def distribution(sim: dict[str, Any], exact_total: float) -> dict[str, Any]:
 # --- Derived readings --------------------------------------------------------
 
 
-def card_contributions(
-    cards: list[dict], field: str, rates: dict[str, float]
+def printing_contributions(
+    cards: list[dict], tier: str, rates: dict[str, float]
 ) -> list[dict[str, Any]]:
-    """Every card's expected dollars per pack: pull rate x price."""
-    rows = [
-        {
-            "name": card["name"],
-            "rarity": card["rarity"],
-            "color": card["color_name"],
-            "price": card.get(field) or 0.0,
-            "rate": rates[card["rarity"]],
-            "ev": rates[card["rarity"]] * (card.get(field) or 0.0),
-        }
-        for card in cards
-    ]
+    """Every printing's expected dollars per pack: pull rate x price.
+
+    On the zeta tier the negative Chrome Mox and the standard one are different
+    cards with different prices, so this is per printing -- 363 rows. On the
+    cheapest tier every treatment of a card has the same price, so it is one
+    row per card, with treatment None.
+    """
+    if tier == "cheapest":
+        rows = [
+            {
+                "name": card["name"],
+                "treatment": None,
+                "rarity": card["rarity"],
+                "color": card["color_name"],
+                "price": cheapest_price(card),
+                "fallback": False,
+                "rate": rates[card["rarity"]],
+                "ev": rates[card["rarity"]] * cheapest_price(card),
+            }
+            for card in cards
+        ]
+        rows.sort(key=lambda r: r["ev"], reverse=True)
+        return rows
+
+    rows = []
+    for card in cards:
+        for t in TREATMENT_ORDER:
+            rate = rates[card["rarity"]] * TREATMENTS[t]["rate"]
+            price = printing_price(card, t, tier)
+            rows.append(
+                {
+                    "name": card["name"],
+                    "treatment": t,
+                    "collector_number": card["printings"][t]["collector_number"],
+                    "rarity": card["rarity"],
+                    "color": card["color_name"],
+                    "price": price,
+                    "fallback": tier == "zeta" and is_fallback(card, t),
+                    "rate": rate,
+                    "ev": rate * price,
+                }
+            )
     rows.sort(key=lambda r: r["ev"], reverse=True)
     return rows
 
@@ -325,7 +394,7 @@ def concentration(rows: list[dict[str, Any]]) -> dict[str, Any]:
             str(k): sum(r["ev"] for r in rows[:k]) / total
             for k in (1, 3, 5, 10, 20, 30)
         },
-        "cards_for_half": next(
+        "rows_for_half": next(
             i + 1
             for i in range(n)
             if sum(r["ev"] for r in rows[: i + 1]) >= total / 2
@@ -333,35 +402,120 @@ def concentration(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def liquidity_ev(price_pools: dict[str, list[float]]) -> dict[str, Any]:
-    """Pack EV recomputed with cards under each floor written off as bulk."""
-    out = {}
-    for floor in LIQUIDITY_FLOORS:
-        floored = {
-            r: [p if p >= floor else 0.0 for p in prices]
-            for r, prices in price_pools.items()
+def liquidity_ev(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Pack EV recomputed with rows under each floor written off as bulk.
+
+    Summing pull rate x price over printings is the same exact mean as the
+    slot arithmetic, so the floor can be applied printing by printing.
+    """
+    return {
+        str(floor): {
+            "ev": sum(r["ev"] for r in rows if r["price"] >= floor),
+            "written_off": sum(1 for r in rows if r["price"] < floor),
         }
-        means = {r: statistics.fmean(v) for r, v in floored.items()}
-        out[str(floor)] = {
-            "ev": sum(slot_ev(slot, means) for slot in PACK_SLOTS),
-            "cards_written_off": sum(
-                1 for prices in price_pools.values() for p in prices if p < floor
-            ),
-        }
-    return out
+        for floor in LIQUIDITY_FLOORS
+    }
 
 
-def by_color(cards: list[dict], field: str, rates: dict[str, float]) -> dict[str, Any]:
+def by_color(cards: list[dict], rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Expected dollars per pack contributed by each colour."""
     ev: Counter = Counter()
-    counts: Counter = Counter()
-    for card in cards:
-        ev[card["color_name"]] += rates[card["rarity"]] * (card.get(field) or 0.0)
-        counts[card["color_name"]] += 1
+    for r in rows:
+        ev[r["color"]] += r["ev"]
+    counts = Counter(card["color_name"] for card in cards)
     return {
         c: {"ev": ev[c], "cards": counts[c], "ev_per_card": ev[c] / counts[c]}
         for c in sorted(ev, key=lambda k: -ev[k])
     }
+
+
+# --- What the new prices show ------------------------------------------------
+
+
+def treatment_premium(cards: list[dict], rates: dict[str, float]) -> dict[str, Any]:
+    """What the negative and banding printings sell for against the standard.
+
+    Ratios use only cards with a real Zeta price on both printings; nothing
+    borrowed from the cheapest tier. The EV split is on the zeta tier.
+    """
+    ratios: dict[str, dict[str, list[float]]] = {
+        t: defaultdict(list) for t in TREATMENT_ORDER if t != "standard"
+    }
+    for card in cards:
+        std = card["printings"]["standard"].get("price_usd")
+        if not std:
+            continue
+        for t in ratios:
+            price = card["printings"][t].get("price_usd")
+            if price is not None:
+                ratios[t][card["rarity"]].append(price / std)
+                ratios[t]["all"].append(price / std)
+
+    ev_by_treatment = {
+        t: sum(
+            rates[c["rarity"]] * TREATMENTS[t]["rate"] * printing_price(c, t, "zeta")
+            for c in cards
+        )
+        for t in TREATMENT_ORDER
+    }
+    # The same pack if every card came out as the plain photocopy.
+    all_standard = sum(
+        rates[c["rarity"]] * printing_price(c, "standard", "zeta") for c in cards
+    )
+
+    return {
+        "median_ratio": {
+            t: {
+                group: {"median": statistics.median(v), "n": len(v)}
+                for group, v in by_group.items()
+            }
+            for t, by_group in ratios.items()
+        },
+        "ev_by_treatment": ev_by_treatment,
+        "ev_all_standard": all_standard,
+    }
+
+
+def zeta_vs_cheapest(cards: list[dict]) -> dict[str, Any]:
+    """Each card's standard Zeta printing against its cheapest non-Zeta copy."""
+    rows = []
+    for card in cards:
+        zeta = card["printings"]["standard"].get("price_usd")
+        other = (card.get("cheapest_other") or {}).get("price_usd")
+        rows.append(
+            {
+                "name": card["name"],
+                "rarity": card["rarity"],
+                "zeta": zeta,
+                "other": other,
+                "zeta_is_cheapest": bool((card.get("cheapest") or {}).get("zeta")),
+            }
+        )
+    both = [r for r in rows if r["zeta"] and r["other"]]
+    return {
+        "cards": rows,
+        "compared": len(both),
+        "zeta_cheaper": sum(1 for r in both if r["zeta"] < r["other"]),
+        "median_ratio": statistics.median(r["zeta"] / r["other"] for r in both),
+        "zeta_is_cheapest": sum(1 for r in rows if r["zeta_is_cheapest"]),
+    }
+
+
+def fallbacks(cards: list[dict], rates: dict[str, float]) -> dict[str, Any]:
+    """The printings with no Scryfall price, and how much the stand-in adds."""
+    rows = [
+        {
+            "name": c["name"],
+            "treatment": t,
+            "collector_number": c["printings"][t]["collector_number"],
+            "stand_in": cheapest_price(c),
+            "ev": rates[c["rarity"]] * TREATMENTS[t]["rate"] * cheapest_price(c),
+        }
+        for c in cards
+        for t in TREATMENT_ORDER
+        if is_fallback(c, t)
+    ]
+    return {"printings": rows, "ev": sum(r["ev"] for r in rows)}
 
 
 def _collector_wait(streams: list[tuple[float, int]]) -> float:
@@ -450,12 +604,19 @@ def money(v: float) -> str:
 def summarise(report: dict[str, Any]) -> str:
     """The terminal write-up."""
     tier = report["tiers"][report["primary_tier"]]
+    cheap = report["tiers"]["cheapest"]
     exact, dist = tier["exact"], tier["distribution"]
+    prem = report["treatment_premium"]
     lines = [
         f"{report['set_name']}",
-        f"{report['packs']:,} packs simulated, seed {report['seed']}, market prices",
+        f"{report['packs']:,} packs simulated, seed {report['seed']}, "
+        f"Scryfall prices of {report['prices_updated_at'][:10]}",
         "",
-        f"  Expected value   {money(exact['total'])} per pack (exact)",
+        f"  Expected value   {money(exact['total'])} per pack at Zeta prices (exact)",
+        f"                   {money(cheap['exact']['total'])} at cheapest-printing prices",
+        f"                   {money(prem['ev_all_standard'])} if every card were standard",
+        f"                   {money(report['fallbacks']['ev'])} of it from "
+        f"{len(report['fallbacks']['printings'])} unpriced printings at their cheapest",
         f"  Median pack      {money(dist['percentiles']['50'])}",
         f"  Below the mean   {dist['share_below_mean']:.1%} of packs",
         f"  Middle half      {money(dist['percentiles']['25'])}"
@@ -484,11 +645,27 @@ def summarise(report: dict[str, Any]) -> str:
     for t in (10, 20, 30, 50, 100):
         lines.append(f"    {money(t):>8}  {dist['at_least'][str(t)]:>7.2%}")
 
-    top = tier["cards"][:5]
+    lines += ["", "  Treatment premium, median multiple of the standard printing"]
+    for t, groups in prem["median_ratio"].items():
+        cells = "  ".join(
+            f"{g} {groups[g]['median']:.1f}x" for g in ("all", *RARITY_ORDER) if g in groups
+        )
+        lines.append(f"    {t:<9} {cells}")
+
+    zvc = report["zeta_vs_cheapest"]
+    lines += [
+        "",
+        f"  Standard Zeta printing cheaper than any other printing: "
+        f"{zvc['zeta_cheaper']}/{zvc['compared']} cards "
+        f"(median {zvc['median_ratio']:.2f}x the cheapest other)",
+    ]
+
+    top = tier["rows"][:5]
     lines += ["", "  Biggest EV contributors"]
     for row in top:
+        label = f"{row['name']} ({row['treatment']})"
         lines.append(
-            f"    {row['name']:<24} {money(row['price']):>8}"
+            f"    {label:<34} {money(row['price']):>8}"
             f"  ->{money(row['ev']):>7} /pack  ({row['ev'] / exact['total']:.1%})"
         )
 
@@ -500,15 +677,14 @@ def build_report(db: dict[str, Any], packs: int, seed: int) -> dict[str, Any]:
     rates = per_card_rates()
     tiers = {}
 
-    for tier, field in PRICE_TIERS.items():
-        price_pools = pools(cards, field)
+    for tier in TIERS:
+        price_pools = pools(cards, tier)
         exact = exact_ev(price_pools)
         log.info("simulating %s packs on the %s tier...", f"{packs:,}", tier)
-        sim = simulate(cards, field, packs, seed)
-        rows = card_contributions(cards, field, rates)
+        sim = simulate(cards, tier, packs, seed)
+        rows = printing_contributions(cards, tier, rates)
 
         tiers[tier] = {
-            "field": field,
             "exact": exact,
             "pools": pool_stats(price_pools),
             "distribution": distribution(sim, exact["total"]),
@@ -518,11 +694,21 @@ def build_report(db: dict[str, Any], packs: int, seed: int) -> dict[str, Any]:
                 "treatment_rates": sim["treatment_rates"],
                 "packs_with": sim["packs_with"],
             },
-            "cards": rows,
+            # Per printing on zeta, per card on cheapest; see printing_contributions.
+            "rows": rows,
+            # One pull of each card, averaged over its treatments.
+            "cards": [
+                {"name": c["name"], "rarity": c["rarity"], "value": card_value(c, tier)}
+                for c in cards
+            ],
             "concentration": concentration(rows),
-            "liquidity": liquidity_ev(price_pools),
-            "by_color": by_color(cards, field, rates),
-            "set_total": sum(sum(v) for v in price_pools.values()),
+            "liquidity": liquidity_ev(rows),
+            "by_color": by_color(cards, rows),
+            # One of every card bought as singles: the standard printing on
+            # the zeta tier, the cheapest copy on the cheapest tier.
+            "set_total": sum(printing_price(c, "standard", tier) for c in cards),
+            # One of every printing, all three treatments.
+            "printings_total": sum(r["price"] for r in rows),
         }
 
     return {
@@ -530,12 +716,16 @@ def build_report(db: dict[str, Any], packs: int, seed: int) -> dict[str, Any]:
         "set_code": db["set_code"],
         "set_size": db["set_size"],
         "generated_at": db["generated_at"],
+        "prices_updated_at": db["prices_updated_at"],
         "packs": packs,
         "seed": seed,
-        "primary_tier": "market",
+        "primary_tier": PRIMARY_TIER,
         "pack": db["pack"],
         "treatments": db["treatments"],
-        "price_notes": db["price_notes"],
+        "price_source": db["price_source"],
+        "treatment_premium": treatment_premium(cards, rates),
+        "zeta_vs_cheapest": zeta_vs_cheapest(cards),
+        "fallbacks": fallbacks(cards, rates),
         "odds": pack_odds(),
         "completion": {
             "cards": completion(include_treatments=False),
@@ -552,7 +742,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--packs", type=int, default=500_000)
     parser.add_argument("--seed", type=int, default=20260902)
-    parser.add_argument("--out", default=EV_JSON)
+    parser.add_argument("--out", type=Path, default=EV_JSON)
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)-7s %(message)s")

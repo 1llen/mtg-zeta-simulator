@@ -80,7 +80,7 @@ ART_WIDTH = 300
 ART_QUALITY = 70
 
 # Fields the page actually reads. Everything else in cards.json -- mana costs,
-# type lines, the older manavalue price tiers -- is real data that nothing on
+# type lines, Scryfall links -- is real data that nothing on
 # this page touches, and carrying it would be most of the bundle's JSON.
 CARD_FIELDS = ("oracle_id", "name", "rarity")
 # collector_number lets the "?" say which treatment a Zeta "cheapest" is.

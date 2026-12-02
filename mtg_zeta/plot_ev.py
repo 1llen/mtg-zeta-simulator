@@ -214,13 +214,32 @@ def rarity_legend(ax, theme: dict[str, Any], only=RARITY_ORDER, **kwargs) -> Non
 
 
 # --- Figures -----------------------------------------------------------------
-# Each takes the report and a theme and returns a finished Figure.
+# Each takes the report and a theme and returns a finished Figure. Titles and
+# footnotes are written from the numbers, so a re-run with new prices never
+# leaves a plate captioned with last month's story.
+
+
+def tiers(report: dict) -> tuple[dict, dict]:
+    """The Zeta tier the plates are drawn on, and the cheapest tier beside it."""
+    return report["tiers"][report["primary_tier"]], report["tiers"]["cheapest"]
+
+
+def pack_price(report: dict) -> float:
+    # Nothing scrapes a pack price, so it rides on the report as a stated
+    # input -- config's figure unless --pack-price said otherwise.
+    return report.get("pack_price", PACK_PRICE_USD)
+
+
+def printing_label(row: dict) -> str:
+    """"Chrome Mox" for the standard printing, "Chrome Mox · negative" otherwise."""
+    t = row.get("treatment")
+    return row["name"] if t in (None, "standard") else f"{row['name']} · {t}"
 
 
 def fig_distribution(report: dict, theme: dict) -> plt.Figure:
     """Where half a million simulated packs actually landed."""
-    market = report["tiers"]["market"]
-    dist = market["distribution"]
+    zeta, cheap = tiers(report)
+    dist = zeta["distribution"]
     hist = dist["histogram"]
     counts, width, cap = hist["counts"], hist["width"], hist["cap"]
     total = hist["total"]
@@ -247,16 +266,26 @@ def fig_distribution(report: dict, theme: dict) -> plt.Figure:
         align="edge",
         color=theme["rarity"]["mythic"],
         linewidth=0,
-        label=f"${cap:.0f} and up",
     )
 
-    mean = market["exact"]["total"]
+    # The same packs at cheapest-printing prices, as an outline over the bars.
+    chist = cheap["distribution"]["histogram"]
+    cshares = [c / chist["total"] * 100 for c in chist["counts"]]
+    ax.stairs(
+        cshares[:-1],
+        [i * width for i in range(len(cshares))],
+        color=theme["accent"],
+        linewidth=1.6,
+        zorder=3,
+    )
+
+    mean = zeta["exact"]["total"]
     median = dist["percentiles"]["50"]
-    top = max(shares) * 1.22
+    top = max(max(shares), max(cshares)) * 1.22
 
     for value, label, colour, side in (
         (median, f"Median {money(median)}", theme["ink_dim"], "right"),
-        (mean, f"Mean {money(mean)}", theme["accent"], "left"),
+        (mean, f"Mean {money(mean)}", theme["ink"], "left"),
     ):
         ax.axvline(value, color=colour, linewidth=1.6, zorder=3)
         ax.annotate(
@@ -280,46 +309,53 @@ def fig_distribution(report: dict, theme: dict) -> plt.Figure:
         color=theme["ink_dim"],
     )
 
+    handles = [
+        plt.Rectangle((0, 0), 1, 1, facecolor=theme["ink"], alpha=0.82, label="Zeta prices"),
+        plt.Line2D([], [], color=theme["accent"], linewidth=1.6, label="Cheapest-printing prices"),
+    ]
+    ax.legend(handles=handles, loc="center right", labelcolor=theme["ink_dim"])
+
     ax.set_xlim(0, cap + width)
     ax.set_ylim(0, top)
     ax.set_xticks(range(0, int(cap) + 1, 25))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:,.0f}" + ("+" if v >= cap else "")))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
     ax.grid(axis="y")
-    ax.set_xlabel("PACK VALUE, MARKET PRICES", loc="left", labelpad=10)
+    ax.set_xlabel("PACK VALUE", loc="left", labelpad=10)
     frame(ax, theme)
 
     title_block(
         ax,
         theme,
-        "A Zeta Booster costs $19.92 and has an EV of 32.50",
-        f"{report['packs']:,} simulated packs, in $2.50 buckets. The last bar is every pack over ${cap:.0f}.",
+        f"A {money(pack_price(report))} pack holds {money(mean)} of cards on average",
+        f"{report['packs']:,} simulated packs at Zeta prices, in $2.50 buckets. "
+        f"At cheapest-printing prices the mean is {money(cheap['exact']['total'])}.",
     )
     footnote(
         fig,
         theme,
         f"{dist['share_below_mean'] * 100:.0f}% of packs come in below the mean. "
-        f"Middle half {money0(dist['percentiles']['25'])}-{money0(dist['percentiles']['75'])}.",
+        f"Middle half {money0(dist['percentiles']['25'])}-{money0(dist['percentiles']['75'])}. "
+        f"The last bar is every pack over ${cap:.0f}.",
     )
     return fig
 
 
 def fig_slots(report: dict, theme: dict) -> plt.Figure:
     """Which of the seven cards carries the pack."""
-    market = report["tiers"]["market"]
-    exact = market["exact"]
+    zeta, _ = tiers(report)
+    exact = zeta["exact"]
     total = exact["total"]
     means = exact["pool_means"]
 
     slots = exact["slots"]
     fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, 3.6))
 
-    # One bar per slot rather than one stacked bar for the pack: the common
-    # slot is 7% of the pack and far narrower than its own caption, so hanging
-    # labels off segment edges puts them on top of each other. As rows, the
-    # captions are y-ticks and cannot collide. Each row is still split by the
-    # rarity it draws, which is the only way to see that the wildcard is
-    # mostly a fourth common.
+    # One bar per slot rather than one stacked bar for the pack: a narrow slot
+    # is far narrower than its own caption, so hanging labels off segment edges
+    # puts them on top of each other. As rows, the captions are y-ticks and
+    # cannot collide. Each row is still split by the rarity it draws, which is
+    # the only way to see that the wildcard is mostly a fourth common.
     ys = list(range(len(slots)))[::-1]
     gap = total * 0.002
 
@@ -359,106 +395,124 @@ def fig_slots(report: dict, theme: dict) -> plt.Figure:
     ax.set_xlim(0, max(s["ev"] for s in slots) * 1.2)
     money_axis(ax)
     ax.grid(axis="x")
-    ax.set_xlabel("EXPECTED DOLLARS PER PACK", loc="left", labelpad=10)
+    ax.set_xlabel("EXPECTED DOLLARS PER PACK, ZETA PRICES", loc="left", labelpad=10)
     frame(ax, theme, axis="y")
 
     rarity_legend(ax, theme, loc="lower right", ncols=2)
 
+    rare = next(s for s in slots if s["name"] == "rare_slot")
+    low = sum(s["ev"] for s in slots if s["name"] in ("common", "uncommon"))
     title_block(
         ax,
         theme,
-        "Two thirds of the pack is a single card",
+        f"The rare slot is {rare['ev'] / total * 100:.0f}% of the pack",
         f"Each slot's exact contribution to the {money(total)}, split by the rarity it draws.",
     )
     footnote(
         fig,
         theme,
-        f"The wildcard is a rare or better only {report['odds']['two_rare_plus'] * 100:.0f}% of the time, "
-        "so most of the time it is a fourth common.",
+        f"The five commons and uncommons are {low / total * 100:.0f}%: their negative and "
+        f"banding printings sell for many times the plain one.",
     )
     return fig
 
 
 def fig_breakeven(report: dict, theme: dict) -> plt.Figure:
-    """The chance a pack contains at least what it cost."""
-    market = report["tiers"]["market"]
-    dist = market["distribution"]
-    xs = [p for p, _ in dist["survival"]]
-    ys = [s * 100 for _, s in dist["survival"]]
+    """The chance a pack holds at least what it cost, on both price tiers."""
+    zeta, cheap = tiers(report)
+    price = pack_price(report)
+    at = round(price * 2) / 2
 
     fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, 4.6))
 
-    ax.fill_between(xs, ys, color=theme["ink"], alpha=0.10, linewidth=0)
-    ax.plot(xs, ys, color=theme["ink"], linewidth=2, solid_joinstyle="round")
-
-    # Label a few prices rather than every point on the curve.
-    mean = market["exact"]["total"]
-    lookup = dict(dist["survival"])
-    for price in (20, mean, 50, 75):
-        odds = lookup.get(round(price * 2) / 2, 0) * 100
-        accent = abs(price - mean) < 0.01
+    odds = {}
+    for name, tier, colour in (
+        ("Zeta prices", zeta, theme["ink"]),
+        ("Cheapest-printing prices", cheap, theme["accent"]),
+    ):
+        survival = tier["distribution"]["survival"]
+        xs = [p for p, _ in survival]
+        ys = [s * 100 for _, s in survival]
+        ax.fill_between(xs, ys, color=colour, alpha=0.08, linewidth=0)
+        ax.plot(xs, ys, color=colour, linewidth=2, solid_joinstyle="round", label=name)
+        odds[name] = dict(survival).get(at, 0) * 100
         ax.plot(
             [price],
-            [odds],
+            [odds[name]],
             marker="o",
             markersize=8,
-            color=theme["accent"] if accent else theme["ink"],
+            color=colour,
             markeredgecolor=theme["panel"],
             markeredgewidth=2,
             zorder=4,
         )
         ax.annotate(
-            (f"{money(price)} → {odds:.0f}%  (the mean)" if accent else f"{money0(price)} → {odds:.0f}%"),
-            xy=(price, odds),
-            xytext=(10, 10),
+            f"{odds[name]:.0f}%",
+            xy=(price, odds[name]),
+            xytext=(10, 6),
             textcoords="offset points",
             fontsize=10,
-            color=theme["accent"] if accent else theme["ink_dim"],
+            color=colour,
         )
 
+    ax.axvline(price, color=theme["ink_mute"], linewidth=1, zorder=2)
+    ax.annotate(
+        f"Pack price {money(price)}",
+        xy=(price, 102),
+        xytext=(6, 0),
+        textcoords="offset points",
+        va="top",
+        fontsize=9,
+        color=theme["ink_mute"],
+    )
+
+    xs = [p for p, _ in zeta["distribution"]["survival"]]
     ax.set_xlim(0, xs[-1])
     ax.set_ylim(0, 104)
     ax.set_xticks(range(0, int(xs[-1]) + 1, 20))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:,.0f}"))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
     ax.grid(axis="y")
-    ax.set_xlabel("PACK PRICE PAID", loc="left", labelpad=10)
+    ax.set_xlabel("PACK VALUE AT LEAST", loc="left", labelpad=10)
+    ax.legend(loc="upper right", labelcolor=theme["ink_dim"])
     frame(ax, theme)
 
     title_block(
         ax,
         theme,
-        "The odds you get your money back",
-        "Share of packs holding at least a given amount of card, at market prices.",
+        f"{odds['Zeta prices']:.0f}% of packs are worth more than they cost",
+        f"Share of packs holding at least a given amount, against the {money(price)} pack. "
+        f"{odds['Cheapest-printing prices']:.0f}% at cheapest-printing prices.",
     )
+    zs = dict(zeta["distribution"]["survival"])
     footnote(
         fig,
         theme,
-        f"The curve flattens past $75: nearly every pack above $100 is the same pack, "
-        f"one holding {market['cards'][0]['name']}.",
+        f"At Zeta prices {zs.get(50.0, 0) * 100:.0f}% of packs clear $50 "
+        f"and {zs.get(100.0, 0) * 100:.0f}% clear $100.",
     )
     return fig
 
 
 def fig_pools(report: dict, theme: dict) -> plt.Figure:
-    """Every card in the set, priced, on a log scale."""
-    market = report["tiers"]["market"]
+    """Every card in the set, valued, on a log scale."""
+    zeta, _ = tiers(report)
 
     fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, 4.4))
 
     for row, rarity in enumerate(RARITY_ORDER):
         y = len(RARITY_ORDER) - 1 - row
-        cards = [c for c in market["cards"] if c["rarity"] == rarity]
-        stats = market["pools"][rarity]
+        cards = [c for c in zeta["cards"] if c["rarity"] == rarity]
+        stats = zeta["pools"][rarity]
 
         ax.axhline(y, color=theme["grid"], linewidth=0.8, zorder=1)
 
-        # Same price, same x -- so the jitter is vertical only, and seeded off
+        # Same value, same x -- so the jitter is vertical only, and seeded off
         # the card's own index so a rebuild draws the identical plate.
         for i, card in enumerate(cards):
             offset = (((i * 2654435761) % 1000) / 1000 - 0.5) * 0.46
             ax.plot(
-                [card["price"]],
+                [card["value"]],
                 [y + offset],
                 marker="o",
                 markersize=6,
@@ -485,51 +539,49 @@ def fig_pools(report: dict, theme: dict) -> plt.Figure:
             zorder=4,
         )
 
+    values = [c["value"] for c in zeta["cards"]]
     ax.set_xscale("log")
-    ax.set_xlim(0.008, 260)
+    ax.set_xlim(min(values) * 0.6, max(values) * 1.6)
     ax.set_ylim(-0.7, len(RARITY_ORDER) - 0.3)
     ax.set_yticks(range(len(RARITY_ORDER)))
     ax.set_yticklabels(
-        [
-            f"{r.title()}\nn = {market['pools'][r]['n']}"
-            for r in reversed(RARITY_ORDER)
-        ],
+        [f"{r.title()}\nn = {zeta['pools'][r]['n']}" for r in reversed(RARITY_ORDER)],
         color=theme["ink"],
         fontsize=10,
     )
-    ax.set_xticks([0.01, 0.1, 1, 10, 100])
+    ax.set_xticks([t for t in (0.1, 0.3, 1, 3, 10, 30, 100, 300) if min(values) * 0.6 <= t <= max(values) * 1.6])
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:g}"))
     ax.minorticks_off()
     ax.grid(axis="x")
-    ax.set_xlabel("MARKET PRICE, LOG SCALE", loc="left", labelpad=10)
+    ax.set_xlabel("AVERAGE VALUE OF ONE PULL, LOG SCALE", loc="left", labelpad=10)
     frame(ax, theme)
 
     handles = [
         plt.Line2D([], [], color=theme["ink"], linewidth=2, label="Median"),
         plt.Line2D([], [], color=theme["ink_dim"], linewidth=2, linestyle=(0, (2, 2)), label="Mean"),
     ]
-    ax.legend(handles=handles, loc="lower left", labelcolor=theme["ink_dim"])
+    ax.legend(handles=handles, loc="lower right", labelcolor=theme["ink_dim"])
 
     title_block(
         ax,
         theme,
-        f"All {report['set_size']} cards graphed and separated by rarity",
-        "Every one of them is dragged by its own top card.",
+        f"All {report['set_size']} cards, by rarity",
+        "What one pull of each card is worth, averaged over the treatment it might roll.",
     )
     footnote(
         fig,
         theme,
-        f"Mythic median {money(market['pools']['mythic']['median'])} against a "
-        f"{money(market['pools']['mythic']['mean'])} mean; one card is the difference.",
+        f"Mythic median {money(zeta['pools']['mythic']['median'])} against a "
+        f"{money(zeta['pools']['mythic']['mean'])} mean; the top card drags each pool right.",
     )
     return fig
 
 
 def fig_top_cards(report: dict, theme: dict) -> plt.Figure:
-    """Price times pull rate: the dollars each card is personally worth."""
-    market = report["tiers"]["market"]
-    total = market["exact"]["total"]
-    rows = market["cards"][:12]
+    """Price times pull rate: the dollars each printing is personally worth."""
+    zeta, _ = tiers(report)
+    total = zeta["exact"]["total"]
+    rows = zeta["rows"][:12]
 
     fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, 5.2))
 
@@ -542,10 +594,10 @@ def fig_top_cards(report: dict, theme: dict) -> plt.Figure:
         linewidth=0,
     )
 
-    for y, card in zip(ys, rows):
+    for y, row in zip(ys, rows):
         ax.annotate(
-            money(card["ev"]),
-            xy=(card["ev"], y),
+            prose(f"{money(row['ev'])}   at {money(row['price'])}"),
+            xy=(row["ev"], y),
             xytext=(8, 0),
             textcoords="offset points",
             va="center",
@@ -554,8 +606,8 @@ def fig_top_cards(report: dict, theme: dict) -> plt.Figure:
         )
 
     ax.set_yticks(ys)
-    ax.set_yticklabels([c["name"] for c in rows], color=theme["ink"], fontsize=10)
-    ax.set_xlim(0, rows[0]["ev"] * 1.14)
+    ax.set_yticklabels([printing_label(c) for c in rows], color=theme["ink"], fontsize=10)
+    ax.set_xlim(0, rows[0]["ev"] * 1.5)
     money_axis(ax)
     ax.grid(axis="x")
     ax.set_xlabel("EXPECTED DOLLARS PER PACK", loc="left", labelpad=10)
@@ -564,27 +616,27 @@ def fig_top_cards(report: dict, theme: dict) -> plt.Figure:
     shown = [r for r in RARITY_ORDER if any(c["rarity"] == r for c in rows)]
     rarity_legend(ax, theme, only=shown, loc="lower right", ncols=len(shown))
 
-    conc = market["concentration"]
+    conc = zeta["concentration"]
     title_block(
         ax,
         theme,
-        f"{conc['cards_for_half']} cards carry half the pack's value",
-        "Price times the chance a pack contains it. The twelve biggest of 121.",
+        f"{conc['rows_for_half']} of {len(zeta['rows'])} printings carry half the pack's value",
+        "Price times the chance a pack contains that printing. The twelve biggest.",
     )
     footnote(
         fig,
         theme,
-        f"{rows[0]['name']} alone is {conc['top_n_share']['1'] * 100:.0f}% of the "
+        f"{printing_label(rows[0])} alone is {conc['top_n_share']['1'] * 100:.0f}% of the "
         f"{money(total)}; the top ten are {conc['top_n_share']['10'] * 100:.0f}%. Gini {conc['gini']:.2f}.",
     )
     return fig
 
 
 def fig_colour(report: dict, theme: dict) -> plt.Figure:
-    """Colourless is the whole set, financially."""
-    market = report["tiers"]["market"]
-    total = market["exact"]["total"]
-    rows = list(market["by_color"].items())
+    """How the value splits by colour."""
+    zeta, _ = tiers(report)
+    total = zeta["exact"]["total"]
+    rows = list(zeta["by_color"].items())
 
     fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, 4.0))
 
@@ -592,9 +644,7 @@ def fig_colour(report: dict, theme: dict) -> plt.Figure:
     values = [c["ev"] for _, c in rows]
 
     # One series, one colour -- except the bar the chart is about.
-    colours = [
-        theme["accent"] if i == 0 else theme["ink"] for i in range(len(rows))
-    ]
+    colours = [theme["accent"] if i == 0 else theme["ink"] for i in range(len(rows))]
     ax.barh(ys, values, height=0.42, color=colours, linewidth=0, alpha=0.9)
 
     for y, (name, cell) in zip(ys, rows):
@@ -620,36 +670,44 @@ def fig_colour(report: dict, theme: dict) -> plt.Figure:
     ax.set_xlabel("EXPECTED DOLLARS PER PACK  (CARD COUNT IN BRACKETS)", loc="left", labelpad=10)
     frame(ax, theme, axis="y")
 
-    colourless = market["by_color"]["colorless"]
+    lead_name, lead = rows[0]
+    # How many of the next colours, together, the leader still outweighs.
+    beaten, running = 0, 0.0
+    for _, cell in rows[1:]:
+        if running + cell["ev"] >= lead["ev"]:
+            break
+        running += cell["ev"]
+        beaten += 1
     title_block(
         ax,
         theme,
-        "The value of this set is colourless",
-        f"Artifacts and lands are {colourless['cards']} of the {report['set_size']} cards.",
+        f"{lead['cards']} {lead_name} cards carry {lead['ev'] / total * 100:.0f}% of the value",
+        "Expected dollars per pack by colour, at Zeta prices.",
     )
+    words = {2: "two", 3: "three", 4: "four", 5: "five"}
     footnote(
         fig,
         theme,
-        f"They carry {colourless['ev'] / total * 100:.0f}% of the expected value — "
-        "more than every coloured card in the set put together.",
+        f"More than the next {words.get(beaten, beaten)} colours put together." if beaten > 1 else
+        "The largest single block of value in the set.",
     )
     return fig
 
 
 def fig_liquidity(report: dict, theme: dict) -> plt.Figure:
-    """What survives if the cheap cards are written off as bulk."""
-    market = report["tiers"]["market"]
-    total = market["exact"]["total"]
+    """What survives if the cheap printings are written off as bulk."""
+    zeta, _ = tiers(report)
+    total = zeta["exact"]["total"]
     floors = report["liquidity_floors"]
 
     fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, 3.8))
 
     labels, values, written_off = [], [], []
     for floor in floors:
-        row = market["liquidity"][str(float(floor))]
-        labels.append("Every card" if floor == 0 else f"Only over ${floor:.0f}")
+        row = zeta["liquidity"][str(float(floor))]
+        labels.append("Everything" if floor == 0 else f"Only over ${floor:.0f}")
         values.append(row["ev"])
-        written_off.append(row["cards_written_off"])
+        written_off.append(row["written_off"])
 
     xs = range(len(labels))
     ax.bar(xs, values, width=0.42, color=theme["ink"], alpha=0.85, linewidth=0)
@@ -666,7 +724,7 @@ def fig_liquidity(report: dict, theme: dict) -> plt.Figure:
         )
         if dropped:
             ax.annotate(
-                f"−{dropped} cards",
+                f"−{dropped}",
                 xy=(x, 0),
                 xytext=(0, 8),
                 textcoords="offset points",
@@ -682,29 +740,28 @@ def fig_liquidity(report: dict, theme: dict) -> plt.Figure:
     ax.grid(axis="y")
     frame(ax, theme)
 
-    worst = market["liquidity"][str(float(floors[-1]))]
+    worst = zeta["liquidity"][str(float(floors[-1]))]
     title_block(
         ax,
         theme,
-        "None of the value is hiding in bulk",
-        "Pack EV recomputed with every card under the floor written off as worthless.",
+        f"{worst['ev'] / total * 100:.0f}% of the value survives losing everything under ${floors[-1]:.0f}",
+        "Pack EV at Zeta prices, with every printing under the floor written off.",
     )
+    ax.set_xlabel("FIGURE IN EACH BAR: PRINTINGS WRITTEN OFF", loc="left", labelpad=10)
     footnote(
         fig,
         theme,
-        f"Throw away all {worst['cards_written_off']} cards worth under ${floors[-1]:.0f} "
-        f"and {money(worst['ev'])} of the {money(total)} still survives.",
+        f"Throw away all {worst['written_off']} of {len(zeta['rows'])} printings worth under "
+        f"${floors[-1]:.0f} and {money(worst['ev'])} of the {money(total)} is left.",
     )
     return fig
 
 
 def fig_completion(report: dict, theme: dict) -> plt.Figure:
     """How many packs a full set actually takes."""
-    market = report["tiers"]["market"]
+    zeta, cheap = tiers(report)
     cards = report["completion"]["cards"]
-    # Nothing scrapes a pack price, so it rides on the report as a stated
-    # input -- config's figure unless --pack-price said otherwise.
-    price = report.get("pack_price", PACK_PRICE_USD)
+    price = pack_price(report)
 
     fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, 3.8))
 
@@ -719,7 +776,7 @@ def fig_completion(report: dict, theme: dict) -> plt.Figure:
         linewidth=0,
     )
 
-    for y, rarity, value in zip(ys, RARITY_ORDER, values):
+    for y, value in zip(ys, values):
         ax.annotate(
             f"{value:.0f} packs",
             xy=(value, y),
@@ -745,9 +802,7 @@ def fig_completion(report: dict, theme: dict) -> plt.Figure:
     )
 
     ax.set_yticks(ys)
-    ax.set_yticklabels(
-        [f"All {r}s" for r in RARITY_ORDER], color=theme["ink"], fontsize=10
-    )
+    ax.set_yticklabels([f"All {r}s" for r in RARITY_ORDER], color=theme["ink"], fontsize=10)
     ax.set_xlim(0, whole * 1.42)
     ax.grid(axis="x")
     ax.set_xlabel("PACKS OPENED, ON AVERAGE", loc="left", labelpad=10)
@@ -757,13 +812,183 @@ def fig_completion(report: dict, theme: dict) -> plt.Figure:
         ax,
         theme,
         "Collecting it by the pack is the expensive way",
-        "Expected packs to see every card at least once.",
+        f"Expected packs to see every card at least once: {money0(whole * price)} at {money(price)} a pack.",
     )
     footnote(
         fig,
         theme,
-        f"One of every card as singles costs {money0(market['set_total'])}. "
-        f"The cost to open {whole:,.0f} packs is {money0(whole * price)}.",
+        f"One of every card as singles: {money0(zeta['set_total'])} in standard Zeta printings, "
+        f"{money0(cheap['set_total'])} as the cheapest legal copies.",
+    )
+    return fig
+
+
+def fig_treatments(report: dict, theme: dict) -> plt.Figure:
+    """What the negative and banding printings sell for, against the standard."""
+    zeta, _ = tiers(report)
+    prem = report["treatment_premium"]
+    ratios = prem["median_ratio"]
+    total = zeta["exact"]["total"]
+
+    groups = ["all", *RARITY_ORDER]
+    series = (
+        ("negative", "Negative", theme["ink"]),
+        ("banding", "Color banding", theme["accent"]),
+    )
+
+    fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, 4.6))
+
+    height = 0.32
+    ys = list(range(len(groups)))[::-1]
+    for offset, (key, label, colour) in zip((height / 2, -height / 2), series):
+        for y, group in zip(ys, groups):
+            cell = ratios[key].get(group)
+            if not cell:
+                continue
+            ax.barh(y + offset, cell["median"], height=height * 0.9, color=colour, linewidth=0)
+            note = f"{cell['median']:.1f}×" + (f"  (n = {cell['n']})" if cell["n"] < 10 else "")
+            ax.annotate(
+                note,
+                xy=(cell["median"], y + offset),
+                xytext=(6, 0),
+                textcoords="offset points",
+                va="center",
+                fontsize=9,
+                color=theme["ink_dim"],
+            )
+
+    ax.axvline(1, color=theme["ink_mute"], linewidth=1, zorder=2)
+    ax.annotate(
+        "1× = the standard printing",
+        xy=(1, len(groups) - 0.45),
+        xytext=(6, 0),
+        textcoords="offset points",
+        va="center",
+        fontsize=9,
+        color=theme["ink_mute"],
+    )
+
+    ax.set_yticks(ys)
+    ax.set_yticklabels(
+        ["All cards" if g == "all" else f"{g.title()}s" for g in groups],
+        color=theme["ink"],
+        fontsize=10,
+    )
+    ax.set_ylim(-0.6, len(groups) - 0.2)
+    top = max(c["median"] for s in ratios.values() for c in s.values())
+    ax.set_xlim(0, top * 1.3)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10], integer=True))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}×"))
+    ax.grid(axis="x")
+    ax.set_xlabel("MEDIAN PRICE, AS A MULTIPLE OF THE STANDARD PRINTING", loc="left", labelpad=10)
+    ax.legend(
+        handles=[
+            plt.Rectangle((0, 0), 1, 1, facecolor=colour, edgecolor="none", label=label)
+            for _, label, colour in series
+        ],
+        loc="lower right",
+        labelcolor=theme["ink_dim"],
+        handlelength=1.1,
+        handleheight=1.1,
+    )
+    frame(ax, theme, axis="y")
+
+    ev = prem["ev_by_treatment"]
+    rates = report["treatments"]
+    rare_share = (rates["negative"]["rate"] + rates["banding"]["rate"]) * 100
+    title_block(
+        ax,
+        theme,
+        f"A negative sells for {ratios['negative']['all']['median']:.1f}× the plain card, "
+        f"color banding {ratios['banding']['all']['median']:.1f}×",
+        "Median over the cards with a Scryfall price for both printings.",
+    )
+    footnote(
+        fig,
+        theme,
+        f"They are {rare_share:.0f}% of the cards pulled and "
+        f"{money(ev['negative'] + ev['banding'])} of the {money(total)} a pack is worth; "
+        f"the same pack all standard is {money(prem['ev_all_standard'])}.",
+    )
+    return fig
+
+
+def fig_zeta_vs_cheapest(report: dict, theme: dict) -> plt.Figure:
+    """Each card's standard Zeta printing against its cheapest copy elsewhere."""
+    zvc = report["zeta_vs_cheapest"]
+    rows = [r for r in zvc["cards"] if r["zeta"] and r["other"]]
+
+    fig, ax = plt.subplots(figsize=(FIGURE_WIDTH, 5.6))
+
+    lo = min(min(r["zeta"], r["other"]) for r in rows) * 0.7
+    hi = max(max(r["zeta"], r["other"]) for r in rows) * 1.4
+
+    # Below the diagonal the Zeta copy is the cheaper one.
+    ax.fill_between([lo, hi], [lo, lo], [lo, hi], color=theme["ink"], alpha=0.05, linewidth=0)
+    ax.plot([lo, hi], [lo, hi], color=theme["ink_mute"], linewidth=1, zorder=2)
+
+    for rarity in RARITY_ORDER:
+        pts = [r for r in rows if r["rarity"] == rarity]
+        ax.scatter(
+            [r["other"] for r in pts],
+            [r["zeta"] for r in pts],
+            s=34,
+            color=theme["rarity"][rarity],
+            edgecolors=theme["panel"],
+            linewidths=1,
+            zorder=3,
+        )
+
+    ax.annotate(
+        f"Zeta copy cheaper: {zvc['zeta_cheaper']} cards",
+        xy=(hi, lo),
+        xytext=(-10, 10),
+        textcoords="offset points",
+        ha="right",
+        va="bottom",
+        fontsize=10,
+        color=theme["ink_dim"],
+    )
+    ax.annotate(
+        f"Zeta copy dearer: {zvc['compared'] - zvc['zeta_cheaper']} cards",
+        xy=(lo, hi),
+        xytext=(10, -10),
+        textcoords="offset points",
+        ha="left",
+        va="top",
+        fontsize=10,
+        color=theme["ink_dim"],
+    )
+
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(lo, hi)
+    ax.set_ylim(lo, hi)
+    ticks = [t for t in (0.1, 0.3, 1, 3, 10, 30, 100, 300) if lo <= t <= hi]
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:g}"))
+    ax.set_xticks(ticks)
+    ax.set_yticks(ticks)
+    ax.minorticks_off()
+    ax.grid(True)
+    ax.set_xlabel("CHEAPEST LEGAL PRINTING FROM ANY OTHER SET", loc="left", labelpad=10)
+    ax.set_ylabel("STANDARD ZETA PRINTING", loc="bottom", labelpad=10)
+    frame(ax, theme)
+    ax.spines["left"].set_visible(True)
+    ax.spines["left"].set_color(theme["rule"])
+
+    rarity_legend(ax, theme, loc="center right")
+
+    title_block(
+        ax,
+        theme,
+        f"The Zeta printing is the cheapest copy of {zvc['zeta_cheaper']} of {zvc['compared']} cards",
+        "Each card's plain Zeta printing against its cheapest tournament-legal copy elsewhere, log scales.",
+    )
+    footnote(
+        fig,
+        theme,
+        f"The median Zeta printing costs {zvc['median_ratio']:.2f}× the cheapest other copy.",
     )
     return fig
 
@@ -772,6 +997,8 @@ FIGURES = {
     "pack-value-distribution": fig_distribution,
     "value-by-slot": fig_slots,
     "break-even-odds": fig_breakeven,
+    "treatment-premium": fig_treatments,
+    "zeta-vs-cheapest": fig_zeta_vs_cheapest,
     "price-by-rarity": fig_pools,
     "top-contributors": fig_top_cards,
     "value-by-colour": fig_colour,

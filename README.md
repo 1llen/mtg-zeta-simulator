@@ -1,96 +1,246 @@
 # Zeta Set Pack Simulator
 
-Tools for simulating booster openings of **Secret Lair x MSCHF: The Zeta Set**
-(121 cards, 363 printings, 7-card boosters) to get a feel for the expected value
-and the shape of the outcome distribution.
+Open simulated boosters of **Secret Lair x MSCHF: The Zeta Set**. 121 cards in
+three photocopy treatments, 363 printings, 7-card packs, priced at what each
+exact printing sells for and at the cheapest way to own the card. Live at
+**[zetaset.site](https://zetaset.site)**.
 
-## Status
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/simulator-dark.webp">
+  <img alt="An opened Zeta booster: seven cards, each with its Zeta printing price and cheapest price, and the pack's two totals" src="docs/screenshots/simulator-light.webp">
+</picture>
 
-- [x] Scrape and join the card data (name, rarity, colour, type, mana cost, prices)
-- [x] Capture all three print treatments with their collector numbers
-- [x] Download all 363 card images
-- [x] In-browser pack simulator
-- [x] Light / dark theme
-- [x] Run from local images or straight from Scryfall
-- [x] Bundle the whole thing into one shippable HTML file
-- [x] Expected value: exact per slot, simulated for the distribution
-- [x] Chart plates for the README, rendered light and dark
+## At a glance
 
-## Setup
+Scryfall prices as of **1 December 2026**, against a **$19.92** pack.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-## Usage
-
-```powershell
-# Scrape all sources and write data/cards.json (--refresh re-downloads them)
-python -m mtg_zeta.build_database [--refresh]
-
-# Download the 363 card images into images/<treatment>/  (optional -- see below)
-python -m mtg_zeta.download_images [--size png] [--treatment negative] [--force]
-
-# Re-render web/pack.webp from pack_art.png (only after replacing the master)
-python -m mtg_zeta.build_pack_art [--width 800] [--quality 82] [--force]
-
-# Redraw the tab icon -> web/favicon-16.png, web/favicon-32.png
-python -m mtg_zeta.build_favicon [--ring 0.05] [--force]
-
-# Open the simulator
-python -m mtg_zeta.serve [--port 8000] [--images local|scryfall] [--no-browser]
-
-# Flatten it into one self-contained HTML file
-python -m mtg_zeta.build_site [--images scryfall|embedded|sidecar|local]
-                              [--target standalone|artifact]
-
-# Work out what a pack is worth -> data/ev.json, and a summary on stdout
-python -m mtg_zeta.analyze_ev [--packs 500000] [--seed N]
-
-# Draw the charts from it -> docs/charts/<theme>/
-python -m mtg_zeta.plot_ev [--theme light|dark|both] [--format png|svg|both]
-```
-
-`build_database` and `download_images` are safe to re-run: sources are cached
-under `data/raw/`, and images that already exist and decode cleanly are skipped.
-
-### Where the card art comes from
-
-The page resolves each card's image at runtime, so the same code serves a local
-checkout and a hosted copy:
-
-| `--images` | Source | Needs |
+| | Zeta prices | Cheapest-printing prices |
 | --- | --- | --- |
-| `local` (default) | `images/<treatment>/<scryfall-id>.png` | `download_images` first (~141 MB) |
-| `scryfall` | `cards.scryfall.io`, the `normal` rendering | nothing but a network |
+| Expected value | **$42.43** | **$21.90** |
+| Median pack | $31.63 | $14.35 |
+| Packs worth $20 or more | 75% | 30% |
+| Top 1% of packs | $198 and up | $158 and up |
 
-`--images scryfall` skips the download entirely — useful on a fresh checkout and
-the mode a hosted copy runs in. The setting is passed to the page as `?images=`,
-so you can also flip it in the address bar without restarting the server. The
-Scryfall links live in `data/cards.json` (`printings.<treatment>.image_urls`,
-with `small` / `normal` / `large` / `png` per printing), which means nothing has
-to be resolved against the API at page load.
+*Zeta prices* are what the exact printing you pulled sells for, so a negative
+or banding card is worth its own price. *Cheapest-printing prices* are the
+lowest price for the same card in any tournament-legal printing. [See how pricing works](#how-pricing-works).
+
+## Expected value
+
+`analyze_ev` answers two kinds of question with two methods, and `plot_ev`
+draws the result:
+
+- **The mean is exact.** Each slot contributes its count times the
+  rarity-weighted mean of the pools it draws from. The treatment roll is
+  independent of the card, so each card enters its pool at its
+  treatment-weighted average price, and the no-duplicates rule leaves every
+  card in a pool equally likely to fill a slot. No sampling error, no seed.
+- **Everything else is simulated**. 500,000 packs dealt through the same
+  procedure `app.js` runs, each card priced as the treatment it rolled.
+
+Everything below is at Zeta prices unless it says otherwise.
+
+### What a pack is worth
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/pack-value-distribution.png">
+  <img alt="Histogram of 500,000 simulated pack values at Zeta prices, median $31.63 and mean $42.43, with the cheapest-price distribution outlined well to its left" src="docs/charts/light/pack-value-distribution.png">
+</picture>
+
+| | |
+| --- | --- |
+| Expected value | **$42.43** (exact) |
+| Median pack | $31.63 |
+| Middle half | $19.97 to $49.06 |
+| Below the mean | 67% of packs |
+| Top 1% | $198.00 and up |
+| Best of 500,000 | $560.12 |
+
+At cheapest-printing prices the same packs have a middle half of $9.87 to
+$23.95: about half of a Zeta pack's value is the premium on the Zeta printings
+themselves.
+
+### Where the money is
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/value-by-slot.png">
+  <img alt="Each pack slot's contribution: the rare/mythic slot is $19.77 of $42.43" src="docs/charts/light/value-by-slot.png">
+</picture>
+
+| Slot | Cards | EV | Share |
+| --- | --- | --- | --- |
+| Common | 3 | $8.73 | 21% |
+| Uncommon | 2 | $8.88 | 21% |
+| Rare / mythic | 1 | $19.77 | 47% |
+| Wildcard | 1 | $5.05 | 12% |
+
+At cheapest prices the rare slot is 68% and the commons 9%. The commons and
+uncommons pull their weight here because of the treatments.
+
+### The treatments are the jackpot
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/treatment-premium.png">
+  <img alt="Median price of the negative and color banding printings as a multiple of the standard: 5.6x and 12.8x overall, up to 16.6x for banding commons and uncommons" src="docs/charts/light/treatment-premium.png">
+</picture>
+
+The median negative printing sells for **5.6×** its standard version and the
+median color-banding printing for **12.8×**. The premium is largest where the
+plain card is cheapest — banding commons and uncommons run at 16.6× — and
+smallest on mythics, where the plain card is already expensive.
+
+Negative and banding cards are 15% of what you pull and **$19.24 of the
+$42.43** a pack is worth. The same pack with every card the plain photocopy
+would be worth $27.28. 68% of packs hold at least one of them.
+
+### Zeta printing vs the cheapest copy
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/zeta-vs-cheapest.png">
+  <img alt="Scatter of each card's standard Zeta printing price against its cheapest legal printing elsewhere; 43 of 121 cards fall below the diagonal" src="docs/charts/light/zeta-vs-cheapest.png">
+</picture>
+
+For **43 of the 121 cards** the plain Zeta printing is the cheapest legal copy
+there is. The median Zeta printing costs 1.32× the cheapest copy from any other
+set, and cheap commons carry the biggest markups, while the expensive cards sit on
+or under the diagonal.
+
+### The odds you get your money back
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/break-even-odds.png">
+  <img alt="Share of packs worth at least a given amount: 75% clear the $19.92 pack price at Zeta prices, 30% at cheapest prices" src="docs/charts/light/break-even-odds.png">
+</picture>
+
+At Zeta prices 75% of packs hold at least $20 of cards, 24% clear $50 and 6%
+clear $100. To someone who only wants to play the cards, 30% do.
+
+### The pools
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/price-by-rarity.png">
+  <img alt="Every one of the 121 cards plotted by its average pull value on a log scale, one row per rarity" src="docs/charts/light/price-by-rarity.png">
+</picture>
+
+A card's value here is one pull of it, averaged over the treatment it might
+roll.
+
+| Rarity | n | Median | Mean | Max | One named card is in |
+| --- | --- | --- | --- | --- | --- |
+| Common | 52 | $2.16 | $2.91 | $11.21 (Arcane Signet) | 6.92% of packs |
+| Uncommon | 39 | $3.32 | $4.44 | $14.10 (Sol Ring) | 5.90% |
+| Rare | 20 | $9.85 | $11.54 | $35.00 (Sensei's Divining Top) | 4.12% |
+| Mythic | 10 | $31.29 | $44.43 | $170.70 (Chrome Mox) | 2.75% |
+
+In a 121-card set the pools are small enough that a named mythic is only 2.5×
+rarer per pack than a named common. The gap that matters is price.
+
+### The printings that carry the pack
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/top-contributors.png">
+  <img alt="The twelve printings contributing the most expected value per pack, led by the standard Chrome Mox at $3.53" src="docs/charts/light/top-contributors.png">
+</picture>
+
+Price times pull rate is the dollars per pack a printing is responsible for.
+The standard Chrome Mox alone is 8% of the expected value and the top ten
+printings 27%; it takes 43 of the 363 printings to reach half. 
+
+### Other readings
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/value-by-colour.png">
+  <img alt="Expected value by colour: 28 colorless cards carry $19.23, 45% of $42.43" src="docs/charts/light/value-by-colour.png">
+</picture>
+
+**Colourless carries the set.** Artifacts and lands are 28 of the 121 cards and
+45% of the expected value, more than the next four colours together.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/bulk-floor.png">
+  <img alt="Pack EV with cheap printings written off: $27.70 survives a $10 floor" src="docs/charts/light/bulk-floor.png">
+</picture>
+
+**Little of it is bulk.** Write off all 203 printings worth under $10 and $27.70
+of the $42.43 survives.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/packs-to-complete.png">
+  <img alt="Expected packs to complete each rarity: 122 packs for the whole 121-card set" src="docs/charts/light/packs-to-complete.png">
+</picture>
+
+**Collecting it by the pack is, as expected, expensive.** About 122 packs, costing $2,433, 
+to see all 121 cards, with the ten mythics the bottleneck at 107. One of every
+card costs $702 as standard Zeta singles, or $604 as the cheapest legal copies.
+All 363 printings take about 2,460 packs. These waits are coupon-collector
+expectations: each printing is its own Poisson stream at its pull rate, and
+`E[T]` is the integral of `1 - prod(1 - exp(-rate_i * t))`.
+
+### Caveats
+
+- **A snapshot.** Prices refresh daily on the site; the figures here are from
+  1 December 2026 and move when `analyze_ev` and `plot_ev` are re-run.
+- **Eleven printings have no Zeta price yet**, ten of them banding. They are
+  valued at their card's cheapest price, which adds $0.46 to the EV and almost
+  certainly understates them.
+- **Nothing is netted out.** No marketplace fees, no shipping, no discount for
+  the time it takes to sell 121 different cards. A realised return is below
+  every figure here.
+- **Market prices on a thin market.** Scryfall's prices are TCGplayer market
+  prices, and many Zeta printings have traded only a handful of times.
+
+## How pricing works
+
+Every price comes from [Scryfall](https://scryfall.com), whose `usd`,
+`usd_foil` and `usd_etched` are TCGplayer market prices.
+
+- **Zeta printing** — what that exact printing sells for: Scryfall's price for
+  the SLZ collector number you pulled. Printings that have not traded show
+  *No price available*, and a total that leaves one out is marked with `*`.
+- **Cheapest** — the lowest price for the card in any finish across every
+  tournament-legal paper printing, Zeta's own included. 
+- **The "?"** next to a cheapest price appears when the cheapest copy is a Zeta
+  printing, and names the cheapest printing from any other set.
+
+`python -m mtg_zeta.update_prices` refreshes all of it, and the
+[Update prices](.github/workflows/update-prices.yml) workflow runs it daily and
+opens a PR describing what moved. See [Price updates](#price-updates).
 
 ## The simulator
 
-`web/` is a static page served from the project root, because it reads
-`data/cards.json` and the local `images/` directory. It has to be served over
-HTTP — opening `web/index.html` off the filesystem fails, since `fetch()` of the
-card database is blocked under `file://`. `mtg_zeta.serve` roots a server at the
-project directory and opens `/web/`. Append `#open` to the URL to land straight
-on an opened pack. (A `build_site` bundle has no `fetch()` to make, so that one
-*does* open straight off the filesystem.)
+Click the pack and it tears, slides off, and deals its seven cards in pack
+order. Each card shows its slot, rarity, treatment, Zeta printing price and
+cheapest price, and the pack's total on both. Below the ledger, **stats from
+this session** track packs opened, average and best packs, treatment counts
+against the published rates, and every card pulled, sortable by recency,
+cheapest price, Zeta price or name. The **i** in the corner explains the prices
+and lists the odds and the date the prices are from.
 
-Click the pack and it tears, slides off to the left, and deals its seven cards
-rightwards along a line in pack order — 3 common, 2 uncommon, 1 rare/mythic,
-1 wildcard — each with its slot, rarity, market price, and a flag when the
-print treatment isn't the plain photocopy.
+### Pack structure
 
-Everything about the odds comes from `data/cards.json`; nothing is hard-coded in
-the JavaScript. Simulating 300,000 packs through the shipped code reproduces the
-published rates:
+| Slot | Count | Pool |
+| --- | --- | --- |
+| Common | 3 | 52 commons |
+| Uncommon | 2 | 39 uncommons |
+| Rare or mythic | 1 | rare 75% / mythic 25% |
+| Wildcard | 1 | common 60% / uncommon 30% / rare 7.5% / mythic 2.5% |
+
+Every card exists in all three treatments, rolled per card:
+
+| Treatment | Rate | Collector numbers | Look |
+| --- | --- | --- | --- |
+| Standard | 85% | 1–121 | Classic black-and-white photocopy |
+| Negative | 10% | 122–242 | Inverted colours |
+| Color banding | 5% | 243–363 | Jittery cyan/magenta/yellow bands |
+
+Scryfall carries no metadata distinguishing the treatments, but the collector
+numbers fall into three clean blocks of 121, so treatment is
+`(collector_number - 1) // 121`. Scryfall also lists 17 SLZ bonus cards
+(#364–380) that never appear in packs; they are left out.
+
+A card never appears twice in the same pack. All the odds come from
+`data/cards.json`, and simulating 300,000 packs through the shipped code
+reproduces the published rates:
 
 | | Simulated | Published |
 | --- | --- | --- |
@@ -98,134 +248,67 @@ published rates:
 | Wildcard | 60.00 / 29.96 / 7.56 / 2.48 | 60 / 30 / 7.5 / 2.5 |
 | Treatments | 85.01 / 9.99 / 5.00 | 85 / 10 / 5 |
 
-A card never appears twice in the same pack.
+## Running it locally
 
-### Design
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-Hard edges, crumpled stock, and a deliberately clashing typeface per text
-instance drawn from Arial, Cambria, Helvetica, Times New Roman, Open Sans and
-Garamond in regular and bold. Each element uses exactly one family; the `f-*`
-utility classes in `style.css` are the only way a font is applied, so no single
-text instance can mix two.
+```powershell
+# Open the simulator (append #open to land on an opened pack)
+python -m mtg_zeta.serve [--port 8000] [--images local|scryfall] [--no-browser]
 
-**The pack.** The unopened pack is the official Secret Lair x MSCHF product
-shot. `pack_art.png` is the master at 1044 × 1713 and 1.9 MB; `build_pack_art`
-renders the copy the page loads, `web/pack.webp` at 800 px and ~80 KB — the
-pack paints at 366 CSS px, so that covers a 2× display with room to spare.
-Quality is set above the card art's, because the artwork is a photocopy and its
-grain is the first thing a low setting smears away.
+# Refresh every price in data/cards.json from Scryfall
+python -m mtg_zeta.update_prices [--dry-run] [--summary changes.md]
 
-The `<img>` is the whole pack; it used to be a lockup built from about 200
-lines of elements and CSS, all of which is now in the picture. Two details:
-`.pack` carries the master's own `1044 / 1713` aspect ratio, so the box is the
-right shape before the art arrives and nothing reflows when it does; and the
-image is ~99% opaque with square corners, so the existing `box-shadow` still
-traces the right silhouette and does not have to become a `drop-shadow` filter.
+# Rebuild data/cards.json from scratch, prices included (--refresh re-downloads)
+python -m mtg_zeta.build_database [--refresh]
 
-`build_site` inlines the artwork as a data URI in every bundle rather than
-shipping it alongside. An artifact host serves no sibling files at all, and
-even the sidecar build is better off without a round trip for the one image on
-the opening screen. The tab icons ride along the same way.
+# Work out what a pack is worth -> data/ev.json, and a summary on stdout
+python -m mtg_zeta.analyze_ev [--packs 500000] [--seed N]
 
-**The tab icon.** A circle with a vertical gradient, white at the top and black
-at the bottom, error-diffusion dithered to pure black and white — which is what
-a photocopier does to a gradient, so the icon tells the same joke as the page
-rather than being a smooth ramp that wandered in from another site.
+# Draw the charts from it -> docs/charts/<theme>/
+python -m mtg_zeta.plot_ev [--theme light|dark|both] [--format png|svg|both]
 
-`build_favicon` writes both tab sizes rather than one to be scaled, because
-resampling a dither is exactly what destroys it: a 32 shrunk to 16 by the
-browser arrives as flat grey. The fill is one bit deep but the file is not —
-the circle's edge lives in an anti-aliased alpha channel, so the silhouette
-stays round while the interior stays rough. A hard-edged circular mask would
-put stair steps around the rim at the size they are most visible.
+# Download the 363 card images into images/<treatment>/ (optional, see below)
+python -m mtg_zeta.download_images [--size png] [--treatment negative] [--force]
 
-The rim is the one thing the brief did not ask for. The top of the gradient is
-white, so on a light tab bar a bare circle loses its own outline and reads as a
-half circle floating in the tab. `--ring 0` renders it without.
+# Flatten the page into one self-contained HTML file
+python -m mtg_zeta.build_site [--images scryfall|embedded|sidecar|local]
+                              [--target standalone|artifact]
 
-**The masthead.** The title re-sets itself every time a pack is opened, and it
-draws from a wider set than the rest of the page — 18 families: the six above
-plus Comic Sans, Courier, Trebuchet, Verdana, Papyrus, Palatino, Brush Script,
-Copperplate, Franklin Gothic, Century Gothic, Rockwell and Consolas. Each
-*character* is rolled separately: its own `<span>`, its own single `f-*` class,
-plus weight (25%) and slant (10%) rolled independently on top. The
-one-family-per-instance rule holds exactly as written — it is the instances that
-got smaller, not the rule that bent. Four details keep it from breaking things:
+# Re-render web/pack.webp, or redraw the tab icons
+python -m mtg_zeta.build_pack_art [--width 800] [--quality 82] [--force]
+python -m mtg_zeta.build_favicon [--ring 0.05] [--force]
+```
 
-- No family lands twice in a row. Adjacent matches read as an accident rather
-  than a choice, and it is also what guarantees a reroll is always visible.
-- Families that alias onto one installed face count as one for that rule. The
-  roll compares class names and cannot see what actually rendered, so Helvetica
-  next to Arial would look like a repeat on Windows, which ships no Helvetica.
-  `TITLE_ALIASES` in `app.js` holds the two pairs that cannot be written out of
-  their font stacks; every other chain in `style.css` leads with a face no other
-  chain names.
-- Each word is wrapped in a `white-space: nowrap` span. Bare per-character
-  spans give the browser a break opportunity between every letter, and the
-  title wraps mid-word.
-- The `<h1>` carries an `aria-label`, because a screen reader walking 32
-  one-character elements would spell the title out letter by letter.
+`web/` is served from the project root because it reads `data/cards.json`, so
+it has to go over HTTP;`fetch()` is blocked under `file://`. A `build_site`
+bundle has nothing to fetch and opens straight off the filesystem.
 
-`line-height` is pinned on the kicker rather than left to `normal`, so the
-header keeps a fixed line box no matter which metrics the roll drags in.
+**Card art.** `--images local` (the default) reads
+`images/<treatment>/<scryfall-id>.png`, which needs `download_images` first
+(~141 MB). `--images scryfall` links straight to `cards.scryfall.io` and needs
+nothing but a network. It is passed to the page as `?images=`, so it can be
+flipped in the address bar.
 
-**Light and dark.** The switch in the masthead writes `data-theme` on `<html>`
-and remembers the choice in `localStorage`; with nothing stored the OS
-preference decides. Light is the base palette in `:root` and dark is the
-override, so every colour is defined outside any media query. An inline script
-in `<head>` applies a stored choice before the first paint, so reloading never
-flashes the wrong theme.
+## Building and deploying
 
-**The paper.** One generated tile serves both themes. Low-frequency
-`feTurbulence` is lit by `feDiffuseLighting` to turn the noise into a height
-field, then an `feComponentTransfer` linear stretch anchors flat paper at white:
-multiplied under light it darkens only the creases and leaves the stock alone,
-and the same tile inverted and screened under dark lifts those creases and
-leaves the black alone. Two details matter and are easy to get wrong:
+`build_site` flattens `web/` and the database into one page, trimmed to the
+fields the page reads:
 
-- The filter is forced to `color-interpolation-filters="sRGB"`. In the default
-  linearRGB an inversion is not a photographic negative — it lands near 25% grey
-  rather than black, and the dark theme washes out to a flat slab.
-- Without the linear stretch the lit noise spans about 3 levels out of 255. It
-  *looks* like a texture in isolation and reads as a uniform dim once composited.
+| `--images` | Card art |
+| --- | --- |
+| `scryfall` | linked from Scryfall's CDN |
+| `embedded` | all 363 printings inlined as 300 px WebP (~12 MB); works with no network |
+| `sidecar` | the same WebP written beside the page in `images/`, ~9.5 MB |
+| `local` | relative to the full-size PNG `images/` tree from `download_images` |
 
-The fine toner speckle over the whole page is a separate, much higher-frequency
-tile, desaturated because `feTurbulence` emits RGB noise and would otherwise tint
-the paper pink and green.
-
-## Shipping it
-
-`build_site` flattens `web/` plus the database (and optionally the art) into one
-file under `dist/`, trimming the card records down to the handful of fields
-the page actually reads:
-
-| `--images` | Page | Art alongside | Card art |
-| --- | --- | --- | --- |
-| `scryfall` | ~150 KB | — | linked from Scryfall's CDN; the visitor fetches only the 7 cards they opened |
-| `embedded` | ~12.3 MB | — | all 363 printings inlined as 300 px WebP data URIs; works with no network at all |
-| `sidecar` | ~110 KB | 9.5 MB | the same 300 px WebP written to `images/<treatment>/<scryfall-id>.webp` next to the page |
-| `local` | ~110 KB | 141 MB | relative to the full-size PNG `images/` tree `download_images` wrote |
-
-`--target standalone` (default) writes a complete HTML document — drop it on any
-static host, or just open it. `--target artifact` writes only the page content,
-for a host that supplies its own `<!doctype>`, `<head>` and `<body>`.
-
-**Which to use.** `scryfall` is what zetaset.site runs (see
-[Deploying](#deploying)): one file built from the standard library alone, so
-the build needs no image downloads. `sidecar` serves the art from your own
-host instead — the page loads in 110 KB and a visitor pulls only the ~30 KB
-cards a pack actually deals — at the cost of the 141 MB `download_images` step
-before every build. Because its art is a sibling directory, the whole
-`dist/site/` folder is the deployable unit.
-
-`embedded` is what you reach for where external *and* sibling files are blocked
-— an artifact host, or an email attachment. It is the only variant that renders
-with the network cut entirely, and it pays for that by making the browser pull
-all 363 cards (9.2 MB gzipped) before the pack is clickable.
-
-`sidecar` and `local` both resolve art against sibling files, so neither can be
-combined with `--target artifact`; the build refuses the pair rather than
-writing a page whose every card 404s.
+`--target artifact` writes only the page content, for a host that supplies its
+own `<!doctype>`, `<head>` and `<body>`; it refuses `sidecar` and `local`, whose
+art would 404 there.
 
 ### Deploying
 
@@ -242,289 +325,66 @@ To deploy by hand, run the same two commands after `npx wrangler login`.
 
 ### Price updates
 
-`python -m mtg_zeta.update_prices` refreshes every price in `data/cards.json`
-from Scryfall and leaves the file untouched if nothing moved. The
-[Update prices](.github/workflows/update-prices.yml) workflow runs it daily
-(or on demand from the Actions tab) and opens a PR from
-`automated/price-update`, described with what changed; merging it deploys.
+The [Update prices](.github/workflows/update-prices.yml) workflow runs
+`update_prices` daily at 15:17 UTC, or on demand from the Actions tab. When any
+price moved it opens, or refreshes, a PR from `automated/price-update`,
+described with the count of changes, newly priced printings and the biggest
+moves; merging it deploys. The updater refuses to write if fewer than 80% of
+printings come back priced, so a bad Scryfall response fails the run rather
+than opening a PR.
 
 ## Data sources
 
 | Source | Provides |
 | --- | --- |
-| [Scryfall `slz`](https://scryfall.com/sets/slz) | all 363 printings: identity, rarity, collector numbers, images |
-| [manavalue.org](https://www.manavalue.org/secret-lair/the-zeta-set) | TCGplayer + Cardmarket prices (market and low tiers) |
-| [draftsim.com](https://draftsim.com/mtg-spoilers/the-zeta-set/) | independent rarity cross-check |
+| [Scryfall](https://scryfall.com/sets/slz) | all 363 printings: identity, rarity, collector numbers, images, and every price |
+| [draftsim.com](https://draftsim.com/mtg-spoilers/the-zeta-set/) | an independent rarity cross-check |
 | Wizards' product page | booster composition and treatment rates (in `config.py`) |
-
-Scryfall is authoritative for card identity and printings; manavalue supplies
-prices (Scryfall has none for SLZ — nothing has traded yet); draftsim is kept
-only as an independent check that the rarities agree.
 
 `build_database` fails loudly if the set drifts from what is expected: 363
 prints, 121 distinct cards, rarity counts of 52/39/20/10, collector numbers
 covering 1–363 exactly, and one printing per treatment per card.
 
-## Print treatments
-
-Every card exists in all three treatments. Scryfall carries no metadata
-distinguishing them — no `promo_types`, no `frame_effects` difference — but the
-collector numbers fall into three clean blocks of 121, so treatment is derived
-as `(collector_number - 1) // 121`. Verified against the printed card faces:
-
-| Treatment | Rate | Collector numbers | Look |
-| --- | --- | --- | --- |
-| `standard` | 85% | 1–121 | Classic black-and-white photocopy |
-| `negative` | 10% | 122–242 | Inverted colours |
-| `banding` | 5% | 243–363 | Jittery cyan/magenta/yellow bands |
-
-Because the real images exist on Scryfall, none of them are synthesised.
-
-A pack of 7 has a **67.9%** chance of containing at least one non-standard card
-and a **30.2%** chance of containing at least one color-banding card.
-
-## Booster composition
-
-| Slot | Count | Pool |
-| --- | --- | --- |
-| Common | 3 | 52 commons |
-| Uncommon | 2 | 39 uncommons |
-| Wildcard | 1 | common 60% / uncommon 30% / rare 7.5% / mythic 2.5% |
-| Rare or mythic | 1 | rare 75% / mythic 25% |
-
-## Layout
+## Project layout
 
 ```text
 mtg_zeta/
-  config.py           paths, set constants, treatments, booster composition
+  config.py           paths, set constants, treatments, pack slots, legality rules
+  scryfall.py         Scryfall API client: SLZ printings, every printing of a card
   fetch.py            HTTP with an on-disk cache under data/raw/
-  scryfall.py         Scryfall API client for the SLZ printings
-  parsers.py          one parser per HTML source page
+  parsers.py          the draftsim page parser
   build_database.py   join + validate -> data/cards.json
+  update_prices.py    Scryfall prices -> data/cards.json, plus a change summary
   download_images.py  resumable image downloader -> images/<treatment>/
   build_pack_art.py   pack_art.png -> web/pack.webp
   build_favicon.py    the dithered tab icon -> web/favicon-*.png
   serve.py            local server for the simulator
   build_site.py       flatten web/ into one shippable page -> dist/
   analyze_ev.py       expected value + pack distribution -> data/ev.json
-  plot_ev.py          the chart plates -> docs/charts/<theme>/
-web/
-  index.html          the simulator
-  style.css           themes, the paper, the font system, the animations
-  app.js              pack simulation, rendering, image source, theme switch
-  pack.webp           the pack shot, rendered from the master below
-  favicon-16.png      tab icon, both sizes rendered rather than scaled
-  favicon-32.png
+  plot_ev.py          the charts -> docs/charts/<theme>/
+web/                  the simulator: index.html, style.css, app.js, pack art, icons
 data/cards.json       the card database
-pack_art.png          official pack shot, the master build_pack_art reads
 data/ev.json          every number the charts are drawn from
-docs/charts/light/    the plates, warm stock
-docs/charts/dark/     the same plates, negative
-dist/                 build_site output (gitignored)
-  site/               what wrangler deploys: index.html (+ images/ for sidecar)
-images/standard/      121 x 744x1040 RGBA PNG
-images/negative/      121
-images/banding/       121
+docs/charts/          the charts, light and dark
+docs/screenshots/     the screenshots above
+docs/DESIGN.md        design notes for the page
+pack_art.png          official pack shot, the master build_pack_art reads
+wrangler.jsonc        the Cloudflare Worker
+.github/workflows/    the daily price update
 ```
 
-Each card record carries its shared identity and price plus a `printings` map:
+Each card record carries its identity, its cheapest prices, and a `printings`
+map:
 
 ```json
 {
-  "name": "Animate Dead", "rarity": "uncommon", "price_usd": 4.25,
+  "name": "Chrome Mox", "rarity": "mythic",
+  "cheapest": { "price_usd": 150.97, "set_name": "The Zeta Set", "collector_number": "98", "zeta": true, "...": "..." },
+  "cheapest_other": { "price_usd": 152.9, "set_name": "Eternal Masters", "collector_number": "219", "zeta": false, "...": "..." },
   "printings": {
-    "standard": {
-      "collector_number": 34, "scryfall_id": "...", "image_file": "....png",
-      "image_url": "https://cards.scryfall.io/png/front/...",
-      "image_urls": { "small": "...", "normal": "...", "large": "...", "png": "..." }
-    },
-    "negative": { "collector_number": 155, "...": "..." },
-    "banding":  { "collector_number": 276, "...": "..." }
+    "standard": { "collector_number": 98, "price_usd": 150.97, "scryfall_id": "...", "image_urls": { "...": "..." } },
+    "negative": { "collector_number": 219, "price_usd": 348.28, "...": "..." },
+    "banding":  { "collector_number": 340, "price_usd": null, "...": "..." }
   }
 }
 ```
-
-## Pricing
-
-`build_database` records two USD tiers per card, both TCGplayer, both non-foil
-and across all printings:
-
-| Field | Tier | Means |
-| --- | --- | --- |
-| `price_usd_market` | market | what copies actually change hands for |
-| `price_usd` | low | the cheapest single listing — what it costs to acquire |
-
-**The simulator totals `price_usd_market`.** The low tier is one listing, often
-a single optimistic or stale copy, and on a set this thin it sits well below
-what a card really trades at — 52 of the 121 commons list at $0.01 on the low
-tier against a $0.30 median at market. Market is the more honest number to put
-on a pack. Which tier the page uses is `PRICE_FIELD` in `app.js`, and both
-travel in a `build_site` bundle, so it is a one-line change either way.
-
-The euro equivalents (`price_eur`, `price_eur_market`) and `price_usd_foil` are
-recorded too; nothing on the page reads them.
-
-Caveats:
-
-- **Zeta-specific prices do not exist yet.** The set releases 2026-09-02 and no
-  Secret-Lair-scoped listings have appeared, so these are a proxy drawn from
-  other printings.
-- **The treatments have no separate market.** Negative and banding cards will
-  probably carry a premium, but nothing has traded, so the simulator models
-  treatment *frequency* correctly and treatment *value* not at all.
-- The set is non-foil only (`nonfoil_only: true` on Scryfall), which is why the
-  non-foil tier is the comparable.
-
-## Expected value
-
-`analyze_ev` answers two different questions with two different methods, and
-`plot_ev` draws the result. Everything below is at market prices, non-foil,
-scraped 2026-09-01.
-
-**The mean is exact.** Each slot contributes its count times the
-rarity-weighted mean of the pools it draws from, and the pack is the sum of its
-slots. The no-duplicates rule does not disturb this: rejection sampling leaves
-every card in a pool equally likely to fill a given slot, so the marginal stays
-uniform and linearity of expectation carries the rest. No sampling error, no
-seed.
-
-**Everything else is simulated** — 500,000 packs dealt through the same
-procedure `app.js` runs, so the distribution below is the shipped simulator's.
-
-### A pack is worth $32.50 and most packs are not
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/pack-value-distribution.png">
-  <img alt="Histogram of 500,000 simulated pack values, with the median at $24.76 and the mean at $32.50" src="docs/charts/light/pack-value-distribution.png">
-</picture>
-
-| | |
-| --- | --- |
-| Expected value | **$32.50** (exact) |
-| Median pack | $24.76 |
-| Middle half | $16.26 to $38.77 |
-| Below the mean | 66% of packs |
-| Top 1% | $165.20 and up |
-| Best of 500,000 | $227.44 |
-
-The distribution is lumpy rather than smooth because it is really a mixture
-over *which* rare or mythic the pack opened. The bar on the right collects
-every pack worth $150 or more: 2.76% of them, which is almost exactly the
-2.75% chance of pulling one named mythic. Above $100 the question stops being
-"how did the pack do" and becomes "did you hit Chrome Mox".
-
-### Where the money is
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/value-by-slot.png">
-  <img alt="Bar chart of each pack slot's contribution: the rare/mythic slot is $21.70 of $32.50" src="docs/charts/light/value-by-slot.png">
-</picture>
-
-Six of the seven cards carry a third of the value between them. The wildcard is
-a rare or better only 10% of the time, so most of the time it is a fourth
-common.
-
-| Slot | Cards | EV | Share |
-| --- | --- | --- | --- |
-| Common | 3 | $2.26 | 7% |
-| Uncommon | 2 | $5.14 | 16% |
-| Rare / mythic | 1 | $21.70 | 67% |
-| Wildcard | 1 | $3.39 | 10% |
-
-### The odds you get your money back
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/break-even-odds.png">
-  <img alt="Curve of the share of packs worth at least a given amount, falling from 100% to under 5% by $75" src="docs/charts/light/break-even-odds.png">
-</picture>
-
-No Zeta-scoped price has appeared yet, so read this against whatever a pack
-actually costs. 63% of packs clear $20, 34% clear the $32.50 mean, 16% clear
-$50. Past $75 the curve flattens hard, because nearly every pack above $100 is
-the same pack.
-
-### The pools
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/price-by-rarity.png">
-  <img alt="Every one of the 121 cards plotted by price on a log scale, one row per rarity" src="docs/charts/light/price-by-rarity.png">
-</picture>
-
-| Rarity | n | Median | Mean | Max | One named card is in |
-| --- | --- | --- | --- | --- | --- |
-| Common | 52 | $0.30 | $0.75 | $5.17 (Gut Shot) | 6.92% of packs |
-| Uncommon | 39 | $1.18 | $2.57 | $11.04 (Clown Car) | 5.90% |
-| Rare | 20 | $9.79 | $14.09 | $50.51 (Mycosynth Golem) | 4.12% |
-| Mythic | 10 | $29.66 | $44.53 | $153.54 (Chrome Mox) | 2.75% |
-
-The pools overlap — the best common beats a third of the uncommons, and the
-cheapest mythic is worth less than the best rare — and every one of them is
-dragged right by its own top card.
-
-That last column is the surprise. In a 121-card set the pools are small enough
-that a named mythic is only 2.5x rarer per pack than a named common. The
-rarity gap that matters here is price, not scarcity: mythics cost 59x the
-average common.
-
-### Eleven cards carry half the value
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/top-contributors.png">
-  <img alt="The twelve cards contributing the most expected value per pack, led by Chrome Mox at $4.22" src="docs/charts/light/top-contributors.png">
-</picture>
-
-Price times pull rate is the dollars per pack a card is personally responsible
-for. Chrome Mox alone is 13% of the pack's expected value; the top ten are 49%;
-11 of the 121 cards carry half of it. Gini across the set's expected
-contribution is 0.71.
-
-### Other readings
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/value-by-colour.png">
-  <img alt="Bar chart of expected value by colour: colorless is $18.17 of $32.50" src="docs/charts/light/value-by-colour.png">
-</picture>
-
-**The value is colourless.** Artifacts and lands are 28 of the 121 cards and
-56% of the expected value — more than every coloured card in the set put
-together.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/bulk-floor.png">
-  <img alt="Pack EV recomputed with cheap cards written off: $22.23 survives a $10 floor" src="docs/charts/light/bulk-floor.png">
-</picture>
-
-**None of it is hiding in bulk.** Write off all 100 cards worth under $10 as
-unsellable and $22.23 of the $32.50 still survives. The EV is not an artefact
-of pricing commons at thirty cents.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/dark/packs-to-complete.png">
-  <img alt="Expected packs to complete each rarity: 122 packs for the whole 121-card set" src="docs/charts/light/packs-to-complete.png">
-</picture>
-
-**Collecting it by the pack is the expensive way.** About 122 packs to see all
-121 cards, with the ten mythics the bottleneck at 107 on their own. At $19.92 a
-pack that is $2,433 spent to end up with a set you could have bought outright,
-as singles, for $867 — near enough three times the price. Chasing all 363
-printings — every card in all three treatments — takes about 2,460 packs.
-
-These waits are coupon-collector expectations: each named printing is its own
-Poisson stream at its pull rate, and `E[T]` is the integral of
-`1 - prod(1 - exp(-rate_i * t))`. Poissonising the pack count is an
-approximation, but simulating the 121-card case lands at 121.6 packs against
-the integral's 122.1.
-
-### Caveats
-
-- **Zeta-specific prices do not exist yet.** These are a proxy drawn from other
-  printings of the same cards. See [Pricing](#pricing).
-- **The treatments are priced at a zero premium.** 68% of packs contain at
-  least one negative or colour-banded card and nothing here pays a cent for it,
-  so if those carry a premium the real EV is above $32.50.
-- **Nothing is netted out.** No marketplace fees, no shipping, and no discount
-  for the time it takes to sell 121 different cards one at a time. A realised
-  return is below every figure here.
-- **The bear case.** On the cheapest-listing tier the same pack is worth
-  $25.90, median $17.60. The gap is almost entirely the commons, which the low
-  tier prices at a $0.01 median against $0.30 at market.

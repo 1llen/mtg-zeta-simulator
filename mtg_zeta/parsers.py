@@ -1,18 +1,14 @@
-"""Parsers for the two Zeta Set spoiler pages.
+"""Parser for the draftsim Zeta Set spoiler page.
 
-draftsim  -> name, rarity, colour, type line, mana cost, Scryfall image id
-manavalue -> name, Scryfall image id, TCGplayer + Cardmarket prices
+draftsim -> name, rarity, colour, type line, mana cost, Scryfall image id
 
-Both pages carry all 121 cards and agree on both the card names and the
-Scryfall image ids, so the two records join cleanly (see build_database).
+build_database keeps it as an independent check on Scryfall's rarities.
 """
 
 from __future__ import annotations
 
-import json
 import re
-from dataclasses import dataclass, field
-from typing import Any
+from dataclasses import dataclass
 
 from bs4 import BeautifulSoup
 
@@ -101,93 +97,6 @@ def parse_draftsim(html: str) -> list[DraftsimCard]:
                 mana_cost=(mana_el.get("aria-label") or "").strip() if mana_el else "",
                 scryfall_id=scryfall_id(image_url),
                 image_url=image_url,
-            )
-        )
-    return cards
-
-
-# --- manavalue ---------------------------------------------------------------
-
-
-@dataclass
-class ManavalueCard:
-    name: str
-    scryfall_id: str
-    image_url: str
-    # Nested as prices[vendor][scope][tier][finish], e.g. prices["tcg"]["any"]
-    # ["market"]["nonFoil"]. vendor: tcg|cm, scope: any|sld, tier: market|low,
-    # finish: nonFoil|foil. Values may be None where the vendor has no listing.
-    prices: dict[str, Any] = field(default_factory=dict)
-
-
-_PUSH_RE = re.compile(r'self\.__next_f\.push\(\[\d+,\s*(".*?")\]\)', re.S)
-
-
-def _next_flight_stream(soup: BeautifulSoup) -> str:
-    """Reassemble the Next.js RSC payload split across self.__next_f.push calls."""
-    chunks: list[str] = []
-    for script in soup.find_all("script"):
-        text = script.string or ""
-        if "self.__next_f.push" not in text:
-            continue
-        for match in _PUSH_RE.finditer(text):
-            # Each chunk is a JSON string literal; json.loads unescapes it.
-            chunks.append(json.loads(match.group(1)))
-    if not chunks:
-        raise ParseError("no Next.js flight payload found on the manavalue page")
-    return "".join(chunks)
-
-
-def _extract_json_array(text: str, start: int) -> str:
-    """Return the bracket-balanced JSON array beginning at `start`."""
-    depth = 0
-    in_string = False
-    escaped = False
-    for i in range(start, len(text)):
-        ch = text[i]
-        if in_string:
-            if escaped:
-                escaped = False
-            elif ch == "\\":
-                escaped = True
-            elif ch == '"':
-                in_string = False
-        elif ch == '"':
-            in_string = True
-        elif ch == "[":
-            depth += 1
-        elif ch == "]":
-            depth -= 1
-            if depth == 0:
-                return text[start : i + 1]
-    raise ParseError("unbalanced JSON array in the manavalue payload")
-
-
-def parse_manavalue(html: str) -> list[ManavalueCard]:
-    """Pull the structured price records out of the manavalue page.
-
-    The visible DOM only renders TCGplayer market prices, but the page ships a
-    full price object per card in its RSC payload, so we read that instead --
-    it gives us both vendors and both the market and low tiers.
-    """
-    soup = BeautifulSoup(html, "lxml")
-    stream = _next_flight_stream(soup)
-
-    key = stream.find('"cards":[')
-    if key == -1:
-        raise ParseError("no 'cards' array in the manavalue payload")
-    raw = _extract_json_array(stream, stream.index("[", key))
-    entries = json.loads(raw)
-
-    cards: list[ManavalueCard] = []
-    for entry in entries:
-        image_url = entry.get("imageUrl", "")
-        cards.append(
-            ManavalueCard(
-                name=entry["name"],
-                scryfall_id=scryfall_id(image_url),
-                image_url=image_url,
-                prices=entry.get("prices") or {},
             )
         )
     return cards

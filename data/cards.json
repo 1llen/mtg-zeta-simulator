@@ -78,7 +78,6 @@
 			"description": "Jittery cyan/magenta/yellow bands, a temperamental printer."
 		}
 	},
-	"price_notes": "price_usd is the cheapest listed non-foil copy of the card in ANY printing (TCGplayer low, all printings), i.e. what it costs to acquire the card. Zeta-specific prices do not exist yet, and the three photocopy treatments have no separate market.",
 	"cards": [
 		{
 			"oracle_id": "a4d751e0-41c1-4e90-853d-512f385acd81",
@@ -93,11 +92,6 @@
 			"mana_cost": "{1}{W}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.44,
-			"price_usd_foil": 0.38,
-			"price_eur": 0.04,
-			"price_eur_market": 0.32,
 			"printings": {
 				"standard": {
 					"scryfall_id": "bbcdd814-24a3-4a5c-b650-3460aba5d93a",
@@ -177,11 +171,6 @@
 			"mana_cost": "{W}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.29,
-			"price_usd_foil": 0.49,
-			"price_eur": 0.05,
-			"price_eur_market": 0.26,
 			"printings": {
 				"standard": {
 					"scryfall_id": "ce4f9234-1304-44dd-9a20-64dfafb1fe4b",
@@ -261,11 +250,6 @@
 			"mana_cost": "{2}{W}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 5,
-			"price_usd_market": 6.79,
-			"price_usd_foil": 11.09,
-			"price_eur": 2.95,
-			"price_eur_market": 5.33,
 			"printings": {
 				"standard": {
 					"scryfall_id": "9fb3a656-8bdb-463a-a088-33d089511bb3",
@@ -345,11 +329,6 @@
 			"mana_cost": "{2}{W}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.88,
-			"price_usd_foil": 0.44,
-			"price_eur": 0.05,
-			"price_eur_market": 0.54,
 			"printings": {
 				"standard": {
 					"scryfall_id": "d5cee41e-59de-4dc5-830a-c0590203953a",
@@ -429,11 +408,6 @@
 			"mana_cost": "{W}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 14.79,
-			"price_usd_market": 16.66,
-			"price_usd_foil": 27.91,
-			"price_eur": 9,
-			"price_eur_market": 10.86,
 			"printings": {
 				"standard": {
 					"scryfall_id": "4fb0a1a8-d64a-4d22-a078-7673fd63b3cf",
@@ -513,11 +487,6 @@
 			"mana_cost": "{W}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 7.15,
-			"price_usd_market": 7.7,
-			"price_usd_foil": 12.47,
-			"price_eur": 4,
-			"price_eur_market": 8.48,
 			"printings": {
 				"standard": {
 					"scryfall_id": "f27bc93a-0f02-44fc-b113-8023eac0885f",
@@ -597,11 +566,6 @@
 			"mana_cost": "{W}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.49,
-			"price_usd_market": 0.84,
-			"price_usd_foil": 0.92,
-			"price_eur": 0.2,
-			"price_eur_market": 0.86,
 			"printings": {
 				"standard": {
 					"scryfall_id": "d2db4178-0b54-45aa-9979-c36241b1f23d",
@@ -681,11 +645,6 @@
 			"mana_cost": "{2}{W}{W}",
 			"cmc": 4.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.11,
-			"price_usd_foil": 0.07,
-			"price_eur": 0.02,
-			"price_eur_market": 0.07,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a96098c8-dc21-4451-b09b-26076d4d4099",
@@ -765,11 +724,6 @@
 			"mana_cost": "{W}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.11,
-			"price_usd_foil": 0.01,
-			"price_eur": 0.02,
-			"price_eur_market": 0.02,
 			"printings": {
 				"standard": {
 					"scryfall_id": "8c19dd76-ca8c-4592-88a0-3df10faa81ca",
@@ -849,11 +803,6 @@
 			"mana_cost": "{3}{W}{W}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.06,
-			"price_usd_foil": 0.01,
-			"price_eur": 0.02,
-			"price_eur_market": 0.06,
 			"printings": {
 				"standard": {
 					"scryfall_id": "26fc31c7-7dc0-4b98-b2e0-667c43906b2e",
@@ -933,11 +882,6 @@
 			"mana_cost": "{1}{W}{W}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.96,
-			"price_usd_market": 1.72,
-			"price_usd_foil": 1.75,
-			"price_eur": 0.94,
-			"price_eur_market": 1.49,
 			"printings": {
 				"standard": {
 					"scryfall_id": "f18cefd8-3af4-42e2-a0ba-a1851af067c3",
@@ -1017,11 +961,6 @@
 			"mana_cost": "{X}{W}{W}{W}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.13,
-			"price_usd_market": 0.26,
-			"price_usd_foil": 4.25,
-			"price_eur": 0.02,
-			"price_eur_market": 0.21,
 			"printings": {
 				"standard": {
 					"scryfall_id": "5821276c-45f1-44c8-8e10-ba07c50734e5",
@@ -1101,11 +1040,6 @@
 			"mana_cost": "{U}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 1.38,
-			"price_usd_foil": 0.95,
-			"price_eur": 0.2,
-			"price_eur_market": 1.18,
 			"printings": {
 				"standard": {
 					"scryfall_id": "b677a099-ecec-4a55-8277-4c2f4788de4c",
@@ -1185,11 +1119,6 @@
 			"mana_cost": "{U}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 5.97,
-			"price_usd_market": 7.02,
-			"price_usd_foil": 28.23,
-			"price_eur": 4.5,
-			"price_eur_market": 6.31,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a381cfb2-e0e4-4a3f-ace6-ac6ce96cc424",
@@ -1269,11 +1198,6 @@
 			"mana_cost": "{3}{U}",
 			"cmc": 4.0,
 			"artist": "MSCHF",
-			"price_usd": 0.22,
-			"price_usd_market": 0.33,
-			"price_usd_foil": 0.5,
-			"price_eur": 0.02,
-			"price_eur_market": 0.22,
 			"printings": {
 				"standard": {
 					"scryfall_id": "08f812dc-4d28-4df1-99bb-1f382f132415",
@@ -1353,11 +1277,6 @@
 			"mana_cost": "{6}{U}{U}",
 			"cmc": 8.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.29,
-			"price_usd_foil": 0.25,
-			"price_eur": 0.02,
-			"price_eur_market": 0.19,
 			"printings": {
 				"standard": {
 					"scryfall_id": "acf881d7-0b40-49c2-a6bd-ab8deabfe50c",
@@ -1437,11 +1356,6 @@
 			"mana_cost": "{2}{U}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 1.07,
-			"price_usd_foil": 1.49,
-			"price_eur": 0.3,
-			"price_eur_market": 1.35,
 			"printings": {
 				"standard": {
 					"scryfall_id": "42b91084-e07e-4368-820e-c2ea24122340",
@@ -1521,11 +1435,6 @@
 			"mana_cost": "{U}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.39,
-			"price_usd_market": 0.8,
-			"price_usd_foil": 0.76,
-			"price_eur": 0.1,
-			"price_eur_market": 1.16,
 			"printings": {
 				"standard": {
 					"scryfall_id": "5ec46b66-4253-4dfe-8e20-bffbe00a33c0",
@@ -1605,11 +1514,6 @@
 			"mana_cost": "{5}{U}{U}",
 			"cmc": 7.0,
 			"artist": "MSCHF",
-			"price_usd": 3.15,
-			"price_usd_market": 5.06,
-			"price_usd_foil": 4.75,
-			"price_eur": 1,
-			"price_eur_market": 4.01,
 			"printings": {
 				"standard": {
 					"scryfall_id": "af90cc89-6417-4480-abb3-ae35fde6aefe",
@@ -1689,11 +1593,6 @@
 			"mana_cost": "{2}{U}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.3,
-			"price_usd_foil": 0.15,
-			"price_eur": 0.02,
-			"price_eur_market": 0.12,
 			"printings": {
 				"standard": {
 					"scryfall_id": "2124b0a9-7c88-4df0-af5e-6cc16f7eee63",
@@ -1773,11 +1672,6 @@
 			"mana_cost": "{2}{U}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.1,
-			"price_usd_market": 0.36,
-			"price_usd_foil": 0.48,
-			"price_eur": 0.02,
-			"price_eur_market": 0.41,
 			"printings": {
 				"standard": {
 					"scryfall_id": "b9261c3d-b00c-40b9-bdc8-0bb9fcfec261",
@@ -1857,11 +1751,6 @@
 			"mana_cost": "{U/P}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 4.5,
-			"price_usd_market": 5.9,
-			"price_usd_foil": 13.5,
-			"price_eur": 3.5,
-			"price_eur_market": 5.77,
 			"printings": {
 				"standard": {
 					"scryfall_id": "86b52803-d9be-419e-b97b-d8c99ab798b9",
@@ -1941,11 +1830,6 @@
 			"mana_cost": "{1}{U}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 3.23,
-			"price_usd_market": 3.88,
-			"price_usd_foil": 28,
-			"price_eur": 2.2,
-			"price_eur_market": 4.18,
 			"printings": {
 				"standard": {
 					"scryfall_id": "5afc2b7e-9049-4bf6-8bd4-b526cbe8a254",
@@ -2025,11 +1909,6 @@
 			"mana_cost": "{U}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.06,
-			"price_usd_foil": 0.06,
-			"price_eur": 0.02,
-			"price_eur_market": 0.03,
 			"printings": {
 				"standard": {
 					"scryfall_id": "c7799bf9-45e5-4e2d-9407-acfa74a77399",
@@ -2109,11 +1988,6 @@
 			"mana_cost": "{4}{U}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.28,
-			"price_usd_foil": 0.01,
-			"price_eur": 0.02,
-			"price_eur_market": 0.36,
 			"printings": {
 				"standard": {
 					"scryfall_id": "1626d3f9-cb89-4716-ac68-86baf1550365",
@@ -2193,11 +2067,6 @@
 			"mana_cost": "{1}{U}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.15,
-			"price_usd_market": 0.31,
-			"price_usd_foil": 0.37,
-			"price_eur": 0.02,
-			"price_eur_market": 0.32,
 			"printings": {
 				"standard": {
 					"scryfall_id": "4f746dda-28f0-4c2a-9f71-a37ab1f76e83",
@@ -2277,11 +2146,6 @@
 			"mana_cost": "{U}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 1.25,
-			"price_usd_market": 3.02,
-			"price_usd_foil": 2,
-			"price_eur": 1,
-			"price_eur_market": 2.36,
 			"printings": {
 				"standard": {
 					"scryfall_id": "11fb44d4-5b5f-4fec-86a4-dd5d1c974155",
@@ -2361,11 +2225,6 @@
 			"mana_cost": "{X}{U}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.14,
-			"price_usd_foil": null,
-			"price_eur": 0.02,
-			"price_eur_market": 0.04,
 			"printings": {
 				"standard": {
 					"scryfall_id": "d6f14752-2710-4f38-9b8d-5828da8ff26b",
@@ -2445,11 +2304,6 @@
 			"mana_cost": "{3}{U}{U}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 15.72,
-			"price_usd_market": 19.82,
-			"price_usd_foil": 80,
-			"price_eur": 3,
-			"price_eur_market": 7.16,
 			"printings": {
 				"standard": {
 					"scryfall_id": "38f55ec6-18f1-4924-ae0e-9ec88699e805",
@@ -2529,11 +2383,6 @@
 			"mana_cost": "{U}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.05,
-			"price_usd_market": 0.28,
-			"price_usd_foil": 0.2,
-			"price_eur": 0.02,
-			"price_eur_market": 0.13,
 			"printings": {
 				"standard": {
 					"scryfall_id": "e9b42fb1-b526-409c-9838-7432ccc5e537",
@@ -2613,11 +2462,6 @@
 			"mana_cost": "{U}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.23,
-			"price_usd_market": 0.43,
-			"price_usd_foil": 0.25,
-			"price_eur": 0.05,
-			"price_eur_market": 0.58,
 			"printings": {
 				"standard": {
 					"scryfall_id": "5f32c119-009e-4368-a4f3-827829a066cd",
@@ -2697,11 +2541,6 @@
 			"mana_cost": "{1}{U}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.23,
-			"price_usd_foil": 0.1,
-			"price_eur": 0.02,
-			"price_eur_market": 0.12,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a65a5898-383b-42d7-b3cc-c638714a8901",
@@ -2781,11 +2620,6 @@
 			"mana_cost": "{2}{U}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 3,
-			"price_usd_market": 4.84,
-			"price_usd_foil": 7.14,
-			"price_eur": 2.5,
-			"price_eur_market": 3.91,
 			"printings": {
 				"standard": {
 					"scryfall_id": "e826c0a5-6543-494a-a89f-4ae93acde183",
@@ -2865,11 +2699,6 @@
 			"mana_cost": "{1}{B}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 4.25,
-			"price_usd_market": 5.99,
-			"price_usd_foil": 5.84,
-			"price_eur": 2.99,
-			"price_eur_market": 5.74,
 			"printings": {
 				"standard": {
 					"scryfall_id": "d5d9bc32-e2d6-43e6-bb32-4237a795abfa",
@@ -2949,11 +2778,6 @@
 			"mana_cost": "{B}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.79,
-			"price_usd_market": 2.24,
-			"price_usd_foil": 2.1,
-			"price_eur": 0.69,
-			"price_eur_market": 1.67,
 			"printings": {
 				"standard": {
 					"scryfall_id": "54ac672b-5989-4b94-a531-b6fa36fff236",
@@ -3033,11 +2857,6 @@
 			"mana_cost": "{5}{B}{B}",
 			"cmc": 7.0,
 			"artist": "MSCHF",
-			"price_usd": 0.99,
-			"price_usd_market": 2.45,
-			"price_usd_foil": 2,
-			"price_eur": 0.35,
-			"price_eur_market": 1.38,
 			"printings": {
 				"standard": {
 					"scryfall_id": "1fc0f15b-97c4-45ba-8bbf-de54b331b45a",
@@ -3117,11 +2936,6 @@
 			"mana_cost": "{B}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.22,
-			"price_usd_market": 0.41,
-			"price_usd_foil": 0.21,
-			"price_eur": 0.05,
-			"price_eur_market": 0.64,
 			"printings": {
 				"standard": {
 					"scryfall_id": "ee7614dc-6351-4d87-b977-672e9572d4e9",
@@ -3201,11 +3015,6 @@
 			"mana_cost": "{B}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 2.24,
-			"price_usd_market": 4.49,
-			"price_usd_foil": 5.99,
-			"price_eur": 0.15,
-			"price_eur_market": 1.09,
 			"printings": {
 				"standard": {
 					"scryfall_id": "c45dabd1-0ff7-4ef4-b5e9-9a0bce5b2bce",
@@ -3285,11 +3094,6 @@
 			"mana_cost": "{B}{B}{B}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.97,
-			"price_usd_market": 1.18,
-			"price_usd_foil": 2.95,
-			"price_eur": 1.39,
-			"price_eur_market": 2.04,
 			"printings": {
 				"standard": {
 					"scryfall_id": "59ef9eeb-75a1-4da1-9d45-80d8e0544a12",
@@ -3369,11 +3173,6 @@
 			"mana_cost": "{B}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.05,
-			"price_usd_foil": 0.05,
-			"price_eur": 0.02,
-			"price_eur_market": 0.07,
 			"printings": {
 				"standard": {
 					"scryfall_id": "72c09ce7-04c8-4925-8ed8-37a890e95625",
@@ -3453,11 +3252,6 @@
 			"mana_cost": "{1}{B}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.19,
-			"price_usd_foil": 0.01,
-			"price_eur": 0.02,
-			"price_eur_market": 0.2,
 			"printings": {
 				"standard": {
 					"scryfall_id": "8fa5e192-c7df-44d4-a2d1-9d7b2bec92c5",
@@ -3537,11 +3331,6 @@
 			"mana_cost": "{1}{B}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.2,
-			"price_usd_market": 0.37,
-			"price_usd_foil": 0.29,
-			"price_eur": 0.09,
-			"price_eur_market": 0.52,
 			"printings": {
 				"standard": {
 					"scryfall_id": "b0a79a71-7510-4427-a514-5f50811664a8",
@@ -3621,11 +3410,6 @@
 			"mana_cost": "{3}{B}{B}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 0.5,
-			"price_usd_market": 0.88,
-			"price_usd_foil": 2.5,
-			"price_eur": 0.2,
-			"price_eur_market": 1.03,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a102249c-ff79-4f02-affa-b19a390a799c",
@@ -3705,11 +3489,6 @@
 			"mana_cost": "{1}{B}{B}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 1.23,
-			"price_usd_market": 1.83,
-			"price_usd_foil": 5.5,
-			"price_eur": 0.1,
-			"price_eur_market": 1.37,
 			"printings": {
 				"standard": {
 					"scryfall_id": "1c123aa6-4133-4ca5-ab78-363be12547d8",
@@ -3789,11 +3568,6 @@
 			"mana_cost": "{1}{B}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 4.9,
-			"price_usd_market": 8.16,
-			"price_usd_foil": 7.42,
-			"price_eur": 1.75,
-			"price_eur_market": 5,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a6e6b413-5db6-43a3-b12d-e91a5a461c74",
@@ -3873,11 +3647,6 @@
 			"mana_cost": "{2}{B}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 2.98,
-			"price_usd_market": 4.59,
-			"price_usd_foil": 3.66,
-			"price_eur": 2,
-			"price_eur_market": 0.02,
 			"printings": {
 				"standard": {
 					"scryfall_id": "5165917b-4d9c-4dc4-917b-a3a17d5869f7",
@@ -3957,11 +3726,6 @@
 			"mana_cost": "{3}{B}",
 			"cmc": 4.0,
 			"artist": "MSCHF",
-			"price_usd": 11,
-			"price_usd_market": 20.53,
-			"price_usd_foil": null,
-			"price_eur": 7.59,
-			"price_eur_market": 11.71,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a6b40db2-1b63-4b0f-9260-75c8739866f0",
@@ -4041,11 +3805,6 @@
 			"mana_cost": "{1}{B}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.27,
-			"price_usd_foil": 0.01,
-			"price_eur": 0.1,
-			"price_eur_market": 0.31,
 			"printings": {
 				"standard": {
 					"scryfall_id": "af42be9a-aae2-4a1a-b0f4-dfca7d55f488",
@@ -4125,11 +3884,6 @@
 			"mana_cost": "{3}{B}{B}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.07,
-			"price_usd_foil": 0.23,
-			"price_eur": 0.02,
-			"price_eur_market": 0.02,
 			"printings": {
 				"standard": {
 					"scryfall_id": "ea66d9fa-0151-42ff-a168-3f0de3d48a8b",
@@ -4209,11 +3963,6 @@
 			"mana_cost": "{B}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.17,
-			"price_usd_foil": 0.15,
-			"price_eur": 0.02,
-			"price_eur_market": 0.16,
 			"printings": {
 				"standard": {
 					"scryfall_id": "36b9111c-eb78-4f9f-b5e3-81482dff69b8",
@@ -4293,11 +4042,6 @@
 			"mana_cost": "{B}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.25,
-			"price_usd_market": 0.44,
-			"price_usd_foil": 0.4,
-			"price_eur": 0.05,
-			"price_eur_market": 0.45,
 			"printings": {
 				"standard": {
 					"scryfall_id": "2aeefb3c-0d2b-42de-a57e-6e41ecd689ec",
@@ -4377,11 +4121,6 @@
 			"mana_cost": "{2}{B}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 7,
-			"price_usd_market": 10.18,
-			"price_usd_foil": 8.6,
-			"price_eur": 4.5,
-			"price_eur_market": 6.74,
 			"printings": {
 				"standard": {
 					"scryfall_id": "bc2ee711-0cf6-4fe4-bcf1-c9006f396205",
@@ -4461,11 +4200,6 @@
 			"mana_cost": "{4}{B}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.14,
-			"price_usd_foil": 0.05,
-			"price_eur": 0.02,
-			"price_eur_market": 0.06,
 			"printings": {
 				"standard": {
 					"scryfall_id": "d53c7a66-882d-42e7-a534-bbdae356143c",
@@ -4545,11 +4279,6 @@
 			"mana_cost": "{3}{R}",
 			"cmc": 4.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.55,
-			"price_usd_foil": 2,
-			"price_eur": 0.33,
-			"price_eur_market": 0.72,
 			"printings": {
 				"standard": {
 					"scryfall_id": "8688c051-a8f6-4894-ac16-ec7578f7029e",
@@ -4629,11 +4358,6 @@
 			"mana_cost": "{1}{R}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.18,
-			"price_usd_foil": 0.02,
-			"price_eur": 0.02,
-			"price_eur_market": 0.08,
 			"printings": {
 				"standard": {
 					"scryfall_id": "b67f7944-ca6d-4fec-a488-5895a4b20751",
@@ -4713,11 +4437,6 @@
 			"mana_cost": "{X}{R}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.26,
-			"price_usd_foil": 3.39,
-			"price_eur": 0.02,
-			"price_eur_market": 0.1,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a616981e-57d1-40ca-ba51-6b1732c3a23d",
@@ -4797,11 +4516,6 @@
 			"mana_cost": "{X}{R}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.13,
-			"price_usd_foil": 0.01,
-			"price_eur": 0.02,
-			"price_eur_market": 0.07,
 			"printings": {
 				"standard": {
 					"scryfall_id": "c2d44b9b-2763-434b-8ddd-9c614bf546da",
@@ -4881,11 +4595,6 @@
 			"mana_cost": "{2}{R}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.31,
-			"price_usd_foil": 0.19,
-			"price_eur": 0.02,
-			"price_eur_market": 0.15,
 			"printings": {
 				"standard": {
 					"scryfall_id": "b9252704-1b6c-4514-a128-27242d030701",
@@ -4965,11 +4674,6 @@
 			"mana_cost": "{R/P}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 3.49,
-			"price_usd_market": 5.17,
-			"price_usd_foil": 7.47,
-			"price_eur": 2.99,
-			"price_eur_market": 5.3,
 			"printings": {
 				"standard": {
 					"scryfall_id": "e231557f-00cd-4765-85cc-ea7fd41402f2",
@@ -5049,11 +4753,6 @@
 			"mana_cost": "{2}{R}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.26,
-			"price_usd_foil": 0.01,
-			"price_eur": 0.02,
-			"price_eur_market": 0.19,
 			"printings": {
 				"standard": {
 					"scryfall_id": "aaf19a4f-f9e1-4fe7-8510-67b8f27dd019",
@@ -5133,11 +4832,6 @@
 			"mana_cost": "{2}{R}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 11.7,
-			"price_usd_market": 13.59,
-			"price_usd_foil": 15.52,
-			"price_eur": 6,
-			"price_eur_market": 9.27,
 			"printings": {
 				"standard": {
 					"scryfall_id": "4b886011-53a8-4ef5-85d3-8b6030c4ff09",
@@ -5217,11 +4911,6 @@
 			"mana_cost": "{3}{R}{R}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.18,
-			"price_usd_foil": 0.19,
-			"price_eur": 0.02,
-			"price_eur_market": 0.19,
 			"printings": {
 				"standard": {
 					"scryfall_id": "ff1af66d-7ed3-4ed9-a708-948d3c6ae4ee",
@@ -5301,11 +4990,6 @@
 			"mana_cost": "{R}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.6,
-			"price_usd_foil": 0.25,
-			"price_eur": 0.15,
-			"price_eur_market": 1.04,
 			"printings": {
 				"standard": {
 					"scryfall_id": "2c025b3b-a3b4-4399-9173-b855a9473b36",
@@ -5385,11 +5069,6 @@
 			"mana_cost": "{2}{R}{R}",
 			"cmc": 4.0,
 			"artist": "MSCHF",
-			"price_usd": 48.49,
-			"price_usd_market": 55.47,
-			"price_usd_foil": 74.16,
-			"price_eur": 20.34,
-			"price_eur_market": 33.07,
 			"printings": {
 				"standard": {
 					"scryfall_id": "76b65f1b-2933-47bd-9e4b-e1e6abe9dfb0",
@@ -5469,11 +5148,6 @@
 			"mana_cost": "{1}{R}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 3.1,
-			"price_usd_market": 4.41,
-			"price_usd_foil": 6,
-			"price_eur": 2.99,
-			"price_eur_market": 4.59,
 			"printings": {
 				"standard": {
 					"scryfall_id": "2a21d71c-9d13-44a7-9119-a5919c8e9b5d",
@@ -5553,11 +5227,6 @@
 			"mana_cost": "{R}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 6,
-			"price_usd_market": 8.02,
-			"price_usd_foil": 29.99,
-			"price_eur": 5,
-			"price_eur_market": 10.23,
 			"printings": {
 				"standard": {
 					"scryfall_id": "e5321f9c-273a-46e3-a0aa-c0982b96347f",
@@ -5637,11 +5306,6 @@
 			"mana_cost": "{4}{R}{R}",
 			"cmc": 6.0,
 			"artist": "MSCHF",
-			"price_usd": 1.34,
-			"price_usd_market": 1.45,
-			"price_usd_foil": 48.82,
-			"price_eur": 2,
-			"price_eur_market": 3.11,
 			"printings": {
 				"standard": {
 					"scryfall_id": "fe70c304-ec7a-4ad0-88df-785e7e2c59d6",
@@ -5721,11 +5385,6 @@
 			"mana_cost": "{2}{R}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 2.25,
-			"price_usd_market": 2.95,
-			"price_usd_foil": 15.41,
-			"price_eur": 0.1,
-			"price_eur_market": 1.16,
 			"printings": {
 				"standard": {
 					"scryfall_id": "277aac7d-8a7f-4598-bd1a-cf1c1c6df2f5",
@@ -5805,11 +5464,6 @@
 			"mana_cost": "{R}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 1.17,
-			"price_usd_foil": 1.47,
-			"price_eur": 0.5,
-			"price_eur_market": 1.23,
 			"printings": {
 				"standard": {
 					"scryfall_id": "055396fd-8051-4fb4-8beb-a53abeb0ac10",
@@ -5889,11 +5543,6 @@
 			"mana_cost": "{2}{R}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 6,
-			"price_usd_market": 7.95,
-			"price_usd_foil": 6.86,
-			"price_eur": 4.5,
-			"price_eur_market": 7.68,
 			"printings": {
 				"standard": {
 					"scryfall_id": "459255c3-bc48-406a-a72c-1613f492b6c2",
@@ -5973,11 +5622,6 @@
 			"mana_cost": "{G}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 8,
-			"price_usd_market": 9.4,
-			"price_usd_foil": 11,
-			"price_eur": 4,
-			"price_eur_market": 3,
 			"printings": {
 				"standard": {
 					"scryfall_id": "d3827fdd-89a9-4ec3-92f7-69a5c1cbc622",
@@ -6057,11 +5701,6 @@
 			"mana_cost": "{1}{G}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.25,
-			"price_usd_foil": 0.02,
-			"price_eur": 0.02,
-			"price_eur_market": 0.14,
 			"printings": {
 				"standard": {
 					"scryfall_id": "36b587ec-5952-4ead-ba17-f63e1c1b0321",
@@ -6141,11 +5780,6 @@
 			"mana_cost": "{4}{G}{G}",
 			"cmc": 6.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.1,
-			"price_usd_foil": 0.1,
-			"price_eur": 0.02,
-			"price_eur_market": 0.05,
 			"printings": {
 				"standard": {
 					"scryfall_id": "5e59184e-3035-4858-93a2-facce6d76069",
@@ -6225,11 +5859,6 @@
 			"mana_cost": "{2}{G}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.09,
-			"price_usd_market": 0.36,
-			"price_usd_foil": 0.09,
-			"price_eur": 0.02,
-			"price_eur_market": 0.25,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a821a23a-be77-4965-b536-22903039ebe3",
@@ -6309,11 +5938,6 @@
 			"mana_cost": "{3}{G}",
 			"cmc": 4.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.01,
-			"price_usd_foil": 0.02,
-			"price_eur": 0.02,
-			"price_eur_market": 0.02,
 			"printings": {
 				"standard": {
 					"scryfall_id": "fafd12fc-a17c-4ec3-a8a9-7da0d8f2b14f",
@@ -6393,11 +6017,6 @@
 			"mana_cost": "{G}{G}{G}{G}{G}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 1.22,
-			"price_usd_market": 1.93,
-			"price_usd_foil": 0.4,
-			"price_eur": 0.03,
-			"price_eur_market": 0.39,
 			"printings": {
 				"standard": {
 					"scryfall_id": "6c052937-00a3-40ba-9920-9ad13f2f57b0",
@@ -6477,11 +6096,6 @@
 			"mana_cost": "{1}{G}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.12,
-			"price_usd_foil": 0.49,
-			"price_eur": 0.02,
-			"price_eur_market": 0.07,
 			"printings": {
 				"standard": {
 					"scryfall_id": "24a5e5fb-d1d4-4f09-9593-f2b25d0dcabf",
@@ -6561,11 +6175,6 @@
 			"mana_cost": "{4}{G}{G}{G}",
 			"cmc": 7.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.24,
-			"price_usd_foil": 3,
-			"price_eur": 0.04,
-			"price_eur_market": 0.2,
 			"printings": {
 				"standard": {
 					"scryfall_id": "69e90acc-96c3-4f4b-96cd-e6998c75824d",
@@ -6645,11 +6254,6 @@
 			"mana_cost": "{2}{G}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.1,
-			"price_usd_market": 0.29,
-			"price_usd_foil": 0.24,
-			"price_eur": 0.02,
-			"price_eur_market": 0.15,
 			"printings": {
 				"standard": {
 					"scryfall_id": "5dcfa04e-f750-4846-a78d-7e4b50eda707",
@@ -6729,11 +6333,6 @@
 			"mana_cost": "{1}{G}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 3.57,
-			"price_usd_market": 5.01,
-			"price_usd_foil": 5.75,
-			"price_eur": 3.49,
-			"price_eur_market": 4.68,
 			"printings": {
 				"standard": {
 					"scryfall_id": "7361346d-80fa-4a32-900b-75a50364e0d1",
@@ -6813,11 +6412,6 @@
 			"mana_cost": "{G}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.24,
-			"price_usd_foil": 0.25,
-			"price_eur": 0.02,
-			"price_eur_market": 0.1,
 			"printings": {
 				"standard": {
 					"scryfall_id": "2526a07a-0b92-4e31-81fe-14fb067b5821",
@@ -6897,11 +6491,6 @@
 			"mana_cost": "{G}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.6,
-			"price_usd_foil": 1.19,
-			"price_eur": 0.02,
-			"price_eur_market": 0.51,
 			"printings": {
 				"standard": {
 					"scryfall_id": "7dfc26fa-b720-4cca-be86-4b34fa7e3457",
@@ -6981,11 +6570,6 @@
 			"mana_cost": "{2}{G}{G}",
 			"cmc": 4.0,
 			"artist": "MSCHF",
-			"price_usd": 4.05,
-			"price_usd_market": 5.06,
-			"price_usd_foil": null,
-			"price_eur": 3.19,
-			"price_eur_market": 4.78,
 			"printings": {
 				"standard": {
 					"scryfall_id": "2ce6f43a-5267-41bb-b364-c22d45258b97",
@@ -7065,11 +6649,6 @@
 			"mana_cost": "{2}{G}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 5.25,
-			"price_usd_market": 8.08,
-			"price_usd_foil": 5,
-			"price_eur": 2.98,
-			"price_eur_market": 6.62,
 			"printings": {
 				"standard": {
 					"scryfall_id": "e1915e0e-15ae-4fbf-9b8a-b02d41d371cd",
@@ -7149,11 +6728,6 @@
 			"mana_cost": "{1}{G}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 23.76,
-			"price_usd_market": 25.13,
-			"price_usd_foil": null,
-			"price_eur": 23.99,
-			"price_eur_market": 30.6,
 			"printings": {
 				"standard": {
 					"scryfall_id": "5719035b-930e-4f00-9c33-1c4cd6ba645c",
@@ -7233,11 +6807,6 @@
 			"mana_cost": "{G}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.35,
-			"price_usd_foil": 0.49,
-			"price_eur": 0.02,
-			"price_eur_market": 0.24,
 			"printings": {
 				"standard": {
 					"scryfall_id": "fcd28411-208e-452b-9b29-0c3981516fe0",
@@ -7317,11 +6886,6 @@
 			"mana_cost": "{G}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.1,
-			"price_usd_market": 0.41,
-			"price_usd_foil": 1,
-			"price_eur": 0.02,
-			"price_eur_market": 0.33,
 			"printings": {
 				"standard": {
 					"scryfall_id": "41d9f097-e563-439a-8460-15604636d121",
@@ -7402,11 +6966,6 @@
 			"mana_cost": "{U}{B}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.62,
-			"price_usd_market": 1.09,
-			"price_usd_foil": 3,
-			"price_eur": 0.5,
-			"price_eur_market": 1.29,
 			"printings": {
 				"standard": {
 					"scryfall_id": "df0cc01f-356e-4645-96d6-e730e2d23482",
@@ -7487,11 +7046,6 @@
 			"mana_cost": "{1}{G}{W}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 5.51,
-			"price_usd_market": 7.71,
-			"price_usd_foil": 36.31,
-			"price_eur": 1.99,
-			"price_eur_market": 4.45,
 			"printings": {
 				"standard": {
 					"scryfall_id": "4ad9013a-a7b6-43b9-9c80-8d7fb5f094fa",
@@ -7575,11 +7129,6 @@
 			"mana_cost": "{W}{U}{B}{R}{G}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 0.16,
-			"price_usd_market": 0.33,
-			"price_usd_foil": 0.62,
-			"price_eur": 0.02,
-			"price_eur_market": 0.19,
 			"printings": {
 				"standard": {
 					"scryfall_id": "baab7523-9d31-48da-8ed0-cb2232945b19",
@@ -7660,11 +7209,6 @@
 			"mana_cost": "{1}{R}{W}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.39,
-			"price_usd_market": 0.59,
-			"price_usd_foil": 0.4,
-			"price_eur": 0.02,
-			"price_eur_market": 0.4,
 			"printings": {
 				"standard": {
 					"scryfall_id": "e271fd6a-1a18-4c23-8797-32759aae9ed1",
@@ -7746,11 +7290,6 @@
 			"mana_cost": "{1}{U}{B}{R}",
 			"cmc": 4.0,
 			"artist": "MSCHF",
-			"price_usd": 0.2,
-			"price_usd_market": 0.46,
-			"price_usd_foil": 0.43,
-			"price_eur": 0.09,
-			"price_eur_market": 0.39,
 			"printings": {
 				"standard": {
 					"scryfall_id": "20cc082d-a9ff-48c9-94b6-5bd2761f38cc",
@@ -7832,11 +7371,6 @@
 			"mana_cost": "{W}{U}{B}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 1.7,
-			"price_usd_market": 2.39,
-			"price_usd_foil": 2,
-			"price_eur": 1.65,
-			"price_eur_market": 3.34,
 			"printings": {
 				"standard": {
 					"scryfall_id": "19c4dcd3-4cad-4bb4-9c3a-00362254f577",
@@ -7914,11 +7448,6 @@
 			"mana_cost": "{2}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.38,
-			"price_usd_foil": 0.25,
-			"price_eur": 0.08,
-			"price_eur_market": 0.34,
 			"printings": {
 				"standard": {
 					"scryfall_id": "93ad8d8c-afaf-4525-907c-2521aebcd7da",
@@ -7996,11 +7525,6 @@
 			"mana_cost": "{3}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 10,
-			"price_usd_market": 13.33,
-			"price_usd_foil": 16.82,
-			"price_eur": 7,
-			"price_eur_market": 10.05,
 			"printings": {
 				"standard": {
 					"scryfall_id": "4e884b12-cd29-46bd-b921-9dc5b0ee2bf5",
@@ -8078,11 +7602,6 @@
 			"mana_cost": "{3}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.2,
-			"price_usd_market": 0.93,
-			"price_usd_foil": 1.29,
-			"price_eur": 0.2,
-			"price_eur_market": 0.67,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a15d231e-afa3-47d3-972e-7d4faed0db58",
@@ -8160,11 +7679,6 @@
 			"mana_cost": "{7}",
 			"cmc": 7.0,
 			"artist": "MSCHF",
-			"price_usd": 29.99,
-			"price_usd_market": 33.83,
-			"price_usd_foil": 34.4,
-			"price_eur": 13,
-			"price_eur_market": 17.27,
 			"printings": {
 				"standard": {
 					"scryfall_id": "ee056dbf-7f3a-47dd-b6b6-7938eb8ec5b6",
@@ -8242,11 +7756,6 @@
 			"mana_cost": "{0}",
 			"cmc": 0.0,
 			"artist": "MSCHF",
-			"price_usd": 147.09,
-			"price_usd_market": 153.54,
-			"price_usd_foil": 199.98,
-			"price_eur": 55,
-			"price_eur_market": 77.53,
 			"printings": {
 				"standard": {
 					"scryfall_id": "e805bbad-a54e-4c13-9ce2-d9852a632f8c",
@@ -8324,11 +7833,6 @@
 			"mana_cost": "{3}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 1.49,
-			"price_usd_market": 2.08,
-			"price_usd_foil": 3.8,
-			"price_eur": 0.7,
-			"price_eur_market": 1.94,
 			"printings": {
 				"standard": {
 					"scryfall_id": "e8aa352c-befb-43a7-9a00-5f50aa85a2e2",
@@ -8406,11 +7910,6 @@
 			"mana_cost": "{X}",
 			"cmc": 0.0,
 			"artist": "MSCHF",
-			"price_usd": 8.14,
-			"price_usd_market": 11.04,
-			"price_usd_foil": 7,
-			"price_eur": 9.5,
-			"price_eur_market": 14.23,
 			"printings": {
 				"standard": {
 					"scryfall_id": "496d2bd9-163c-4baa-bd86-d64a3691ecef",
@@ -8488,11 +7987,6 @@
 			"mana_cost": "{2}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 45.56,
-			"price_usd_market": 46,
-			"price_usd_foil": null,
-			"price_eur": 33,
-			"price_eur_market": 47.3,
 			"printings": {
 				"standard": {
 					"scryfall_id": "b3829399-e48f-45c9-bdef-2960164aba68",
@@ -8570,11 +8064,6 @@
 			"mana_cost": "{8}",
 			"cmc": 8.0,
 			"artist": "MSCHF",
-			"price_usd": 22.34,
-			"price_usd_market": 25.21,
-			"price_usd_foil": 36.34,
-			"price_eur": 17,
-			"price_eur_market": 19.83,
 			"printings": {
 				"standard": {
 					"scryfall_id": "f201924f-c491-4935-a21c-fe1cc7a46c94",
@@ -8652,11 +8141,6 @@
 			"mana_cost": "{6}",
 			"cmc": 6.0,
 			"artist": "MSCHF",
-			"price_usd": 11,
-			"price_usd_market": 16.65,
-			"price_usd_foil": 29,
-			"price_eur": 1.5,
-			"price_eur_market": 7.5,
 			"printings": {
 				"standard": {
 					"scryfall_id": "9be9bf94-bb81-49a6-8e87-288be5aafd40",
@@ -8734,11 +8218,6 @@
 			"mana_cost": "{3}",
 			"cmc": 3.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.4,
-			"price_usd_foil": 0.24,
-			"price_eur": 0.02,
-			"price_eur_market": 0.18,
 			"printings": {
 				"standard": {
 					"scryfall_id": "4e99bec8-de40-4fdd-8e57-0f0fd0b6c526",
@@ -8816,11 +8295,6 @@
 			"mana_cost": "{4}",
 			"cmc": 4.0,
 			"artist": "MSCHF",
-			"price_usd": 0.07,
-			"price_usd_market": 0.31,
-			"price_usd_foil": 0.12,
-			"price_eur": 0.05,
-			"price_eur_market": 0.23,
 			"printings": {
 				"standard": {
 					"scryfall_id": "29d1770b-f0f2-445e-8683-fca0aa235159",
@@ -8898,11 +8372,6 @@
 			"mana_cost": "{1}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.95,
-			"price_usd_market": 1.57,
-			"price_usd_foil": 1.72,
-			"price_eur": 0.05,
-			"price_eur_market": 1.26,
 			"printings": {
 				"standard": {
 					"scryfall_id": "797655c9-9e58-4308-b6b8-3d8a3434d0cd",
@@ -8980,11 +8449,6 @@
 			"mana_cost": "",
 			"cmc": 0.0,
 			"artist": "MSCHF",
-			"price_usd": 9.72,
-			"price_usd_market": 11.54,
-			"price_usd_foil": 22.21,
-			"price_eur": 6.75,
-			"price_eur_market": 8.74,
 			"printings": {
 				"standard": {
 					"scryfall_id": "1469e9f9-0ac6-40d4-ab3d-ae9cb298aa1b",
@@ -9062,11 +8526,6 @@
 			"mana_cost": "{11}",
 			"cmc": 11.0,
 			"artist": "MSCHF",
-			"price_usd": 42,
-			"price_usd_market": 50.51,
-			"price_usd_foil": 58.99,
-			"price_eur": 14,
-			"price_eur_market": 20.86,
 			"printings": {
 				"standard": {
 					"scryfall_id": "6a09d0e5-55da-4dbc-aa08-d2cede3a3438",
@@ -9144,11 +8603,6 @@
 			"mana_cost": "{0}",
 			"cmc": 0.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.23,
-			"price_usd_foil": 0.16,
-			"price_eur": 0.02,
-			"price_eur_market": 0.14,
 			"printings": {
 				"standard": {
 					"scryfall_id": "2ec13f4c-41e4-4297-8c2b-158bbb107671",
@@ -9226,11 +8680,6 @@
 			"mana_cost": "{5}",
 			"cmc": 5.0,
 			"artist": "MSCHF",
-			"price_usd": 17.96,
-			"price_usd_market": 25.49,
-			"price_usd_foil": 53.99,
-			"price_eur": 0.88,
-			"price_eur_market": 5.07,
 			"printings": {
 				"standard": {
 					"scryfall_id": "83769ac7-fbee-4848-8dda-1a97eaf1f071",
@@ -9308,11 +8757,6 @@
 			"mana_cost": "{2}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 0.08,
-			"price_usd_market": 0.29,
-			"price_usd_foil": 1,
-			"price_eur": 0.02,
-			"price_eur_market": 0.18,
 			"printings": {
 				"standard": {
 					"scryfall_id": "c4d1d0f1-4866-4aed-9f76-327be8537289",
@@ -9390,11 +8834,6 @@
 			"mana_cost": "{1}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 34.79,
-			"price_usd_market": 35,
-			"price_usd_foil": 43.85,
-			"price_eur": 14,
-			"price_eur_market": 19.52,
 			"printings": {
 				"standard": {
 					"scryfall_id": "dee8a5b3-402c-4eeb-a11f-09a1ecc43b51",
@@ -9472,11 +8911,6 @@
 			"mana_cost": "{1}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 2.35,
-			"price_usd_market": 2.7,
-			"price_usd_foil": 6.11,
-			"price_eur": 1,
-			"price_eur_market": 4.36,
 			"printings": {
 				"standard": {
 					"scryfall_id": "5c06cf8d-cade-4b94-bc8e-11a5fca29bf5",
@@ -9554,11 +8988,6 @@
 			"mana_cost": "{1}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.35,
-			"price_usd_market": 1.05,
-			"price_usd_foil": 0.99,
-			"price_eur": 0.3,
-			"price_eur_market": 0.8,
 			"printings": {
 				"standard": {
 					"scryfall_id": "0ab38fe7-1929-44f6-b4ce-ce8cfacbfb76",
@@ -9636,11 +9065,6 @@
 			"mana_cost": "{1}",
 			"cmc": 1.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.16,
-			"price_usd_foil": 0.15,
-			"price_eur": 0.02,
-			"price_eur_market": 0.14,
 			"printings": {
 				"standard": {
 					"scryfall_id": "a177be38-d854-4079-b863-a53c0c286254",
@@ -9718,11 +9142,6 @@
 			"mana_cost": "{2}",
 			"cmc": 2.0,
 			"artist": "MSCHF",
-			"price_usd": 1.85,
-			"price_usd_market": 2.45,
-			"price_usd_foil": 1.6,
-			"price_eur": 0.05,
-			"price_eur_market": 0.97,
 			"printings": {
 				"standard": {
 					"scryfall_id": "911bf6be-8355-4774-b382-e1a33cd91a4d",
@@ -9800,11 +9219,6 @@
 			"mana_cost": "{6}",
 			"cmc": 6.0,
 			"artist": "MSCHF",
-			"price_usd": 26.9,
-			"price_usd_market": 28.36,
-			"price_usd_foil": 80.98,
-			"price_eur": 3,
-			"price_eur_market": 10.01,
 			"printings": {
 				"standard": {
 					"scryfall_id": "fd128266-9260-4dfd-84e5-1627e27a5b0d",
@@ -9882,11 +9296,6 @@
 			"mana_cost": "",
 			"cmc": 0.0,
 			"artist": "MSCHF",
-			"price_usd": 0.01,
-			"price_usd_market": 0.24,
-			"price_usd_foil": 0.01,
-			"price_eur": 0.02,
-			"price_eur_market": 0.13,
 			"printings": {
 				"standard": {
 					"scryfall_id": "7ada3564-2d74-465b-a51d-7b0f7023c0ad",
@@ -9964,11 +9373,6 @@
 			"mana_cost": "",
 			"cmc": 0.0,
 			"artist": "MSCHF",
-			"price_usd": 13.99,
-			"price_usd_market": 16.8,
-			"price_usd_foil": 14.63,
-			"price_eur": 8.99,
-			"price_eur_market": 14.85,
 			"printings": {
 				"standard": {
 					"scryfall_id": "7cc24cab-157e-4487-9f6d-264e00ef5de4",
@@ -10046,11 +9450,6 @@
 			"mana_cost": "",
 			"cmc": 0.0,
 			"artist": "MSCHF",
-			"price_usd": 1.86,
-			"price_usd_market": 3.42,
-			"price_usd_foil": 2,
-			"price_eur": 0.15,
-			"price_eur_market": 1.43,
 			"printings": {
 				"standard": {
 					"scryfall_id": "33f6d7bd-9fe1-4656-9176-bfc77dabfe20",
@@ -10128,11 +9527,6 @@
 			"mana_cost": "",
 			"cmc": 0.0,
 			"artist": "MSCHF",
-			"price_usd": 48.51,
-			"price_usd_market": 54,
-			"price_usd_foil": 68.67,
-			"price_eur": 25,
-			"price_eur_market": 32.33,
 			"printings": {
 				"standard": {
 					"scryfall_id": "031c71f7-37a7-4b64-ac18-01f587525df1",

@@ -1,6 +1,6 @@
 """Fetching source pages, with an on-disk cache.
 
-Both spoiler pages are fully server-rendered, so a plain GET is enough -- no
+The draftsim spoiler page is fully server-rendered, so a plain GET is enough -- no
 browser automation needed. Responses are cached under data/raw/ so that
 re-parsing (the part that actually changes while developing) never re-hits
 someone else's server.
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import requests
 
-from .config import DRAFTSIM_URL, MANAVALUE_URL, RAW_DIR, USER_AGENT
+from .config import DRAFTSIM_URL, RAW_DIR, USER_AGENT
 
 log = logging.getLogger(__name__)
 
@@ -42,7 +42,3 @@ def fetch_text(url: str, cache_path: Path, refresh: bool = False) -> str:
 
 def fetch_draftsim(refresh: bool = False) -> str:
     return fetch_text(DRAFTSIM_URL, RAW_DIR / "draftsim.html", refresh)
-
-
-def fetch_manavalue(refresh: bool = False) -> str:
-    return fetch_text(MANAVALUE_URL, RAW_DIR / "manavalue.html", refresh)

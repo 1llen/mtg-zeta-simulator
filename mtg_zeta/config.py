@@ -48,7 +48,6 @@ FAVICON_RING = 0.05
 # --- Sources -----------------------------------------------------------------
 
 DRAFTSIM_URL = "https://draftsim.com/mtg-spoilers/the-zeta-set/"
-MANAVALUE_URL = "https://www.manavalue.org/secret-lair/the-zeta-set"
 
 SCRYFALL_SET_CODE = "slz"
 SCRYFALL_SEARCH_URL = (

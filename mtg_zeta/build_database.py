@@ -1,10 +1,9 @@
-"""Join Scryfall, manavalue and draftsim into data/cards.json.
+"""Join Scryfall and draftsim into data/cards.json.
 
 Scryfall is authoritative for card identity, the three print treatments and
-prices (see update_prices); manavalue supplies the older all-printings price
-tiers; draftsim is kept as an independent cross-check on the rarities. Each of
-the 121 cards ends up with a `printings` map holding its standard, negative and
-banding versions.
+prices (see update_prices); draftsim is kept as an independent cross-check on
+the rarities. Each of the 121 cards ends up with a `printings` map holding its
+standard, negative and banding versions.
 
 Run:  python -m mtg_zeta.build_database [--refresh]
 """
@@ -33,8 +32,8 @@ from .config import (
     TREATMENTS,
     treatment_for_collector_number,
 )
-from .fetch import fetch_draftsim, fetch_manavalue
-from .parsers import parse_draftsim, parse_manavalue
+from .fetch import fetch_draftsim
+from .parsers import parse_draftsim
 from .scryfall import fetch_prints
 from .update_prices import apply_prices, check, write_database
 
@@ -69,14 +68,6 @@ def image_urls_for(print_obj: dict[str, Any]) -> dict[str, str]:
     return urls
 
 
-def _price(prices: dict[str, Any], vendor: str, scope: str, tier: str, finish: str):
-    """Safely dig into the nested manavalue price object."""
-    try:
-        return prices[vendor][scope][tier][finish]
-    except (KeyError, TypeError):
-        return None
-
-
 def _color_bucket(colors: list[str]) -> tuple[str, str]:
     """Collapse Scryfall's colour array into a single bucket, as draftsim groups them."""
     if not colors:
@@ -91,13 +82,9 @@ def _color_bucket(colors: list[str]) -> tuple[str, str]:
 
 def build() -> dict[str, Any]:
     prints = fetch_prints()
-    manavalue = parse_manavalue(fetch_manavalue())
     draftsim = parse_draftsim(fetch_draftsim())
 
-    log.info(
-        "parsed %d Scryfall prints, %d manavalue cards, %d draftsim cards",
-        len(prints), len(manavalue), len(draftsim),
-    )
+    log.info("parsed %d Scryfall prints, %d draftsim cards", len(prints), len(draftsim))
 
     if len(prints) != TOTAL_PRINTINGS:
         raise ValueError(f"expected {TOTAL_PRINTINGS} SLZ prints, got {len(prints)}")
@@ -111,7 +98,6 @@ def build() -> dict[str, Any]:
     if len(by_oracle) != SET_SIZE:
         raise ValueError(f"expected {SET_SIZE} distinct cards, got {len(by_oracle)}")
 
-    prices_by_name = {c.name: c.prices for c in manavalue}
     rarity_by_name = {c.name: c.rarity for c in draftsim}
 
     cards: list[dict[str, Any]] = []
@@ -154,11 +140,6 @@ def build() -> dict[str, Any]:
                 name, rarity, rarity_by_name[name],
             )
 
-        prices = prices_by_name.get(name)
-        if prices is None:
-            log.warning("no manavalue price record for %s", name)
-            prices = {}
-
         color, color_name = _color_bucket(base.get("colors") or [])
 
         cards.append(
@@ -173,14 +154,8 @@ def build() -> dict[str, Any]:
                 "mana_cost": base.get("mana_cost", ""),
                 "cmc": base.get("cmc"),
                 "artist": base.get("artist", ""),
-                # The cheapest listed non-foil copy of this card in ANY printing
-                # -- what it would actually cost to acquire the card. The Zeta
-                # Set is non-foil only, so the non-foil tier is the comparable.
-                "price_usd": _price(prices, "tcg", "any", "low", "nonFoil"),
-                "price_usd_market": _price(prices, "tcg", "any", "market", "nonFoil"),
-                "price_usd_foil": _price(prices, "tcg", "any", "low", "foil"),
-                "price_eur": _price(prices, "cm", "any", "low", "nonFoil"),
-                "price_eur_market": _price(prices, "cm", "any", "market", "nonFoil"),
+                # Prices -- printings.*.price_usd, cheapest, cheapest_other --
+                # are added by update_prices.apply_prices.
                 "printings": {t: printings[t] for t in TREATMENT_ORDER},
             }
         )
@@ -203,14 +178,6 @@ def build() -> dict[str, Any]:
             "sizes": list(DATABASE_IMAGE_SIZES),
         },
         "treatments": TREATMENTS,
-        "price_notes": (
-            "price_usd_market is what non-foil copies trade at (TCGplayer "
-            "market, all printings) and is the tier the simulator totals. "
-            "price_usd is the cheapest single listing (TCGplayer low), i.e. "
-            "what it costs to acquire the card, which runs well under market "
-            "on anything thinly traded. Zeta-specific prices do not exist "
-            "yet, and the three photocopy treatments have no separate market."
-        ),
         "cards": cards,
     }
 
@@ -244,11 +211,6 @@ def _validate(cards: list[dict[str, Any]]) -> None:
     if abs(rates - 1.0) > 1e-9:
         raise ValueError(f"treatment rates sum to {rates}, not 1.0")
 
-    unpriced = [c["name"] for c in cards if c["price_usd"] is None]
-    if unpriced:
-        # Not fatal: a card can genuinely have no listings. Surface it instead.
-        log.warning("%d cards have no cheapest non-foil price: %s", len(unpriced), unpriced)
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the Zeta Set card database.")
@@ -262,22 +224,16 @@ def main() -> None:
     if args.refresh:
         fetch_prints(refresh=True)
         fetch_draftsim(refresh=True)
-        fetch_manavalue(refresh=True)
 
     database = build()
+    # apply_prices/check log the price coverage themselves.
     apply_prices(database)
     check(database)
     write_database(database)
 
-    cards = database["cards"]
-    priced = [c["price_usd"] for c in cards if c["price_usd"] is not None]
     log.info(
         "wrote %s (%d cards, %d printings)",
-        CARDS_JSON, len(cards), database["total_printings"],
-    )
-    log.info(
-        "priced %d/%d  min $%.2f  max $%.2f  mean $%.2f",
-        len(priced), len(cards), min(priced), max(priced), sum(priced) / len(priced),
+        CARDS_JSON, len(database["cards"]), database["total_printings"],
     )
 
 
