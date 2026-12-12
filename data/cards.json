@@ -106,7 +106,7 @@
 					},
 					"image_file": "bbcdd814-24a3-4a5c-b650-3460aba5d93a.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/1/all-that-glitters?utm_source=api",
-					"price_usd": 0.5
+					"price_usd": 0.51
 				},
 				"negative": {
 					"scryfall_id": "551565d5-2207-4f81-9295-0b5c93126908",
@@ -121,7 +121,7 @@
 					},
 					"image_file": "551565d5-2207-4f81-9295-0b5c93126908.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/122/all-that-glitters?utm_source=api",
-					"price_usd": 3.81
+					"price_usd": 3.71
 				},
 				"banding": {
 					"scryfall_id": "38866a48-8ad0-4813-8c53-fbee3ac3bcf9",
@@ -140,21 +140,21 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.48,
+				"price_usd": 0.51,
 				"finish": "nonfoil",
-				"set": "cmm",
-				"set_name": "Commander Masters",
-				"collector_number": "622",
-				"scryfall_uri": "https://scryfall.com/card/cmm/622/all-that-glitters",
-				"zeta": false
+				"set": "slz",
+				"set_name": "The Zeta Set",
+				"collector_number": "1",
+				"scryfall_uri": "https://scryfall.com/card/slz/1/all-that-glitters",
+				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 0.48,
+				"price_usd": 0.51,
 				"finish": "nonfoil",
-				"set": "cmm",
-				"set_name": "Commander Masters",
-				"collector_number": "622",
-				"scryfall_uri": "https://scryfall.com/card/cmm/622/all-that-glitters",
+				"set": "pip",
+				"set_name": "Fallout",
+				"collector_number": "155",
+				"scryfall_uri": "https://scryfall.com/card/pip/155/all-that-glitters",
 				"zeta": false
 			}
 		},
@@ -185,7 +185,7 @@
 					},
 					"image_file": "ce4f9234-1304-44dd-9a20-64dfafb1fe4b.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/2/dispatch?utm_source=api",
-					"price_usd": 1.29
+					"price_usd": 1.28
 				},
 				"negative": {
 					"scryfall_id": "90d4396f-d1a0-4ae2-a13d-0da2bc61897f",
@@ -215,11 +215,11 @@
 					},
 					"image_file": "21ae21fb-09c4-4b2e-81ea-96cfe8c272a3.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/244/dispatch?utm_source=api",
-					"price_usd": 5.8
+					"price_usd": 5.72
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.44,
+				"price_usd": 0.57,
 				"finish": "nonfoil",
 				"set": "fic",
 				"set_name": "Final Fantasy Commander",
@@ -228,7 +228,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.44,
+				"price_usd": 0.57,
 				"finish": "nonfoil",
 				"set": "fic",
 				"set_name": "Final Fantasy Commander",
@@ -264,7 +264,7 @@
 					},
 					"image_file": "9fb3a656-8bdb-463a-a088-33d089511bb3.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/3/eerie-interlude?utm_source=api",
-					"price_usd": 3.34
+					"price_usd": 4.24
 				},
 				"negative": {
 					"scryfall_id": "e599f3e1-382b-4270-8ec4-0a6cab27a855",
@@ -279,7 +279,7 @@
 					},
 					"image_file": "e599f3e1-382b-4270-8ec4-0a6cab27a855.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/124/eerie-interlude?utm_source=api",
-					"price_usd": 6.56
+					"price_usd": 7.29
 				},
 				"banding": {
 					"scryfall_id": "1b43d697-8035-43d3-8860-6d5621728450",
@@ -298,7 +298,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 3.34,
+				"price_usd": 4.24,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -307,7 +307,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 5.56,
+				"price_usd": 5.55,
 				"finish": "nonfoil",
 				"set": "khc",
 				"set_name": "Kaldheim Commander",
@@ -343,7 +343,7 @@
 					},
 					"image_file": "d5cee41e-59de-4dc5-830a-c0590203953a.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/4/generous-gift?utm_source=api",
-					"price_usd": 4.35
+					"price_usd": 4.59
 				},
 				"negative": {
 					"scryfall_id": "4403eeb5-d8ba-406a-995e-cfb18d300b8b",
@@ -358,7 +358,7 @@
 					},
 					"image_file": "4403eeb5-d8ba-406a-995e-cfb18d300b8b.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/125/generous-gift?utm_source=api",
-					"price_usd": 9.03
+					"price_usd": 8.85
 				},
 				"banding": {
 					"scryfall_id": "d9e2a55e-5d2a-4282-b577-23a33e3649a7",
@@ -373,25 +373,25 @@
 					},
 					"image_file": "d9e2a55e-5d2a-4282-b577-23a33e3649a7.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/246/generous-gift?utm_source=api",
-					"price_usd": 18.77
+					"price_usd": 18.79
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.07,
+				"price_usd": 1.1,
 				"finish": "nonfoil",
-				"set": "cmr",
-				"set_name": "Commander Legends",
-				"collector_number": "375",
-				"scryfall_uri": "https://scryfall.com/card/cmr/375/generous-gift",
+				"set": "plst",
+				"set_name": "The List",
+				"collector_number": "MH1-11",
+				"scryfall_uri": "https://scryfall.com/card/plst/MH1-11/generous-gift",
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 1.07,
+				"price_usd": 1.1,
 				"finish": "nonfoil",
-				"set": "cmr",
-				"set_name": "Commander Legends",
-				"collector_number": "375",
-				"scryfall_uri": "https://scryfall.com/card/cmr/375/generous-gift",
+				"set": "plst",
+				"set_name": "The List",
+				"collector_number": "MH1-11",
+				"scryfall_uri": "https://scryfall.com/card/plst/MH1-11/generous-gift",
 				"zeta": false
 			}
 		},
@@ -422,7 +422,7 @@
 					},
 					"image_file": "4fb0a1a8-d64a-4d22-a078-7673fd63b3cf.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/5/land-tax?utm_source=api",
-					"price_usd": 15.18
+					"price_usd": 15.49
 				},
 				"negative": {
 					"scryfall_id": "50fd50c5-18dc-49de-91ca-afc4b2bedc07",
@@ -456,7 +456,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 15.18,
+				"price_usd": 15.49,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -465,12 +465,12 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 16.52,
+				"price_usd": 16.5,
 				"finish": "nonfoil",
-				"set": "soc",
-				"set_name": "Secrets of Strixhaven Commander",
-				"collector_number": "153",
-				"scryfall_uri": "https://scryfall.com/card/soc/153/land-tax",
+				"set": "2xm",
+				"set_name": "Double Masters",
+				"collector_number": "20",
+				"scryfall_uri": "https://scryfall.com/card/2xm/20/land-tax",
 				"zeta": false
 			}
 		},
@@ -501,7 +501,7 @@
 					},
 					"image_file": "f27bc93a-0f02-44fc-b113-8023eac0885f.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/6/mother-of-runes?utm_source=api",
-					"price_usd": 6.65
+					"price_usd": 7.09
 				},
 				"negative": {
 					"scryfall_id": "41d108e3-7c40-4bf3-9f5b-25acaf4adc3d",
@@ -535,16 +535,16 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 6.65,
+				"price_usd": 6.99,
 				"finish": "nonfoil",
-				"set": "slz",
-				"set_name": "The Zeta Set",
-				"collector_number": "6",
-				"scryfall_uri": "https://scryfall.com/card/slz/6/mother-of-runes",
-				"zeta": true
+				"set": "plst",
+				"set_name": "The List",
+				"collector_number": "ULG-14",
+				"scryfall_uri": "https://scryfall.com/card/plst/ULG-14/mother-of-runes",
+				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 6.94,
+				"price_usd": 6.99,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -580,7 +580,7 @@
 					},
 					"image_file": "d2db4178-0b54-45aa-9979-c36241b1f23d.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/7/path-to-exile?utm_source=api",
-					"price_usd": 7.45
+					"price_usd": 7.72
 				},
 				"negative": {
 					"scryfall_id": "177bd28f-8c83-4a91-a025-33312539d222",
@@ -595,7 +595,7 @@
 					},
 					"image_file": "177bd28f-8c83-4a91-a025-33312539d222.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/128/path-to-exile?utm_source=api",
-					"price_usd": 27.21
+					"price_usd": 26.3
 				},
 				"banding": {
 					"scryfall_id": "91857e86-a46d-49ea-941b-875d1d4b2445",
@@ -610,25 +610,25 @@
 					},
 					"image_file": "91857e86-a46d-49ea-941b-875d1d4b2445.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/249/path-to-exile?utm_source=api",
-					"price_usd": 30.83
+					"price_usd": 30.67
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.94,
+				"price_usd": 0.86,
 				"finish": "nonfoil",
-				"set": "fic",
-				"set_name": "Final Fantasy Commander",
-				"collector_number": "248",
-				"scryfall_uri": "https://scryfall.com/card/fic/248/path-to-exile",
+				"set": "frc",
+				"set_name": "Reality Fracture Commander",
+				"collector_number": "30",
+				"scryfall_uri": "https://scryfall.com/card/frc/30/path-to-exile",
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.94,
+				"price_usd": 0.86,
 				"finish": "nonfoil",
-				"set": "fic",
-				"set_name": "Final Fantasy Commander",
-				"collector_number": "248",
-				"scryfall_uri": "https://scryfall.com/card/fic/248/path-to-exile",
+				"set": "frc",
+				"set_name": "Reality Fracture Commander",
+				"collector_number": "30",
+				"scryfall_uri": "https://scryfall.com/card/frc/30/path-to-exile",
 				"zeta": false
 			}
 		},
@@ -659,7 +659,7 @@
 					},
 					"image_file": "a96098c8-dc21-4451-b09b-26076d4d4099.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/8/return-to-dust?utm_source=api",
-					"price_usd": 0.4
+					"price_usd": 0.41
 				},
 				"negative": {
 					"scryfall_id": "93a70d9d-9840-4dae-b30d-11d9e1859588",
@@ -689,7 +689,7 @@
 					},
 					"image_file": "f44997f1-ac3c-47af-b16f-d29dc99f1479.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/250/return-to-dust?utm_source=api",
-					"price_usd": 2.84
+					"price_usd": 2.83
 				}
 			},
 			"cheapest": {
@@ -738,7 +738,7 @@
 					},
 					"image_file": "8c19dd76-ca8c-4592-88a0-3df10faa81ca.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/9/savannah-lions?utm_source=api",
-					"price_usd": 0.43
+					"price_usd": 0.39
 				},
 				"negative": {
 					"scryfall_id": "5786e8ee-5ad2-4d5f-8b28-76a947385085",
@@ -776,8 +776,8 @@
 				"finish": "nonfoil",
 				"set": "dmr",
 				"set_name": "Dominaria Remastered",
-				"collector_number": "270",
-				"scryfall_uri": "https://scryfall.com/card/dmr/270/savannah-lions",
+				"collector_number": "24",
+				"scryfall_uri": "https://scryfall.com/card/dmr/24/savannah-lions",
 				"zeta": false
 			},
 			"cheapest_other": {
@@ -785,8 +785,8 @@
 				"finish": "nonfoil",
 				"set": "dmr",
 				"set_name": "Dominaria Remastered",
-				"collector_number": "270",
-				"scryfall_uri": "https://scryfall.com/card/dmr/270/savannah-lions",
+				"collector_number": "24",
+				"scryfall_uri": "https://scryfall.com/card/dmr/24/savannah-lions",
 				"zeta": false
 			}
 		},
@@ -896,7 +896,7 @@
 					},
 					"image_file": "f18cefd8-3af4-42e2-a0ba-a1851af067c3.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/11/split-up?utm_source=api",
-					"price_usd": 1.03
+					"price_usd": 1.05
 				},
 				"negative": {
 					"scryfall_id": "2f62dbbc-20d1-4534-8e6c-8726345615b1",
@@ -930,7 +930,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.03,
+				"price_usd": 1.05,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -939,7 +939,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 1.52,
+				"price_usd": 1.46,
 				"finish": "nonfoil",
 				"set": "dsk",
 				"set_name": "Duskmourn: House of Horror",
@@ -975,7 +975,7 @@
 					},
 					"image_file": "5821276c-45f1-44c8-8e10-ba07c50734e5.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/12/white-suns-zenith?utm_source=api",
-					"price_usd": 0.43
+					"price_usd": 0.44
 				},
 				"negative": {
 					"scryfall_id": "6e4c4b41-f6c9-4bf8-8b77-6b8c3988c605",
@@ -1054,7 +1054,7 @@
 					},
 					"image_file": "b677a099-ecec-4a55-8277-4c2f4788de4c.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/13/brainstorm?utm_source=api",
-					"price_usd": 2.31
+					"price_usd": 2.35
 				},
 				"negative": {
 					"scryfall_id": "3e5342a3-8932-4177-ae33-37b288ef69e5",
@@ -1069,7 +1069,7 @@
 					},
 					"image_file": "3e5342a3-8932-4177-ae33-37b288ef69e5.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/134/brainstorm?utm_source=api",
-					"price_usd": 6.02
+					"price_usd": 6.1
 				},
 				"banding": {
 					"scryfall_id": "6ed867a1-a81b-4b2e-96a3-ed235e5b1ed2",
@@ -1088,7 +1088,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.55,
+				"price_usd": 0.56,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -1097,7 +1097,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.55,
+				"price_usd": 0.56,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -1133,7 +1133,7 @@
 					},
 					"image_file": "a381cfb2-e0e4-4a3f-ace6-ac6ce96cc424.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/14/chain-of-vapor?utm_source=api",
-					"price_usd": 4.55
+					"price_usd": 4.2
 				},
 				"negative": {
 					"scryfall_id": "5351beaf-fba2-4b56-bff1-f1ff8f61a59b",
@@ -1163,11 +1163,11 @@
 					},
 					"image_file": "0b043bc4-272f-4221-806f-e8d2b8f0df72.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/256/chain-of-vapor?utm_source=api",
-					"price_usd": 33.63
+					"price_usd": 32.89
 				}
 			},
 			"cheapest": {
-				"price_usd": 4.55,
+				"price_usd": 4.2,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -1176,7 +1176,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 6.43,
+				"price_usd": 6.46,
 				"finish": "nonfoil",
 				"set": "mb2",
 				"set_name": "Mystery Booster 2",
@@ -1212,7 +1212,7 @@
 					},
 					"image_file": "08f812dc-4d28-4df1-99bb-1f382f132415.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/15/clone?utm_source=api",
-					"price_usd": 0.86
+					"price_usd": 0.94
 				},
 				"negative": {
 					"scryfall_id": "cb4ef7df-570f-43ff-a316-6cfb825e4ea1",
@@ -1227,7 +1227,7 @@
 					},
 					"image_file": "cb4ef7df-570f-43ff-a316-6cfb825e4ea1.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/136/clone?utm_source=api",
-					"price_usd": 3.91
+					"price_usd": 3.87
 				},
 				"banding": {
 					"scryfall_id": "bd2f6088-4899-455d-a384-6337d0ea852e",
@@ -1321,7 +1321,7 @@
 					},
 					"image_file": "66608ea9-d9d2-4fda-9c96-7ce132ee5da9.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/258/dig-through-time?utm_source=api",
-					"price_usd": 12.37
+					"price_usd": 11.58
 				}
 			},
 			"cheapest": {
@@ -1370,7 +1370,7 @@
 					},
 					"image_file": "42b91084-e07e-4368-820e-c2ea24122340.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/17/ghostly-flicker?utm_source=api",
-					"price_usd": 1.61
+					"price_usd": 1.63
 				},
 				"negative": {
 					"scryfall_id": "827e7e94-1962-4287-bf27-1acf8378caf7",
@@ -1385,7 +1385,7 @@
 					},
 					"image_file": "827e7e94-1962-4287-bf27-1acf8378caf7.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/138/ghostly-flicker?utm_source=api",
-					"price_usd": 4.73
+					"price_usd": 4.82
 				},
 				"banding": {
 					"scryfall_id": "e4dee1a6-9ed0-4609-88b7-dd581166f08a",
@@ -1404,7 +1404,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.1,
+				"price_usd": 1.07,
 				"finish": "nonfoil",
 				"set": "mm3",
 				"set_name": "Modern Masters 2017",
@@ -1413,7 +1413,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 1.1,
+				"price_usd": 1.07,
 				"finish": "nonfoil",
 				"set": "mm3",
 				"set_name": "Modern Masters 2017",
@@ -1449,7 +1449,7 @@
 					},
 					"image_file": "5ec46b66-4253-4dfe-8e20-bffbe00a33c0.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/18/high-tide?utm_source=api",
-					"price_usd": 1.13
+					"price_usd": 1.08
 				},
 				"negative": {
 					"scryfall_id": "6454cd30-f038-4114-a4de-2aa3fe84b726",
@@ -1464,7 +1464,7 @@
 					},
 					"image_file": "6454cd30-f038-4114-a4de-2aa3fe84b726.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/139/high-tide?utm_source=api",
-					"price_usd": 5.67
+					"price_usd": 5.61
 				},
 				"banding": {
 					"scryfall_id": "db7ee2d0-111a-48c5-aa95-7d879f9486bd",
@@ -1528,7 +1528,7 @@
 					},
 					"image_file": "af90cc89-6417-4480-abb3-ae35fde6aefe.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/19/hullbreaker-horror?utm_source=api",
-					"price_usd": 7.98
+					"price_usd": 7.93
 				},
 				"negative": {
 					"scryfall_id": "efbad070-4e72-40ff-8b4f-5079e99f3203",
@@ -1543,7 +1543,7 @@
 					},
 					"image_file": "efbad070-4e72-40ff-8b4f-5079e99f3203.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/140/hullbreaker-horror?utm_source=api",
-					"price_usd": 18.38
+					"price_usd": 18.41
 				},
 				"banding": {
 					"scryfall_id": "4290a9d9-2a30-4332-82f9-821faaed9697",
@@ -1607,7 +1607,7 @@
 					},
 					"image_file": "2124b0a9-7c88-4df0-af5e-6cc16f7eee63.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/20/imprisoned-in-the-moon?utm_source=api",
-					"price_usd": 2.36
+					"price_usd": 2.25
 				},
 				"negative": {
 					"scryfall_id": "bf195cee-bcbc-4c8b-8e57-fce0dfcfeb1c",
@@ -1622,7 +1622,7 @@
 					},
 					"image_file": "bf195cee-bcbc-4c8b-8e57-fce0dfcfeb1c.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/141/imprisoned-in-the-moon?utm_source=api",
-					"price_usd": 4.32
+					"price_usd": 4.1
 				},
 				"banding": {
 					"scryfall_id": "dcbb8589-60a4-4800-9306-aa160d48b76c",
@@ -1686,7 +1686,7 @@
 					},
 					"image_file": "b9261c3d-b00c-40b9-bdc8-0bb9fcfec261.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/21/laboratory-maniac?utm_source=api",
-					"price_usd": 1.82
+					"price_usd": 1.75
 				},
 				"negative": {
 					"scryfall_id": "2b139523-dc89-48cd-a2bf-05df31b27f33",
@@ -1701,7 +1701,7 @@
 					},
 					"image_file": "2b139523-dc89-48cd-a2bf-05df31b27f33.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/142/laboratory-maniac?utm_source=api",
-					"price_usd": 21.53
+					"price_usd": 20.7
 				},
 				"banding": {
 					"scryfall_id": "f35a6b94-2e1e-4be2-bc1f-5b734f9f7479",
@@ -1716,11 +1716,11 @@
 					},
 					"image_file": "f35a6b94-2e1e-4be2-bc1f-5b734f9f7479.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/263/laboratory-maniac?utm_source=api",
-					"price_usd": 14.46
+					"price_usd": 14.6
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.35,
+				"price_usd": 0.34,
 				"finish": "nonfoil",
 				"set": "fca",
 				"set_name": "Final Fantasy: Through the Ages",
@@ -1729,7 +1729,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.35,
+				"price_usd": 0.34,
 				"finish": "nonfoil",
 				"set": "fca",
 				"set_name": "Final Fantasy: Through the Ages",
@@ -1765,7 +1765,7 @@
 					},
 					"image_file": "86b52803-d9be-419e-b97b-d8c99ab798b9.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/22/mental-misstep?utm_source=api",
-					"price_usd": 6.6
+					"price_usd": 7.45
 				},
 				"negative": {
 					"scryfall_id": "3dfee1b5-1070-4d4e-9709-d90a59366f2b",
@@ -1780,7 +1780,7 @@
 					},
 					"image_file": "3dfee1b5-1070-4d4e-9709-d90a59366f2b.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/143/mental-misstep?utm_source=api",
-					"price_usd": 34.13
+					"price_usd": 33.7
 				},
 				"banding": {
 					"scryfall_id": "e3b4bcb7-769d-4343-8c07-c95a6d1641fe",
@@ -1795,7 +1795,7 @@
 					},
 					"image_file": "e3b4bcb7-769d-4343-8c07-c95a6d1641fe.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/264/mental-misstep?utm_source=api",
-					"price_usd": 62.23
+					"price_usd": 61.38
 				}
 			},
 			"cheapest": {
@@ -1844,7 +1844,7 @@
 					},
 					"image_file": "5afc2b7e-9049-4bf6-8bd4-b526cbe8a254.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/23/merchant-scroll?utm_source=api",
-					"price_usd": 1.61
+					"price_usd": 1.68
 				},
 				"negative": {
 					"scryfall_id": "54da929a-ac0c-4d3a-b35f-51b9263a7dcb",
@@ -1859,7 +1859,7 @@
 					},
 					"image_file": "54da929a-ac0c-4d3a-b35f-51b9263a7dcb.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/144/merchant-scroll?utm_source=api",
-					"price_usd": 5.37
+					"price_usd": 5.36
 				},
 				"banding": {
 					"scryfall_id": "b702af7a-bc47-4b41-8e74-b4a26f9b0809",
@@ -1874,11 +1874,11 @@
 					},
 					"image_file": "b702af7a-bc47-4b41-8e74-b4a26f9b0809.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/265/merchant-scroll?utm_source=api",
-					"price_usd": 1.84
+					"price_usd": 7.21
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.43,
+				"price_usd": 1.62,
 				"finish": "nonfoil",
 				"set": "mb2",
 				"set_name": "Mystery Booster 2",
@@ -1887,7 +1887,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 1.43,
+				"price_usd": 1.62,
 				"finish": "nonfoil",
 				"set": "mb2",
 				"set_name": "Mystery Booster 2",
@@ -1923,7 +1923,7 @@
 					},
 					"image_file": "c7799bf9-45e5-4e2d-9407-acfa74a77399.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/24/merfolk-of-the-pearl-trident?utm_source=api",
-					"price_usd": 0.32
+					"price_usd": 0.34
 				},
 				"negative": {
 					"scryfall_id": "b3f073d0-a6ba-42d1-a63b-6a2fcb428b63",
@@ -2002,7 +2002,7 @@
 					},
 					"image_file": "1626d3f9-cb89-4716-ac68-86baf1550365.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/25/mulldrifter?utm_source=api",
-					"price_usd": 0.75
+					"price_usd": 0.7
 				},
 				"negative": {
 					"scryfall_id": "d2f40d1c-0c8d-4b86-9554-bb6699e8c170",
@@ -2017,7 +2017,7 @@
 					},
 					"image_file": "d2f40d1c-0c8d-4b86-9554-bb6699e8c170.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/146/mulldrifter?utm_source=api",
-					"price_usd": 6.95
+					"price_usd": 6.83
 				},
 				"banding": {
 					"scryfall_id": "6c547ab2-920a-4849-87ce-e2c8905b0400",
@@ -2160,7 +2160,7 @@
 					},
 					"image_file": "11fb44d4-5b5f-4fec-86a4-dd5d1c974155.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/27/an-offer-you-cant-refuse?utm_source=api",
-					"price_usd": 3.65
+					"price_usd": 3.88
 				},
 				"negative": {
 					"scryfall_id": "c2471256-9d09-4a0c-ab7e-3186faad7f8b",
@@ -2190,11 +2190,11 @@
 					},
 					"image_file": "9a3dfaeb-6ab9-45a2-9e8c-1603da1cd49d.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/269/an-offer-you-cant-refuse?utm_source=api",
-					"price_usd": 23.43
+					"price_usd": 22.81
 				}
 			},
 			"cheapest": {
-				"price_usd": 2.73,
+				"price_usd": 2.88,
 				"finish": "nonfoil",
 				"set": "fic",
 				"set_name": "Final Fantasy Commander",
@@ -2203,7 +2203,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 2.73,
+				"price_usd": 2.88,
 				"finish": "nonfoil",
 				"set": "fic",
 				"set_name": "Final Fantasy Commander",
@@ -2239,7 +2239,7 @@
 					},
 					"image_file": "d6f14752-2710-4f38-9b8d-5828da8ff26b.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/28/power-sink?utm_source=api",
-					"price_usd": 0.38
+					"price_usd": 0.4
 				},
 				"negative": {
 					"scryfall_id": "0e97750c-882d-4ea1-81d6-87fcdadfc78f",
@@ -2318,7 +2318,7 @@
 					},
 					"image_file": "38f55ec6-18f1-4924-ae0e-9ec88699e805.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/29/quicksilver-elemental?utm_source=api",
-					"price_usd": 10.52
+					"price_usd": 11.07
 				},
 				"negative": {
 					"scryfall_id": "ad60ecbd-cc16-493b-b48d-0443afcf1022",
@@ -2333,7 +2333,7 @@
 					},
 					"image_file": "ad60ecbd-cc16-493b-b48d-0443afcf1022.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/150/quicksilver-elemental?utm_source=api",
-					"price_usd": 31.64
+					"price_usd": 31.24
 				},
 				"banding": {
 					"scryfall_id": "e91168a2-d27b-40b6-a17b-2b61ca3c0b4b",
@@ -2352,7 +2352,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 10.52,
+				"price_usd": 11.07,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -2361,7 +2361,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 19.3,
+				"price_usd": 19.37,
 				"finish": "nonfoil",
 				"set": "mrd",
 				"set_name": "Mirrodin",
@@ -2397,7 +2397,7 @@
 					},
 					"image_file": "e9b42fb1-b526-409c-9838-7432ccc5e537.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/30/spell-pierce?utm_source=api",
-					"price_usd": 1.02
+					"price_usd": 0.99
 				},
 				"negative": {
 					"scryfall_id": "3f785e18-ba5b-464a-a38a-878ac11638b7",
@@ -2431,7 +2431,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.25,
+				"price_usd": 0.27,
 				"finish": "nonfoil",
 				"set": "xln",
 				"set_name": "Ixalan",
@@ -2440,7 +2440,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.25,
+				"price_usd": 0.27,
 				"finish": "nonfoil",
 				"set": "xln",
 				"set_name": "Ixalan",
@@ -2555,7 +2555,7 @@
 					},
 					"image_file": "a65a5898-383b-42d7-b3cc-c638714a8901.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/32/thrummingbird?utm_source=api",
-					"price_usd": 0.48
+					"price_usd": 0.47
 				},
 				"negative": {
 					"scryfall_id": "37e1d56c-b702-4f15-84b0-ae9fb4c9fbe4",
@@ -2570,7 +2570,7 @@
 					},
 					"image_file": "37e1d56c-b702-4f15-84b0-ae9fb4c9fbe4.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/153/thrummingbird?utm_source=api",
-					"price_usd": 8.08
+					"price_usd": 7.8
 				},
 				"banding": {
 					"scryfall_id": "a5ad9bab-e820-44d7-981f-1f535a26a152",
@@ -2634,7 +2634,7 @@
 					},
 					"image_file": "e826c0a5-6543-494a-a89f-4ae93acde183.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/33/windfall?utm_source=api",
-					"price_usd": 5.0
+					"price_usd": 5.72
 				},
 				"negative": {
 					"scryfall_id": "4eea1cd0-72be-467e-8d59-5b24595be11d",
@@ -2649,7 +2649,7 @@
 					},
 					"image_file": "4eea1cd0-72be-467e-8d59-5b24595be11d.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/154/windfall?utm_source=api",
-					"price_usd": 13.77
+					"price_usd": 12.66
 				},
 				"banding": {
 					"scryfall_id": "8939b48d-108b-4358-8364-aa9f3371d013",
@@ -2668,7 +2668,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 4.37,
+				"price_usd": 4.44,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -2677,7 +2677,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 4.37,
+				"price_usd": 4.44,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -2713,7 +2713,7 @@
 					},
 					"image_file": "d5d9bc32-e2d6-43e6-bb32-4237a795abfa.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/34/animate-dead?utm_source=api",
-					"price_usd": 8.1
+					"price_usd": 8.32
 				},
 				"negative": {
 					"scryfall_id": "b95090ec-9a26-457a-b3a2-b6805ebdf1d8",
@@ -2747,7 +2747,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 6.27,
+				"price_usd": 6.25,
 				"finish": "nonfoil",
 				"set": "4ed",
 				"set_name": "Fourth Edition",
@@ -2756,7 +2756,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 6.27,
+				"price_usd": 6.25,
 				"finish": "nonfoil",
 				"set": "4ed",
 				"set_name": "Fourth Edition",
@@ -2792,7 +2792,7 @@
 					},
 					"image_file": "54ac672b-5989-4b94-a531-b6fa36fff236.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/35/cauldron-familiar?utm_source=api",
-					"price_usd": 1.4
+					"price_usd": 1.42
 				},
 				"negative": {
 					"scryfall_id": "47ea7405-d0ec-4a80-8d68-bcf48af97557",
@@ -2826,7 +2826,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.4,
+				"price_usd": 1.42,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -2835,7 +2835,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 1.68,
+				"price_usd": 1.72,
 				"finish": "nonfoil",
 				"set": "eld",
 				"set_name": "Throne of Eldraine",
@@ -2871,7 +2871,7 @@
 					},
 					"image_file": "1fc0f15b-97c4-45ba-8bbf-de54b331b45a.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/36/cruel-reality?utm_source=api",
-					"price_usd": 0.35
+					"price_usd": 0.33
 				},
 				"negative": {
 					"scryfall_id": "5e50f643-373c-45cb-9a85-a278e65980c8",
@@ -2905,7 +2905,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.35,
+				"price_usd": 0.33,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -2914,7 +2914,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 2.52,
+				"price_usd": 2.58,
 				"finish": "foil",
 				"set": "akh",
 				"set_name": "Amonkhet",
@@ -2950,7 +2950,7 @@
 					},
 					"image_file": "ee7614dc-6351-4d87-b977-672e9572d4e9.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/37/cut-down?utm_source=api",
-					"price_usd": 1.11
+					"price_usd": 1.1
 				},
 				"negative": {
 					"scryfall_id": "27871cda-a568-4348-81b2-76e1ec7985e0",
@@ -2984,7 +2984,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.11,
+				"price_usd": 1.1,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -3029,7 +3029,7 @@
 					},
 					"image_file": "c45dabd1-0ff7-4ef4-b5e9-9a0bce5b2bce.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/38/dark-ritual?utm_source=api",
-					"price_usd": 6.6
+					"price_usd": 6.76
 				},
 				"negative": {
 					"scryfall_id": "11b34881-f467-4d85-899e-34fec81ef16c",
@@ -3044,7 +3044,7 @@
 					},
 					"image_file": "11b34881-f467-4d85-899e-34fec81ef16c.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/159/dark-ritual?utm_source=api",
-					"price_usd": 45.57
+					"price_usd": 46.34
 				},
 				"banding": {
 					"scryfall_id": "055d3a93-6c9a-4c03-a2f4-17a41fa8f0b1",
@@ -3187,7 +3187,7 @@
 					},
 					"image_file": "72c09ce7-04c8-4925-8ed8-37a890e95625.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/40/duress?utm_source=api",
-					"price_usd": 0.91
+					"price_usd": 0.96
 				},
 				"negative": {
 					"scryfall_id": "249f7f17-1fd6-417f-9500-1835af61bdac",
@@ -3281,7 +3281,7 @@
 					},
 					"image_file": "db981760-dad2-44da-97a2-7e5edab920ae.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/162/feed-the-swarm?utm_source=api",
-					"price_usd": 8.6
+					"price_usd": 8.06
 				},
 				"banding": {
 					"scryfall_id": "90e1844e-79bd-45ad-bfa6-ccb0e7a501b6",
@@ -3300,7 +3300,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.23,
+				"price_usd": 0.21,
 				"finish": "nonfoil",
 				"set": "znr",
 				"set_name": "Zendikar Rising",
@@ -3309,7 +3309,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.23,
+				"price_usd": 0.21,
 				"finish": "nonfoil",
 				"set": "znr",
 				"set_name": "Zendikar Rising",
@@ -3345,7 +3345,7 @@
 					},
 					"image_file": "b0a79a71-7510-4427-a514-5f50811664a8.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/42/go-for-the-throat?utm_source=api",
-					"price_usd": 1.38
+					"price_usd": 1.43
 				},
 				"negative": {
 					"scryfall_id": "5ec6ada2-0f97-46d8-8261-a011024659ae",
@@ -3360,7 +3360,7 @@
 					},
 					"image_file": "5ec6ada2-0f97-46d8-8261-a011024659ae.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/163/go-for-the-throat?utm_source=api",
-					"price_usd": 3.57
+					"price_usd": 3.43
 				},
 				"banding": {
 					"scryfall_id": "ee8ce1e6-ba4d-4597-a7e2-e10c801ca9d7",
@@ -3379,7 +3379,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.36,
+				"price_usd": 0.29,
 				"finish": "nonfoil",
 				"set": "fdc",
 				"set_name": "Foundations Commander",
@@ -3388,7 +3388,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.36,
+				"price_usd": 0.29,
 				"finish": "nonfoil",
 				"set": "fdc",
 				"set_name": "Foundations Commander",
@@ -3424,7 +3424,7 @@
 					},
 					"image_file": "a102249c-ff79-4f02-affa-b19a390a799c.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/43/gray-merchant-of-asphodel?utm_source=api",
-					"price_usd": 4.52
+					"price_usd": 4.69
 				},
 				"negative": {
 					"scryfall_id": "d27b679c-86d7-4b43-892b-ad2f35974edc",
@@ -3439,7 +3439,7 @@
 					},
 					"image_file": "d27b679c-86d7-4b43-892b-ad2f35974edc.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/164/gray-merchant-of-asphodel?utm_source=api",
-					"price_usd": 16.57
+					"price_usd": 16.55
 				},
 				"banding": {
 					"scryfall_id": "c5e19f0f-a99a-40f5-a1a2-c01df10aaf1e",
@@ -3503,7 +3503,7 @@
 					},
 					"image_file": "1c123aa6-4133-4ca5-ab78-363be12547d8.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/44/hypnotic-specter?utm_source=api",
-					"price_usd": 1.21
+					"price_usd": 1.23
 				},
 				"negative": {
 					"scryfall_id": "b871bce8-0c7e-4998-933f-0b5dd1dd07cc",
@@ -3518,7 +3518,7 @@
 					},
 					"image_file": "b871bce8-0c7e-4998-933f-0b5dd1dd07cc.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/165/hypnotic-specter?utm_source=api",
-					"price_usd": 5.94
+					"price_usd": 6.55
 				},
 				"banding": {
 					"scryfall_id": "7b6fc96b-808b-42a9-9322-f4d87094546f",
@@ -3537,7 +3537,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.21,
+				"price_usd": 1.23,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -3582,7 +3582,7 @@
 					},
 					"image_file": "a6e6b413-5db6-43a3-b12d-e91a5a461c74.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/45/imps-mischief?utm_source=api",
-					"price_usd": 5.35
+					"price_usd": 5.5
 				},
 				"negative": {
 					"scryfall_id": "473ad64e-58e3-4246-87c3-705519426047",
@@ -3597,7 +3597,7 @@
 					},
 					"image_file": "473ad64e-58e3-4246-87c3-705519426047.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/166/imps-mischief?utm_source=api",
-					"price_usd": 17.65
+					"price_usd": 17.29
 				},
 				"banding": {
 					"scryfall_id": "ad57bb4b-5236-4818-b4ce-e6d79310f6b2",
@@ -3616,7 +3616,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 5.35,
+				"price_usd": 5.5,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -3625,7 +3625,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 7.26,
+				"price_usd": 7.28,
 				"finish": "nonfoil",
 				"set": "otp",
 				"set_name": "Breaking News",
@@ -3676,7 +3676,7 @@
 					},
 					"image_file": "93f7454b-7d8a-4ce6-85e9-3eca68f31fca.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/167/lord-skitter-sewer-king?utm_source=api",
-					"price_usd": 11.17
+					"price_usd": 11.16
 				},
 				"banding": {
 					"scryfall_id": "9cda7271-04c6-44df-a780-5273083d3343",
@@ -3691,7 +3691,7 @@
 					},
 					"image_file": "9cda7271-04c6-44df-a780-5273083d3343.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/288/lord-skitter-sewer-king?utm_source=api",
-					"price_usd": 16.13
+					"price_usd": 15.75
 				}
 			},
 			"cheapest": {
@@ -3704,7 +3704,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 4.08,
+				"price_usd": 3.87,
 				"finish": "nonfoil",
 				"set": "woe",
 				"set_name": "Wilds of Eldraine",
@@ -3740,7 +3740,7 @@
 					},
 					"image_file": "a6b40db2-1b63-4b0f-9260-75c8739866f0.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/47/mortuary?utm_source=api",
-					"price_usd": 7.28
+					"price_usd": 7.25
 				},
 				"negative": {
 					"scryfall_id": "1807fe16-48f2-4f6f-b1b0-434878ddf807",
@@ -3819,7 +3819,7 @@
 					},
 					"image_file": "af42be9a-aae2-4a1a-b0f4-dfca7d55f488.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/48/nights-whisper?utm_source=api",
-					"price_usd": 0.97
+					"price_usd": 0.99
 				},
 				"negative": {
 					"scryfall_id": "8e06c72d-c625-4a04-adef-7fa9123e49be",
@@ -3849,25 +3849,25 @@
 					},
 					"image_file": "b1628878-fa0a-4898-b293-2595ad2c8d0b.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/290/nights-whisper?utm_source=api",
-					"price_usd": 8.69
+					"price_usd": 8.64
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.24,
+				"price_usd": 0.25,
 				"finish": "nonfoil",
-				"set": "fic",
-				"set_name": "Final Fantasy Commander",
-				"collector_number": "280",
-				"scryfall_uri": "https://scryfall.com/card/fic/280/nights-whisper",
+				"set": "fdc",
+				"set_name": "Foundations Commander",
+				"collector_number": "119",
+				"scryfall_uri": "https://scryfall.com/card/fdc/119/nights-whisper",
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.24,
+				"price_usd": 0.25,
 				"finish": "nonfoil",
-				"set": "fic",
-				"set_name": "Final Fantasy Commander",
-				"collector_number": "280",
-				"scryfall_uri": "https://scryfall.com/card/fic/280/nights-whisper",
+				"set": "fdc",
+				"set_name": "Foundations Commander",
+				"collector_number": "119",
+				"scryfall_uri": "https://scryfall.com/card/fdc/119/nights-whisper",
 				"zeta": false
 			}
 		},
@@ -3898,7 +3898,7 @@
 					},
 					"image_file": "ea66d9fa-0151-42ff-a168-3f0de3d48a8b.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/49/sengir-vampire?utm_source=api",
-					"price_usd": 0.76
+					"price_usd": 0.81
 				},
 				"negative": {
 					"scryfall_id": "7b052328-2fec-46d4-8a81-6f79649a6ad3",
@@ -3913,7 +3913,7 @@
 					},
 					"image_file": "7b052328-2fec-46d4-8a81-6f79649a6ad3.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/170/sengir-vampire?utm_source=api",
-					"price_usd": 5.43
+					"price_usd": 5.29
 				},
 				"banding": {
 					"scryfall_id": "b0fe39cf-303b-42a9-84f8-a6f1ebc117ee",
@@ -3977,7 +3977,7 @@
 					},
 					"image_file": "36b9111c-eb78-4f9f-b5e3-81482dff69b8.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/50/tragic-slip?utm_source=api",
-					"price_usd": 0.48
+					"price_usd": 0.53
 				},
 				"negative": {
 					"scryfall_id": "874899ba-2c60-45fb-a188-d0bd961191cc",
@@ -4056,7 +4056,7 @@
 					},
 					"image_file": "2aeefb3c-0d2b-42de-a57e-6e41ecd689ec.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/51/unearth?utm_source=api",
-					"price_usd": 1.52
+					"price_usd": 1.59
 				},
 				"negative": {
 					"scryfall_id": "25e3aef1-1d17-4b8a-9b18-eb5d103009a1",
@@ -4071,7 +4071,7 @@
 					},
 					"image_file": "25e3aef1-1d17-4b8a-9b18-eb5d103009a1.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/172/unearth?utm_source=api",
-					"price_usd": 7.95
+					"price_usd": 8.01
 				},
 				"banding": {
 					"scryfall_id": "9e028b12-5fd9-4782-b2e5-be0ba4ae302f",
@@ -4091,20 +4091,20 @@
 			},
 			"cheapest": {
 				"price_usd": 0.4,
-				"finish": "foil",
-				"set": "2x2",
-				"set_name": "Double Masters 2022",
-				"collector_number": "96",
-				"scryfall_uri": "https://scryfall.com/card/2x2/96/unearth",
+				"finish": "nonfoil",
+				"set": "a25",
+				"set_name": "Masters 25",
+				"collector_number": "113",
+				"scryfall_uri": "https://scryfall.com/card/a25/113/unearth",
 				"zeta": false
 			},
 			"cheapest_other": {
 				"price_usd": 0.4,
-				"finish": "foil",
-				"set": "2x2",
-				"set_name": "Double Masters 2022",
-				"collector_number": "96",
-				"scryfall_uri": "https://scryfall.com/card/2x2/96/unearth",
+				"finish": "nonfoil",
+				"set": "a25",
+				"set_name": "Masters 25",
+				"collector_number": "113",
+				"scryfall_uri": "https://scryfall.com/card/a25/113/unearth",
 				"zeta": false
 			}
 		},
@@ -4135,7 +4135,7 @@
 					},
 					"image_file": "bc2ee711-0cf6-4fe4-bcf1-c9006f396205.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/52/vito-thorn-of-the-dusk-rose?utm_source=api",
-					"price_usd": 9.53
+					"price_usd": 9.59
 				},
 				"negative": {
 					"scryfall_id": "2e3bc873-6856-4248-b858-77465b787580",
@@ -4165,11 +4165,11 @@
 					},
 					"image_file": "a1dca823-5ef5-4b87-8c04-9469cec5d7f1.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/294/vito-thorn-of-the-dusk-rose?utm_source=api",
-					"price_usd": 20.55
+					"price_usd": 20.13
 				}
 			},
 			"cheapest": {
-				"price_usd": 9.16,
+				"price_usd": 9.38,
 				"finish": "foil",
 				"set": "p30a",
 				"set_name": "30th Anniversary Play Promos",
@@ -4178,7 +4178,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 9.16,
+				"price_usd": 9.38,
 				"finish": "foil",
 				"set": "p30a",
 				"set_name": "30th Anniversary Play Promos",
@@ -4214,7 +4214,7 @@
 					},
 					"image_file": "d53c7a66-882d-42e7-a534-bbdae356143c.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/53/yargle-glutton-of-urborg?utm_source=api",
-					"price_usd": 0.53
+					"price_usd": 0.54
 				},
 				"negative": {
 					"scryfall_id": "c5eb4b15-b0c6-4ee5-89f7-1f1b449b5b2f",
@@ -4229,7 +4229,7 @@
 					},
 					"image_file": "c5eb4b15-b0c6-4ee5-89f7-1f1b449b5b2f.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/174/yargle-glutton-of-urborg?utm_source=api",
-					"price_usd": 13.44
+					"price_usd": 12.94
 				},
 				"banding": {
 					"scryfall_id": "c854ce72-d206-4b9c-b998-9dff21f957a6",
@@ -4244,7 +4244,7 @@
 					},
 					"image_file": "c854ce72-d206-4b9c-b998-9dff21f957a6.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/295/yargle-glutton-of-urborg?utm_source=api",
-					"price_usd": 6.93
+					"price_usd": 6.44
 				}
 			},
 			"cheapest": {
@@ -4293,7 +4293,7 @@
 					},
 					"image_file": "8688c051-a8f6-4894-ac16-ec7578f7029e.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/54/anger?utm_source=api",
-					"price_usd": 1.2
+					"price_usd": 1.34
 				},
 				"negative": {
 					"scryfall_id": "8c93e264-6032-4dc2-8cec-c60c45c5c5c8",
@@ -4451,7 +4451,7 @@
 					},
 					"image_file": "a616981e-57d1-40ca-ba51-6b1732c3a23d.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/56/disintegrate?utm_source=api",
-					"price_usd": 0.42
+					"price_usd": 0.41
 				},
 				"negative": {
 					"scryfall_id": "0e338d48-d24e-46f3-8a66-02caf4f9b4e8",
@@ -4530,7 +4530,7 @@
 					},
 					"image_file": "c2d44b9b-2763-434b-8ddd-9c614bf546da.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/57/fireball?utm_source=api",
-					"price_usd": 0.5
+					"price_usd": 0.48
 				},
 				"negative": {
 					"scryfall_id": "7a1a5adc-d81a-43cc-afb0-3119c5114313",
@@ -4545,7 +4545,7 @@
 					},
 					"image_file": "7a1a5adc-d81a-43cc-afb0-3119c5114313.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/178/fireball?utm_source=api",
-					"price_usd": 4.0
+					"price_usd": 3.94
 				},
 				"banding": {
 					"scryfall_id": "30237f4d-4b05-48b3-9333-ec91b85bc563",
@@ -4560,7 +4560,7 @@
 					},
 					"image_file": "30237f4d-4b05-48b3-9333-ec91b85bc563.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/299/fireball?utm_source=api",
-					"price_usd": 8.89
+					"price_usd": 8.81
 				}
 			},
 			"cheapest": {
@@ -4609,7 +4609,7 @@
 					},
 					"image_file": "b9252704-1b6c-4514-a128-27242d030701.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/58/glimpse-the-impossible?utm_source=api",
-					"price_usd": 0.72
+					"price_usd": 0.75
 				},
 				"negative": {
 					"scryfall_id": "2658ea24-a481-4928-b128-8995e8a87bd3",
@@ -4624,7 +4624,7 @@
 					},
 					"image_file": "2658ea24-a481-4928-b128-8995e8a87bd3.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/179/glimpse-the-impossible?utm_source=api",
-					"price_usd": 3.59
+					"price_usd": 3.53
 				},
 				"banding": {
 					"scryfall_id": "a66b54eb-6dc8-460e-952f-31056df8f4ea",
@@ -4639,11 +4639,11 @@
 					},
 					"image_file": "a66b54eb-6dc8-460e-952f-31056df8f4ea.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/300/glimpse-the-impossible?utm_source=api",
-					"price_usd": null
+					"price_usd": 15.02
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.23,
+				"price_usd": 0.24,
 				"finish": "nonfoil",
 				"set": "mh3",
 				"set_name": "Modern Horizons 3",
@@ -4652,7 +4652,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.23,
+				"price_usd": 0.24,
 				"finish": "nonfoil",
 				"set": "mh3",
 				"set_name": "Modern Horizons 3",
@@ -4688,7 +4688,7 @@
 					},
 					"image_file": "e231557f-00cd-4765-85cc-ea7fd41402f2.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/59/gut-shot?utm_source=api",
-					"price_usd": 1.79
+					"price_usd": 1.84
 				},
 				"negative": {
 					"scryfall_id": "d758d2a8-ee83-4828-b106-56c28e1f8a4a",
@@ -4703,7 +4703,7 @@
 					},
 					"image_file": "d758d2a8-ee83-4828-b106-56c28e1f8a4a.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/180/gut-shot?utm_source=api",
-					"price_usd": 6.8
+					"price_usd": 6.73
 				},
 				"banding": {
 					"scryfall_id": "f97f1dd5-247d-40ba-8ceb-0d550e4d2285",
@@ -4718,11 +4718,11 @@
 					},
 					"image_file": "f97f1dd5-247d-40ba-8ceb-0d550e4d2285.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/301/gut-shot?utm_source=api",
-					"price_usd": 8.82
+					"price_usd": 8.76
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.79,
+				"price_usd": 1.84,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -4731,7 +4731,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 4.04,
+				"price_usd": 3.98,
 				"finish": "nonfoil",
 				"set": "nph",
 				"set_name": "New Phyrexia",
@@ -4767,7 +4767,7 @@
 					},
 					"image_file": "aaf19a4f-f9e1-4fe7-8510-67b8f27dd019.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/60/guttersnipe?utm_source=api",
-					"price_usd": 1.26
+					"price_usd": 1.27
 				},
 				"negative": {
 					"scryfall_id": "50ba16dc-2715-48cf-9e24-dbd75fc7ef83",
@@ -4782,7 +4782,7 @@
 					},
 					"image_file": "50ba16dc-2715-48cf-9e24-dbd75fc7ef83.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/181/guttersnipe?utm_source=api",
-					"price_usd": 9.56
+					"price_usd": 9.25
 				},
 				"banding": {
 					"scryfall_id": "f39db93e-e04e-4a00-b561-8e62837d91c4",
@@ -4803,19 +4803,19 @@
 			"cheapest": {
 				"price_usd": 0.25,
 				"finish": "nonfoil",
-				"set": "c19",
-				"set_name": "Commander 2019",
+				"set": "m19",
+				"set_name": "Core Set 2019",
 				"collector_number": "145",
-				"scryfall_uri": "https://scryfall.com/card/c19/145/guttersnipe",
+				"scryfall_uri": "https://scryfall.com/card/m19/145/guttersnipe",
 				"zeta": false
 			},
 			"cheapest_other": {
 				"price_usd": 0.25,
 				"finish": "nonfoil",
-				"set": "c19",
-				"set_name": "Commander 2019",
+				"set": "m19",
+				"set_name": "Core Set 2019",
 				"collector_number": "145",
-				"scryfall_uri": "https://scryfall.com/card/c19/145/guttersnipe",
+				"scryfall_uri": "https://scryfall.com/card/m19/145/guttersnipe",
 				"zeta": false
 			}
 		},
@@ -4846,7 +4846,7 @@
 					},
 					"image_file": "4b886011-53a8-4ef5-85d3-8b6030c4ff09.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/61/imperial-recruiter?utm_source=api",
-					"price_usd": 7.13
+					"price_usd": 6.91
 				},
 				"negative": {
 					"scryfall_id": "b90936c8-31c2-4f81-b435-68ef60f3d0d8",
@@ -4880,7 +4880,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 7.13,
+				"price_usd": 6.91,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -4889,12 +4889,12 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 12.05,
+				"price_usd": 12.23,
 				"finish": "nonfoil",
-				"set": "mh2",
-				"set_name": "Modern Horizons 2",
-				"collector_number": "281",
-				"scryfall_uri": "https://scryfall.com/card/mh2/281/imperial-recruiter",
+				"set": "2xm",
+				"set_name": "Double Masters",
+				"collector_number": "131",
+				"scryfall_uri": "https://scryfall.com/card/2xm/131/imperial-recruiter",
 				"zeta": false
 			}
 		},
@@ -4925,7 +4925,7 @@
 					},
 					"image_file": "ff1af66d-7ed3-4ed9-a708-948d3c6ae4ee.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/62/kazuul-tyrant-of-the-cliffs?utm_source=api",
-					"price_usd": 0.5
+					"price_usd": 0.52
 				},
 				"negative": {
 					"scryfall_id": "21860b0b-620b-458e-9631-811ec66d76f1",
@@ -4959,7 +4959,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.22,
+				"price_usd": 0.23,
 				"finish": "nonfoil",
 				"set": "scd",
 				"set_name": "Starter Commander Decks",
@@ -4968,7 +4968,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.22,
+				"price_usd": 0.23,
 				"finish": "nonfoil",
 				"set": "scd",
 				"set_name": "Starter Commander Decks",
@@ -5004,7 +5004,7 @@
 					},
 					"image_file": "2c025b3b-a3b4-4399-9173-b855a9473b36.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/63/lightning-bolt?utm_source=api",
-					"price_usd": 2.36
+					"price_usd": 2.4
 				},
 				"negative": {
 					"scryfall_id": "d1f67dc6-473c-4c98-bd03-cd1e53acb7e1",
@@ -5038,7 +5038,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.62,
+				"price_usd": 0.64,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -5047,7 +5047,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.62,
+				"price_usd": 0.64,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -5083,7 +5083,7 @@
 					},
 					"image_file": "76b65f1b-2933-47bd-9e4b-e1e6abe9dfb0.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/64/mana-echoes?utm_source=api",
-					"price_usd": 36.58
+					"price_usd": 36.93
 				},
 				"negative": {
 					"scryfall_id": "7ac41afa-2fa7-4311-8ead-841ca6d53a8c",
@@ -5098,7 +5098,7 @@
 					},
 					"image_file": "7ac41afa-2fa7-4311-8ead-841ca6d53a8c.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/185/mana-echoes?utm_source=api",
-					"price_usd": 52.2
+					"price_usd": 52.23
 				},
 				"banding": {
 					"scryfall_id": "e649dfc2-450c-4117-9b4e-f57afefbc685",
@@ -5117,7 +5117,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 36.58,
+				"price_usd": 36.93,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -5126,7 +5126,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 52.59,
+				"price_usd": 52.39,
 				"finish": "nonfoil",
 				"set": "2xm",
 				"set_name": "Double Masters",
@@ -5162,7 +5162,7 @@
 					},
 					"image_file": "2a21d71c-9d13-44a7-9119-a5919c8e9b5d.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/65/price-of-progress?utm_source=api",
-					"price_usd": 2.62
+					"price_usd": 2.61
 				},
 				"negative": {
 					"scryfall_id": "968d67dd-d2d2-4ffb-adcc-612abfadcce4",
@@ -5196,7 +5196,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 2.62,
+				"price_usd": 2.61,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -5205,7 +5205,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 3.34,
+				"price_usd": 3.48,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -5241,7 +5241,7 @@
 					},
 					"image_file": "e5321f9c-273a-46e3-a0aa-c0982b96347f.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/66/pyroblast?utm_source=api",
-					"price_usd": 5.63
+					"price_usd": 5.8
 				},
 				"negative": {
 					"scryfall_id": "23ccaa5b-8fec-4a36-afc1-833173d1e65e",
@@ -5256,7 +5256,7 @@
 					},
 					"image_file": "23ccaa5b-8fec-4a36-afc1-833173d1e65e.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/187/pyroblast?utm_source=api",
-					"price_usd": 10.69
+					"price_usd": 10.46
 				},
 				"banding": {
 					"scryfall_id": "1972062d-a534-4245-b332-907e1881aeb6",
@@ -5275,7 +5275,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 5.63,
+				"price_usd": 5.8,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -5284,7 +5284,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 6.28,
+				"price_usd": 6.32,
 				"finish": "nonfoil",
 				"set": "mb2",
 				"set_name": "Mystery Booster 2",
@@ -5320,7 +5320,7 @@
 					},
 					"image_file": "fe70c304-ec7a-4ad0-88df-785e7e2c59d6.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/67/pyrokinesis?utm_source=api",
-					"price_usd": 0.71
+					"price_usd": 0.75
 				},
 				"negative": {
 					"scryfall_id": "1e2cb993-9148-4c0b-ad71-58617a212235",
@@ -5354,7 +5354,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.71,
+				"price_usd": 0.75,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -5363,7 +5363,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 1.39,
+				"price_usd": 1.42,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -5399,7 +5399,7 @@
 					},
 					"image_file": "277aac7d-8a7f-4598-bd1a-cf1c1c6df2f5.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/68/simian-spirit-guide?utm_source=api",
-					"price_usd": 5.19
+					"price_usd": 5.49
 				},
 				"negative": {
 					"scryfall_id": "bcdfb68c-c0c6-4f28-961c-7ba6f01ef36a",
@@ -5414,7 +5414,7 @@
 					},
 					"image_file": "bcdfb68c-c0c6-4f28-961c-7ba6f01ef36a.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/189/simian-spirit-guide?utm_source=api",
-					"price_usd": 10.38
+					"price_usd": 10.34
 				},
 				"banding": {
 					"scryfall_id": "49ecb86a-3e6e-4590-9c62-f26d932550e3",
@@ -5433,7 +5433,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 2.0,
+				"price_usd": 2.08,
 				"finish": "nonfoil",
 				"set": "tsr",
 				"set_name": "Time Spiral Remastered",
@@ -5442,7 +5442,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 2.0,
+				"price_usd": 2.08,
 				"finish": "nonfoil",
 				"set": "tsr",
 				"set_name": "Time Spiral Remastered",
@@ -5478,7 +5478,7 @@
 					},
 					"image_file": "055396fd-8051-4fb4-8beb-a53abeb0ac10.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/69/vandalblast?utm_source=api",
-					"price_usd": 2.74
+					"price_usd": 2.76
 				},
 				"negative": {
 					"scryfall_id": "64b80c6f-bc13-4038-9944-c9466258eee5",
@@ -5493,7 +5493,7 @@
 					},
 					"image_file": "64b80c6f-bc13-4038-9944-c9466258eee5.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/190/vandalblast?utm_source=api",
-					"price_usd": 3.74
+					"price_usd": 4.05
 				},
 				"banding": {
 					"scryfall_id": "a82b3863-b8cb-407a-af53-1f099a1af98b",
@@ -5512,21 +5512,21 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 2.22,
+				"price_usd": 2.36,
 				"finish": "nonfoil",
-				"set": "msc",
-				"set_name": "Marvel Super Heroes Commander",
-				"collector_number": "168",
-				"scryfall_uri": "https://scryfall.com/card/msc/168/vandalblast",
+				"set": "fic",
+				"set_name": "Final Fantasy Commander",
+				"collector_number": "298",
+				"scryfall_uri": "https://scryfall.com/card/fic/298/vandalblast",
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 2.22,
+				"price_usd": 2.36,
 				"finish": "nonfoil",
-				"set": "msc",
-				"set_name": "Marvel Super Heroes Commander",
-				"collector_number": "168",
-				"scryfall_uri": "https://scryfall.com/card/msc/168/vandalblast",
+				"set": "fic",
+				"set_name": "Final Fantasy Commander",
+				"collector_number": "298",
+				"scryfall_uri": "https://scryfall.com/card/fic/298/vandalblast",
 				"zeta": false
 			}
 		},
@@ -5557,7 +5557,7 @@
 					},
 					"image_file": "459255c3-bc48-406a-a72c-1613f492b6c2.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/70/wheel-of-misfortune?utm_source=api",
-					"price_usd": 2.92
+					"price_usd": 2.91
 				},
 				"negative": {
 					"scryfall_id": "0f23c19d-0a33-421c-bbdf-17f3cc5c8724",
@@ -5591,7 +5591,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 2.92,
+				"price_usd": 2.91,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -5600,7 +5600,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 6.56,
+				"price_usd": 6.49,
 				"finish": "nonfoil",
 				"set": "cmr",
 				"set_name": "Commander Legends",
@@ -5636,7 +5636,7 @@
 					},
 					"image_file": "d3827fdd-89a9-4ec3-92f7-69a5c1cbc622.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/71/birds-of-paradise?utm_source=api",
-					"price_usd": 12.68
+					"price_usd": 13.85
 				},
 				"negative": {
 					"scryfall_id": "ab84ff2c-0fcc-4ab6-9a48-8f2af5c5d360",
@@ -5651,7 +5651,7 @@
 					},
 					"image_file": "ab84ff2c-0fcc-4ab6-9a48-8f2af5c5d360.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/192/birds-of-paradise?utm_source=api",
-					"price_usd": 30.56
+					"price_usd": 32.58
 				},
 				"banding": {
 					"scryfall_id": "a635c33c-651c-4271-aa5d-39c587338c52",
@@ -5670,7 +5670,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 8.96,
+				"price_usd": 9.1,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -5679,7 +5679,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 8.96,
+				"price_usd": 9.1,
 				"finish": "nonfoil",
 				"set": "plst",
 				"set_name": "The List",
@@ -5715,7 +5715,7 @@
 					},
 					"image_file": "36b587ec-5952-4ead-ba17-f63e1c1b0321.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/72/chatterstorm?utm_source=api",
-					"price_usd": 0.51
+					"price_usd": 0.47
 				},
 				"negative": {
 					"scryfall_id": "8ad30784-8859-4d6b-80dc-79b1680101f6",
@@ -5749,7 +5749,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.22,
+				"price_usd": 0.21,
 				"finish": "nonfoil",
 				"set": "mh2",
 				"set_name": "Modern Horizons 2",
@@ -5758,7 +5758,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.22,
+				"price_usd": 0.21,
 				"finish": "nonfoil",
 				"set": "mh2",
 				"set_name": "Modern Horizons 2",
@@ -5794,7 +5794,7 @@
 					},
 					"image_file": "5e59184e-3035-4858-93a2-facce6d76069.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/73/colossal-dreadmaw?utm_source=api",
-					"price_usd": 0.46
+					"price_usd": 0.4
 				},
 				"negative": {
 					"scryfall_id": "bbf42d30-6f6d-45eb-938d-69518096bbb0",
@@ -5873,7 +5873,7 @@
 					},
 					"image_file": "a821a23a-be77-4965-b536-22903039ebe3.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/74/cultivate?utm_source=api",
-					"price_usd": 1.26
+					"price_usd": 1.23
 				},
 				"negative": {
 					"scryfall_id": "dc64eab2-6683-45ba-acc4-70e682228287",
@@ -5888,7 +5888,7 @@
 					},
 					"image_file": "dc64eab2-6683-45ba-acc4-70e682228287.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/195/cultivate?utm_source=api",
-					"price_usd": 2.16
+					"price_usd": 2.13
 				},
 				"banding": {
 					"scryfall_id": "95dac3ad-d104-460d-92f3-fc7fc5950ba0",
@@ -5907,7 +5907,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.39,
+				"price_usd": 0.36,
 				"finish": "nonfoil",
 				"set": "m21",
 				"set_name": "Core Set 2021",
@@ -5916,7 +5916,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.39,
+				"price_usd": 0.36,
 				"finish": "nonfoil",
 				"set": "m21",
 				"set_name": "Core Set 2021",
@@ -5952,7 +5952,7 @@
 					},
 					"image_file": "fafd12fc-a17c-4ec3-a8a9-7da0d8f2b14f.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/75/giant-spider?utm_source=api",
-					"price_usd": 0.32
+					"price_usd": 0.33
 				},
 				"negative": {
 					"scryfall_id": "08d329b7-dbdd-4860-aca2-10562a0cf270",
@@ -6031,7 +6031,7 @@
 					},
 					"image_file": "6c052937-00a3-40ba-9920-9ad13f2f57b0.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/76/gigantosaurus?utm_source=api",
-					"price_usd": 0.64
+					"price_usd": 0.68
 				},
 				"negative": {
 					"scryfall_id": "f17ad77b-6398-4d3d-aa3d-f998c81c5079",
@@ -6110,7 +6110,7 @@
 					},
 					"image_file": "24a5e5fb-d1d4-4f09-9593-f2b25d0dcabf.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/77/grizzly-bears?utm_source=api",
-					"price_usd": 0.46
+					"price_usd": 0.48
 				},
 				"negative": {
 					"scryfall_id": "4a8ed6d3-cf88-4f01-98ff-0a0a0ca157b5",
@@ -6189,7 +6189,7 @@
 					},
 					"image_file": "69e90acc-96c3-4f4b-96cd-e6998c75824d.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/78/hornet-queen?utm_source=api",
-					"price_usd": 0.43
+					"price_usd": 0.4
 				},
 				"negative": {
 					"scryfall_id": "4e8f4f6c-dc34-4573-8596-885f61d4dda2",
@@ -6204,7 +6204,7 @@
 					},
 					"image_file": "4e8f4f6c-dc34-4573-8596-885f61d4dda2.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/199/hornet-queen?utm_source=api",
-					"price_usd": 7.32
+					"price_usd": 6.89
 				},
 				"banding": {
 					"scryfall_id": "8ad6ca9e-727f-4df9-9e8a-5ad173156b4a",
@@ -6219,11 +6219,11 @@
 					},
 					"image_file": "8ad6ca9e-727f-4df9-9e8a-5ad173156b4a.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/320/hornet-queen?utm_source=api",
-					"price_usd": 4.34
+					"price_usd": 4.25
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.22,
+				"price_usd": 0.23,
 				"finish": "nonfoil",
 				"set": "m15",
 				"set_name": "Magic 2015",
@@ -6232,7 +6232,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.22,
+				"price_usd": 0.23,
 				"finish": "nonfoil",
 				"set": "m15",
 				"set_name": "Magic 2015",
@@ -6268,7 +6268,7 @@
 					},
 					"image_file": "5dcfa04e-f750-4846-a78d-7e4b50eda707.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/79/invigorate?utm_source=api",
-					"price_usd": 0.36
+					"price_usd": 0.34
 				},
 				"negative": {
 					"scryfall_id": "afcafdd6-2b32-4983-9de4-700a07eddf2f",
@@ -6426,7 +6426,7 @@
 					},
 					"image_file": "2526a07a-0b92-4e31-81fe-14fb067b5821.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/81/llanowar-elves?utm_source=api",
-					"price_usd": 2.26
+					"price_usd": 2.34
 				},
 				"negative": {
 					"scryfall_id": "97a90e9d-e506-471c-ba47-ec27c8579553",
@@ -6505,7 +6505,7 @@
 					},
 					"image_file": "7dfc26fa-b720-4cca-be86-4b34fa7e3457.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/82/natures-claim?utm_source=api",
-					"price_usd": 0.68
+					"price_usd": 0.67
 				},
 				"negative": {
 					"scryfall_id": "48abec3f-7e7f-45d2-af46-0cacea661967",
@@ -6584,7 +6584,7 @@
 					},
 					"image_file": "2ce6f43a-5267-41bb-b364-c22d45258b97.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/83/ruxa-patient-professor?utm_source=api",
-					"price_usd": 1.13
+					"price_usd": 1.16
 				},
 				"negative": {
 					"scryfall_id": "51a06796-3623-4501-a1f8-e9423f7af6d0",
@@ -6618,7 +6618,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.13,
+				"price_usd": 1.16,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -6627,7 +6627,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 6.45,
+				"price_usd": 6.54,
 				"finish": "nonfoil",
 				"set": "c21",
 				"set_name": "Commander 2021",
@@ -6663,7 +6663,7 @@
 					},
 					"image_file": "e1915e0e-15ae-4fbf-9b8a-b02d41d371cd.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/84/scute-swarm?utm_source=api",
-					"price_usd": 5.16
+					"price_usd": 5.57
 				},
 				"negative": {
 					"scryfall_id": "bdecb3cc-bcb5-48a0-8298-e0de308c21d9",
@@ -6678,7 +6678,7 @@
 					},
 					"image_file": "bdecb3cc-bcb5-48a0-8298-e0de308c21d9.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/205/scute-swarm?utm_source=api",
-					"price_usd": 15.9
+					"price_usd": 15.53
 				},
 				"banding": {
 					"scryfall_id": "7efdfa29-c7a0-4804-ba1f-f9e989e8d2aa",
@@ -6697,21 +6697,21 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 4.21,
+				"price_usd": 4.4,
 				"finish": "nonfoil",
 				"set": "trc",
 				"set_name": "Star Trek Commander",
-				"collector_number": "470",
-				"scryfall_uri": "https://scryfall.com/card/trc/470/scute-swarm",
+				"collector_number": "307",
+				"scryfall_uri": "https://scryfall.com/card/trc/307/scute-swarm",
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 4.21,
+				"price_usd": 4.4,
 				"finish": "nonfoil",
 				"set": "trc",
 				"set_name": "Star Trek Commander",
-				"collector_number": "470",
-				"scryfall_uri": "https://scryfall.com/card/trc/470/scute-swarm",
+				"collector_number": "307",
+				"scryfall_uri": "https://scryfall.com/card/trc/307/scute-swarm",
 				"zeta": false
 			}
 		},
@@ -6742,7 +6742,7 @@
 					},
 					"image_file": "5719035b-930e-4f00-9c33-1c4cd6ba645c.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/85/scythecat-cub?utm_source=api",
-					"price_usd": 30.44
+					"price_usd": 30.41
 				},
 				"negative": {
 					"scryfall_id": "91e804d2-dc55-46da-8964-ae9b8bf2831f",
@@ -6776,7 +6776,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 29.19,
+				"price_usd": 29.08,
 				"finish": "nonfoil",
 				"set": "j25",
 				"set_name": "Foundations Jumpstart",
@@ -6785,7 +6785,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 29.19,
+				"price_usd": 29.08,
 				"finish": "nonfoil",
 				"set": "j25",
 				"set_name": "Foundations Jumpstart",
@@ -6821,7 +6821,7 @@
 					},
 					"image_file": "fcd28411-208e-452b-9b29-0c3981516fe0.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/86/wild-growth?utm_source=api",
-					"price_usd": 1.05
+					"price_usd": 1.09
 				},
 				"negative": {
 					"scryfall_id": "7a868933-f4bd-408d-a5a8-da243a606fcc",
@@ -6836,7 +6836,7 @@
 					},
 					"image_file": "7a868933-f4bd-408d-a5a8-da243a606fcc.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/207/wild-growth?utm_source=api",
-					"price_usd": 7.16
+					"price_usd": 6.99
 				},
 				"banding": {
 					"scryfall_id": "f89f62e5-d1f7-4fd3-afe2-574723c29662",
@@ -6855,7 +6855,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.35,
+				"price_usd": 0.34,
 				"finish": "nonfoil",
 				"set": "4ed",
 				"set_name": "Fourth Edition",
@@ -6864,7 +6864,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.35,
+				"price_usd": 0.34,
 				"finish": "nonfoil",
 				"set": "4ed",
 				"set_name": "Fourth Edition",
@@ -6900,7 +6900,7 @@
 					},
 					"image_file": "41d9f097-e563-439a-8460-15604636d121.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/87/wild-nacatl?utm_source=api",
-					"price_usd": 3.25
+					"price_usd": 3.31
 				},
 				"negative": {
 					"scryfall_id": "de2bfc08-4dbb-40d3-9f58-722709bdcff4",
@@ -6980,7 +6980,7 @@
 					},
 					"image_file": "df0cc01f-356e-4645-96d6-e730e2d23482.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/88/baleful-strix?utm_source=api",
-					"price_usd": 11.86
+					"price_usd": 12.1
 				},
 				"negative": {
 					"scryfall_id": "175de57f-80d7-4434-878d-253966bc84f2",
@@ -6995,7 +6995,7 @@
 					},
 					"image_file": "175de57f-80d7-4434-878d-253966bc84f2.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/209/baleful-strix?utm_source=api",
-					"price_usd": 14.49
+					"price_usd": 16.29
 				},
 				"banding": {
 					"scryfall_id": "3a27eb18-8704-4e91-828a-e8b07190e94a",
@@ -7014,7 +7014,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 4.56,
+				"price_usd": 4.35,
 				"finish": "nonfoil",
 				"set": "fic",
 				"set_name": "Final Fantasy Commander",
@@ -7023,7 +7023,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 4.56,
+				"price_usd": 4.35,
 				"finish": "nonfoil",
 				"set": "fic",
 				"set_name": "Final Fantasy Commander",
@@ -7060,7 +7060,7 @@
 					},
 					"image_file": "4ad9013a-a7b6-43b9-9c80-8d7fb5f094fa.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/89/dueling-grounds?utm_source=api",
-					"price_usd": 1.23
+					"price_usd": 1.22
 				},
 				"negative": {
 					"scryfall_id": "f50f5930-8932-473d-a959-20e5a8622372",
@@ -7075,7 +7075,7 @@
 					},
 					"image_file": "f50f5930-8932-473d-a959-20e5a8622372.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/210/dueling-grounds?utm_source=api",
-					"price_usd": 4.49
+					"price_usd": 4.42
 				},
 				"banding": {
 					"scryfall_id": "e42f1908-6a87-49de-b318-6d37b362fe76",
@@ -7094,7 +7094,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.23,
+				"price_usd": 1.22,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -7143,7 +7143,7 @@
 					},
 					"image_file": "baab7523-9d31-48da-8ed0-cb2232945b19.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/90/garth-one-eye?utm_source=api",
-					"price_usd": 0.51
+					"price_usd": 0.54
 				},
 				"negative": {
 					"scryfall_id": "a74e9143-a2ca-4ae1-8417-e9bff63420cc",
@@ -7158,7 +7158,7 @@
 					},
 					"image_file": "a74e9143-a2ca-4ae1-8417-e9bff63420cc.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/211/garth-one-eye?utm_source=api",
-					"price_usd": 6.31
+					"price_usd": 6.23
 				},
 				"banding": {
 					"scryfall_id": "80fc6d97-4c28-4789-93dc-9eae07a6276e",
@@ -7223,7 +7223,7 @@
 					},
 					"image_file": "e271fd6a-1a18-4c23-8797-32759aae9ed1.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/91/the-jolly-balloon-man?utm_source=api",
-					"price_usd": 1.8
+					"price_usd": 1.81
 				},
 				"negative": {
 					"scryfall_id": "86e39ad3-d029-42a1-8ad3-c144b1655879",
@@ -7238,7 +7238,7 @@
 					},
 					"image_file": "86e39ad3-d029-42a1-8ad3-c144b1655879.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/212/the-jolly-balloon-man?utm_source=api",
-					"price_usd": 14.91
+					"price_usd": 15.05
 				},
 				"banding": {
 					"scryfall_id": "758eefba-ff86-4f2f-9764-3a4a491d8af2",
@@ -7253,7 +7253,7 @@
 					},
 					"image_file": "758eefba-ff86-4f2f-9764-3a4a491d8af2.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/333/the-jolly-balloon-man?utm_source=api",
-					"price_usd": 61.43
+					"price_usd": 62.6
 				}
 			},
 			"cheapest": {
@@ -7304,7 +7304,7 @@
 					},
 					"image_file": "20cc082d-a9ff-48c9-94b6-5bd2761f38cc.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/92/obeka-brute-chronologist?utm_source=api",
-					"price_usd": 0.56
+					"price_usd": 0.48
 				},
 				"negative": {
 					"scryfall_id": "2b585ed9-68cf-4148-a3e6-263383fd14b3",
@@ -7319,7 +7319,7 @@
 					},
 					"image_file": "2b585ed9-68cf-4148-a3e6-263383fd14b3.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/213/obeka-brute-chronologist?utm_source=api",
-					"price_usd": 6.03
+					"price_usd": 6.1
 				},
 				"banding": {
 					"scryfall_id": "944f996d-4861-4787-9a01-910d9e0036e9",
@@ -7400,7 +7400,7 @@
 					},
 					"image_file": "2244a4f6-7bd0-4864-b9c2-96e48bc0fcbf.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/214/raffine-scheming-seer?utm_source=api",
-					"price_usd": 11.84
+					"price_usd": 11.74
 				},
 				"banding": {
 					"scryfall_id": "fd678200-aeda-4874-b59a-e0d15ba373a6",
@@ -7462,7 +7462,7 @@
 					},
 					"image_file": "93ad8d8c-afaf-4525-907c-2521aebcd7da.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/94/arcane-signet?utm_source=api",
-					"price_usd": 8.71
+					"price_usd": 9.04
 				},
 				"negative": {
 					"scryfall_id": "6f538fa8-0eb2-4cbb-a456-85c01d19573a",
@@ -7477,7 +7477,7 @@
 					},
 					"image_file": "6f538fa8-0eb2-4cbb-a456-85c01d19573a.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/215/arcane-signet?utm_source=api",
-					"price_usd": 16.52
+					"price_usd": 17.06
 				},
 				"banding": {
 					"scryfall_id": "c53b4a4c-02db-4442-8657-e8f28b7bf943",
@@ -7496,7 +7496,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.35,
+				"price_usd": 0.29,
 				"finish": "nonfoil",
 				"set": "fdc",
 				"set_name": "Foundations Commander",
@@ -7505,7 +7505,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.35,
+				"price_usd": 0.29,
 				"finish": "nonfoil",
 				"set": "fdc",
 				"set_name": "Foundations Commander",
@@ -7539,7 +7539,7 @@
 					},
 					"image_file": "4e884b12-cd29-46bd-b921-9dc5b0ee2bf5.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/95/ashnods-altar?utm_source=api",
-					"price_usd": 13.28
+					"price_usd": 13.69
 				},
 				"negative": {
 					"scryfall_id": "be869baa-cd03-4bfa-943d-f23c83ad2316",
@@ -7554,7 +7554,7 @@
 					},
 					"image_file": "be869baa-cd03-4bfa-943d-f23c83ad2316.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/216/ashnods-altar?utm_source=api",
-					"price_usd": 45.55
+					"price_usd": 46.26
 				},
 				"banding": {
 					"scryfall_id": "4198d26e-6566-4023-b87b-ee810440b414",
@@ -7616,7 +7616,7 @@
 					},
 					"image_file": "a15d231e-afa3-47d3-972e-7d4faed0db58.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/96/chromatic-lantern?utm_source=api",
-					"price_usd": 1.52
+					"price_usd": 1.56
 				},
 				"negative": {
 					"scryfall_id": "6f864371-658a-4011-a022-c20e896e7e2c",
@@ -7650,7 +7650,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.59,
+				"price_usd": 0.6,
 				"finish": "nonfoil",
 				"set": "frc",
 				"set_name": "Reality Fracture Commander",
@@ -7659,7 +7659,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.59,
+				"price_usd": 0.6,
 				"finish": "nonfoil",
 				"set": "frc",
 				"set_name": "Reality Fracture Commander",
@@ -7693,7 +7693,7 @@
 					},
 					"image_file": "ee056dbf-7f3a-47dd-b6b6-7938eb8ec5b6.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/97/chromatic-orrery?utm_source=api",
-					"price_usd": 30.47
+					"price_usd": 30.66
 				},
 				"negative": {
 					"scryfall_id": "ba1076da-a7d4-48af-9c97-e688c95c3423",
@@ -7708,7 +7708,7 @@
 					},
 					"image_file": "ba1076da-a7d4-48af-9c97-e688c95c3423.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/218/chromatic-orrery?utm_source=api",
-					"price_usd": 46.44
+					"price_usd": 45.59
 				},
 				"banding": {
 					"scryfall_id": "70219b22-5bda-481d-9858-0a69ff556416",
@@ -7727,7 +7727,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 30.47,
+				"price_usd": 30.66,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -7736,7 +7736,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 34.11,
+				"price_usd": 32.77,
 				"finish": "nonfoil",
 				"set": "m21",
 				"set_name": "Core Set 2021",
@@ -7770,7 +7770,7 @@
 					},
 					"image_file": "e805bbad-a54e-4c13-9ce2-d9852a632f8c.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/98/chrome-mox?utm_source=api",
-					"price_usd": 156.34
+					"price_usd": 156.59
 				},
 				"negative": {
 					"scryfall_id": "5825a879-750a-4b1e-8066-20605a468eb0",
@@ -7847,7 +7847,7 @@
 					},
 					"image_file": "e8aa352c-befb-43a7-9a00-5f50aa85a2e2.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/99/cloud-key?utm_source=api",
-					"price_usd": 1.67
+					"price_usd": 1.74
 				},
 				"negative": {
 					"scryfall_id": "aaf6b2a2-0aca-4d97-9ef4-9241c284cd8a",
@@ -7862,7 +7862,7 @@
 					},
 					"image_file": "aaf6b2a2-0aca-4d97-9ef4-9241c284cd8a.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/220/cloud-key?utm_source=api",
-					"price_usd": 6.29
+					"price_usd": 6.01
 				},
 				"banding": {
 					"scryfall_id": "7a962851-80a3-44c2-a4a1-5bfa54d0069e",
@@ -7881,7 +7881,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.67,
+				"price_usd": 1.74,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -7890,7 +7890,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 2.62,
+				"price_usd": 3.03,
 				"finish": "nonfoil",
 				"set": "eoc",
 				"set_name": "Edge of Eternities Commander",
@@ -7924,7 +7924,7 @@
 					},
 					"image_file": "496d2bd9-163c-4baa-bd86-d64a3691ecef.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/100/clown-car?utm_source=api",
-					"price_usd": 3.15
+					"price_usd": 3.05
 				},
 				"negative": {
 					"scryfall_id": "85597d3b-9ca6-4179-9631-631456d6ec8a",
@@ -7958,7 +7958,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 3.15,
+				"price_usd": 3.05,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -8001,7 +8001,7 @@
 					},
 					"image_file": "b3829399-e48f-45c9-bdef-2960164aba68.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/101/copper-tablet?utm_source=api",
-					"price_usd": 29.33
+					"price_usd": 30.19
 				},
 				"negative": {
 					"scryfall_id": "6e6deb98-809d-4d2d-846c-d17d39b8865c",
@@ -8035,7 +8035,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 29.33,
+				"price_usd": 30.19,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -8078,7 +8078,7 @@
 					},
 					"image_file": "f201924f-c491-4935-a21c-fe1cc7a46c94.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/102/darksteel-monolith?utm_source=api",
-					"price_usd": 11.78
+					"price_usd": 12.07
 				},
 				"negative": {
 					"scryfall_id": "17379220-f223-4d2f-80ed-27c9794c3b92",
@@ -8112,7 +8112,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 11.78,
+				"price_usd": 12.07,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -8121,7 +8121,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 23.61,
+				"price_usd": 23.66,
 				"finish": "nonfoil",
 				"set": "cmm",
 				"set_name": "Commander Masters",
@@ -8155,7 +8155,7 @@
 					},
 					"image_file": "9be9bf94-bb81-49a6-8e87-288be5aafd40.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/103/eternity-vessel?utm_source=api",
-					"price_usd": 6.22
+					"price_usd": 6.5
 				},
 				"negative": {
 					"scryfall_id": "a8201a6e-1573-4c06-8cb8-5b9583a9af65",
@@ -8189,7 +8189,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 6.22,
+				"price_usd": 6.5,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -8232,7 +8232,7 @@
 					},
 					"image_file": "4e99bec8-de40-4fdd-8e57-0f0fd0b6c526.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/104/foundry-inspector?utm_source=api",
-					"price_usd": 1.3
+					"price_usd": 1.41
 				},
 				"negative": {
 					"scryfall_id": "acd2b8b8-6c78-42e2-a03f-dcbf6b3025f3",
@@ -8266,21 +8266,21 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.31,
+				"price_usd": 0.32,
 				"finish": "nonfoil",
-				"set": "cmr",
-				"set_name": "Commander Legends",
-				"collector_number": "310",
-				"scryfall_uri": "https://scryfall.com/card/cmr/310/foundry-inspector",
+				"set": "cmm",
+				"set_name": "Commander Masters",
+				"collector_number": "385",
+				"scryfall_uri": "https://scryfall.com/card/cmm/385/foundry-inspector",
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.31,
+				"price_usd": 0.32,
 				"finish": "nonfoil",
-				"set": "cmr",
-				"set_name": "Commander Legends",
-				"collector_number": "310",
-				"scryfall_uri": "https://scryfall.com/card/cmr/310/foundry-inspector",
+				"set": "cmm",
+				"set_name": "Commander Masters",
+				"collector_number": "385",
+				"scryfall_uri": "https://scryfall.com/card/cmm/385/foundry-inspector",
 				"zeta": false
 			}
 		},
@@ -8309,7 +8309,7 @@
 					},
 					"image_file": "29d1770b-f0f2-445e-8683-fca0aa235159.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/105/jesters-cap?utm_source=api",
-					"price_usd": 0.91
+					"price_usd": 0.89
 				},
 				"negative": {
 					"scryfall_id": "42a2d6a0-f53d-4ba3-b9da-e354686c6d1a",
@@ -8386,7 +8386,7 @@
 					},
 					"image_file": "797655c9-9e58-4308-b6b8-3d8a3434d0cd.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/106/manifold-key?utm_source=api",
-					"price_usd": 1.45
+					"price_usd": 1.44
 				},
 				"negative": {
 					"scryfall_id": "5e4822f5-9c85-4936-9c80-5c0c10cb58af",
@@ -8420,21 +8420,21 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 1.18,
+				"price_usd": 1.15,
 				"finish": "nonfoil",
-				"set": "plst",
-				"set_name": "The List",
-				"collector_number": "M20-230",
-				"scryfall_uri": "https://scryfall.com/card/plst/M20-230/manifold-key",
+				"set": "clb",
+				"set_name": "Commander Legends: Battle for Baldur's Gate",
+				"collector_number": "319",
+				"scryfall_uri": "https://scryfall.com/card/clb/319/manifold-key",
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 1.18,
+				"price_usd": 1.15,
 				"finish": "nonfoil",
-				"set": "plst",
-				"set_name": "The List",
-				"collector_number": "M20-230",
-				"scryfall_uri": "https://scryfall.com/card/plst/M20-230/manifold-key",
+				"set": "clb",
+				"set_name": "Commander Legends: Battle for Baldur's Gate",
+				"collector_number": "319",
+				"scryfall_uri": "https://scryfall.com/card/clb/319/manifold-key",
 				"zeta": false
 			}
 		},
@@ -8463,7 +8463,7 @@
 					},
 					"image_file": "1469e9f9-0ac6-40d4-ab3d-ae9cb298aa1b.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/107/mox-tantalite?utm_source=api",
-					"price_usd": 7.84
+					"price_usd": 7.89
 				},
 				"negative": {
 					"scryfall_id": "4a4d5765-9b1e-421b-84d8-63c50e6f80a4",
@@ -8478,7 +8478,7 @@
 					},
 					"image_file": "4a4d5765-9b1e-421b-84d8-63c50e6f80a4.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/228/mox-tantalite?utm_source=api",
-					"price_usd": 27.12
+					"price_usd": 26.59
 				},
 				"banding": {
 					"scryfall_id": "85990830-0e40-4fe3-8e9b-ff8fd1a2cdc6",
@@ -8497,7 +8497,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 7.84,
+				"price_usd": 7.89,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -8506,7 +8506,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 9.47,
+				"price_usd": 9.44,
 				"finish": "nonfoil",
 				"set": "mh1",
 				"set_name": "Modern Horizons",
@@ -8540,7 +8540,7 @@
 					},
 					"image_file": "6a09d0e5-55da-4dbc-aa08-d2cede3a3438.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/108/mycosynth-golem?utm_source=api",
-					"price_usd": 22.23
+					"price_usd": 22.74
 				},
 				"negative": {
 					"scryfall_id": "860fe5bd-e83d-4d54-9459-12eb6171be6b",
@@ -8570,11 +8570,11 @@
 					},
 					"image_file": "9b3b9863-0268-40cb-ba52-d516445ab3f2.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/350/mycosynth-golem?utm_source=api",
-					"price_usd": 34.6
+					"price_usd": 34.27
 				}
 			},
 			"cheapest": {
-				"price_usd": 22.23,
+				"price_usd": 22.74,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -8617,7 +8617,7 @@
 					},
 					"image_file": "2ec13f4c-41e4-4297-8c2b-158bbb107671.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/109/ornithopter?utm_source=api",
-					"price_usd": 1.12
+					"price_usd": 1.14
 				},
 				"negative": {
 					"scryfall_id": "b370b2cb-4c1c-4fa1-a7b2-a650e15fde87",
@@ -8653,19 +8653,19 @@
 			"cheapest": {
 				"price_usd": 0.29,
 				"finish": "nonfoil",
-				"set": "m15",
-				"set_name": "Magic 2015",
-				"collector_number": "223",
-				"scryfall_uri": "https://scryfall.com/card/m15/223/ornithopter",
+				"set": "dmr",
+				"set_name": "Dominaria Remastered",
+				"collector_number": "386",
+				"scryfall_uri": "https://scryfall.com/card/dmr/386/ornithopter",
 				"zeta": false
 			},
 			"cheapest_other": {
 				"price_usd": 0.29,
 				"finish": "nonfoil",
-				"set": "m15",
-				"set_name": "Magic 2015",
-				"collector_number": "223",
-				"scryfall_uri": "https://scryfall.com/card/m15/223/ornithopter",
+				"set": "dmr",
+				"set_name": "Dominaria Remastered",
+				"collector_number": "386",
+				"scryfall_uri": "https://scryfall.com/card/dmr/386/ornithopter",
 				"zeta": false
 			}
 		},
@@ -8694,7 +8694,7 @@
 					},
 					"image_file": "83769ac7-fbee-4848-8dda-1a97eaf1f071.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/110/panoptic-mirror?utm_source=api",
-					"price_usd": 13.24
+					"price_usd": 13.35
 				},
 				"negative": {
 					"scryfall_id": "84f53dba-7287-48d3-a7e8-905ef928c3ef",
@@ -8728,7 +8728,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 13.24,
+				"price_usd": 13.35,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -8771,7 +8771,7 @@
 					},
 					"image_file": "c4d1d0f1-4866-4aed-9f76-327be8537289.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/111/rogues-gloves?utm_source=api",
-					"price_usd": 0.55
+					"price_usd": 0.56
 				},
 				"negative": {
 					"scryfall_id": "9d0d649d-0e58-47cc-a4df-8699054515df",
@@ -8848,7 +8848,7 @@
 					},
 					"image_file": "dee8a5b3-402c-4eeb-a11f-09a1ecc43b51.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/112/senseis-divining-top?utm_source=api",
-					"price_usd": 34.24
+					"price_usd": 35.14
 				},
 				"negative": {
 					"scryfall_id": "9e34da09-f572-4b9b-aca2-7fb09bb77f24",
@@ -8863,7 +8863,7 @@
 					},
 					"image_file": "9e34da09-f572-4b9b-aca2-7fb09bb77f24.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/233/senseis-divining-top?utm_source=api",
-					"price_usd": 66.06
+					"price_usd": 65.03
 				},
 				"banding": {
 					"scryfall_id": "a7a1265d-7cc9-4326-8f57-e1413eb4a99b",
@@ -8878,11 +8878,11 @@
 					},
 					"image_file": "a7a1265d-7cc9-4326-8f57-e1413eb4a99b.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/354/senseis-divining-top?utm_source=api",
-					"price_usd": 54.08
+					"price_usd": 62.37
 				}
 			},
 			"cheapest": {
-				"price_usd": 30.89,
+				"price_usd": 30.55,
 				"finish": "nonfoil",
 				"set": "mb2",
 				"set_name": "Mystery Booster 2",
@@ -8891,7 +8891,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 30.89,
+				"price_usd": 30.55,
 				"finish": "nonfoil",
 				"set": "mb2",
 				"set_name": "Mystery Booster 2",
@@ -8925,7 +8925,7 @@
 					},
 					"image_file": "5c06cf8d-cade-4b94-bc8e-11a5fca29bf5.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/113/skullclamp?utm_source=api",
-					"price_usd": 7.04
+					"price_usd": 7.26
 				},
 				"negative": {
 					"scryfall_id": "70f67886-4b98-48c1-a14e-722ec65b5773",
@@ -8940,7 +8940,7 @@
 					},
 					"image_file": "70f67886-4b98-48c1-a14e-722ec65b5773.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/234/skullclamp?utm_source=api",
-					"price_usd": 32.02
+					"price_usd": 31.5
 				},
 				"banding": {
 					"scryfall_id": "fdc00535-3a82-4616-a81c-a255322f9808",
@@ -8959,21 +8959,21 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 4.62,
+				"price_usd": 4.56,
 				"finish": "nonfoil",
-				"set": "fic",
-				"set_name": "Final Fantasy Commander",
-				"collector_number": "355",
-				"scryfall_uri": "https://scryfall.com/card/fic/355/skullclamp",
+				"set": "trc",
+				"set_name": "Star Trek Commander",
+				"collector_number": "498",
+				"scryfall_uri": "https://scryfall.com/card/trc/498/skullclamp",
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 4.62,
+				"price_usd": 4.56,
 				"finish": "nonfoil",
-				"set": "fic",
-				"set_name": "Final Fantasy Commander",
-				"collector_number": "355",
-				"scryfall_uri": "https://scryfall.com/card/fic/355/skullclamp",
+				"set": "trc",
+				"set_name": "Star Trek Commander",
+				"collector_number": "498",
+				"scryfall_uri": "https://scryfall.com/card/trc/498/skullclamp",
 				"zeta": false
 			}
 		},
@@ -9002,7 +9002,7 @@
 					},
 					"image_file": "0ab38fe7-1929-44f6-b4ce-ce8cfacbfb76.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/114/sol-ring?utm_source=api",
-					"price_usd": 10.47
+					"price_usd": 10.61
 				},
 				"negative": {
 					"scryfall_id": "47466c75-726e-46a8-9a5c-b94dbe5b2f9a",
@@ -9038,19 +9038,19 @@
 			"cheapest": {
 				"price_usd": 1.2,
 				"finish": "nonfoil",
-				"set": "fic",
-				"set_name": "Final Fantasy Commander",
-				"collector_number": "358",
-				"scryfall_uri": "https://scryfall.com/card/fic/358/sol-ring",
+				"set": "fdc",
+				"set_name": "Foundations Commander",
+				"collector_number": "286",
+				"scryfall_uri": "https://scryfall.com/card/fdc/286/sol-ring",
 				"zeta": false
 			},
 			"cheapest_other": {
 				"price_usd": 1.2,
 				"finish": "nonfoil",
-				"set": "fic",
-				"set_name": "Final Fantasy Commander",
-				"collector_number": "358",
-				"scryfall_uri": "https://scryfall.com/card/fic/358/sol-ring",
+				"set": "fdc",
+				"set_name": "Foundations Commander",
+				"collector_number": "286",
+				"scryfall_uri": "https://scryfall.com/card/fdc/286/sol-ring",
 				"zeta": false
 			}
 		},
@@ -9079,7 +9079,7 @@
 					},
 					"image_file": "a177be38-d854-4079-b863-a53c0c286254.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/115/soul-guide-lantern?utm_source=api",
-					"price_usd": 1.32
+					"price_usd": 1.4
 				},
 				"negative": {
 					"scryfall_id": "beda68cf-4827-4174-9b36-7679481646cc",
@@ -9094,7 +9094,7 @@
 					},
 					"image_file": "beda68cf-4827-4174-9b36-7679481646cc.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/236/soul-guide-lantern?utm_source=api",
-					"price_usd": 7.43
+					"price_usd": 7.72
 				},
 				"banding": {
 					"scryfall_id": "7193d154-a4a6-480f-b9f5-bdd321823567",
@@ -9113,7 +9113,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.19,
+				"price_usd": 0.18,
 				"finish": "nonfoil",
 				"set": "thb",
 				"set_name": "Theros Beyond Death",
@@ -9122,7 +9122,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.19,
+				"price_usd": 0.18,
 				"finish": "nonfoil",
 				"set": "thb",
 				"set_name": "Theros Beyond Death",
@@ -9156,7 +9156,7 @@
 					},
 					"image_file": "911bf6be-8355-4774-b382-e1a33cd91a4d.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/116/thought-vessel?utm_source=api",
-					"price_usd": 2.61
+					"price_usd": 2.69
 				},
 				"negative": {
 					"scryfall_id": "62575555-2498-4ed5-bda6-c0a64ebc0eae",
@@ -9190,21 +9190,21 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 2.09,
+				"price_usd": 2.02,
 				"finish": "nonfoil",
-				"set": "trc",
-				"set_name": "Star Trek Commander",
-				"collector_number": "509",
-				"scryfall_uri": "https://scryfall.com/card/trc/509/thought-vessel",
+				"set": "pip",
+				"set_name": "Fallout",
+				"collector_number": "251",
+				"scryfall_uri": "https://scryfall.com/card/pip/251/thought-vessel",
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 2.09,
+				"price_usd": 2.02,
 				"finish": "nonfoil",
-				"set": "trc",
-				"set_name": "Star Trek Commander",
-				"collector_number": "509",
-				"scryfall_uri": "https://scryfall.com/card/trc/509/thought-vessel",
+				"set": "pip",
+				"set_name": "Fallout",
+				"collector_number": "251",
+				"scryfall_uri": "https://scryfall.com/card/pip/251/thought-vessel",
 				"zeta": false
 			}
 		},
@@ -9233,7 +9233,7 @@
 					},
 					"image_file": "fd128266-9260-4dfd-84e5-1627e27a5b0d.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/117/ward-of-bones?utm_source=api",
-					"price_usd": 10.71
+					"price_usd": 11.54
 				},
 				"negative": {
 					"scryfall_id": "a808f180-7e04-4ee4-a670-cae8c7e568ce",
@@ -9267,7 +9267,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 10.71,
+				"price_usd": 11.54,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -9310,7 +9310,7 @@
 					},
 					"image_file": "7ada3564-2d74-465b-a51d-7b0f7023c0ad.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/118/command-tower?utm_source=api",
-					"price_usd": 7.25
+					"price_usd": 7.54
 				},
 				"negative": {
 					"scryfall_id": "e4acb633-65a4-4bab-a9be-eaaa75d89db6",
@@ -9344,7 +9344,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 0.15,
+				"price_usd": 0.16,
 				"finish": "nonfoil",
 				"set": "soc",
 				"set_name": "Secrets of Strixhaven Commander",
@@ -9353,7 +9353,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 0.15,
+				"price_usd": 0.16,
 				"finish": "nonfoil",
 				"set": "soc",
 				"set_name": "Secrets of Strixhaven Commander",
@@ -9387,7 +9387,7 @@
 					},
 					"image_file": "7cc24cab-157e-4487-9f6d-264e00ef5de4.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/119/oboro-palace-in-the-clouds?utm_source=api",
-					"price_usd": 9.36
+					"price_usd": 9.46
 				},
 				"negative": {
 					"scryfall_id": "f342594b-38d0-4d8b-b624-52647317851f",
@@ -9421,7 +9421,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 9.36,
+				"price_usd": 9.46,
 				"finish": "nonfoil",
 				"set": "slz",
 				"set_name": "The Zeta Set",
@@ -9430,7 +9430,7 @@
 				"zeta": true
 			},
 			"cheapest_other": {
-				"price_usd": 17.29,
+				"price_usd": 17.44,
 				"finish": "foil",
 				"set": "ltc",
 				"set_name": "Tales of Middle-earth Commander",
@@ -9464,7 +9464,7 @@
 					},
 					"image_file": "33f6d7bd-9fe1-4656-9176-bfc77dabfe20.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/120/reliquary-tower?utm_source=api",
-					"price_usd": 4.7
+					"price_usd": 4.77
 				},
 				"negative": {
 					"scryfall_id": "c5437b67-8ac2-4f19-b07d-249c3ee20a1f",
@@ -9494,7 +9494,7 @@
 					},
 					"image_file": "c39aa624-69ef-401d-a84a-f0101a86aee5.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/362/reliquary-tower?utm_source=api",
-					"price_usd": 13.81
+					"price_usd": 13.78
 				}
 			},
 			"cheapest": {
@@ -9541,7 +9541,7 @@
 					},
 					"image_file": "031c71f7-37a7-4b64-ac18-01f587525df1.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/121/urborg-tomb-of-yawgmoth?utm_source=api",
-					"price_usd": 74.52
+					"price_usd": 75.82
 				},
 				"negative": {
 					"scryfall_id": "0aaa9d78-c499-433f-98a2-e716c43eacb3",
@@ -9556,7 +9556,7 @@
 					},
 					"image_file": "0aaa9d78-c499-433f-98a2-e716c43eacb3.png",
 					"scryfall_uri": "https://scryfall.com/card/slz/242/urborg-tomb-of-yawgmoth?utm_source=api",
-					"price_usd": 204.07
+					"price_usd": 203.75
 				},
 				"banding": {
 					"scryfall_id": "47dbb29c-b905-4392-8029-cb5d94d77228",
@@ -9575,7 +9575,7 @@
 				}
 			},
 			"cheapest": {
-				"price_usd": 53.59,
+				"price_usd": 54.28,
 				"finish": "nonfoil",
 				"set": "m15",
 				"set_name": "Magic 2015",
@@ -9584,7 +9584,7 @@
 				"zeta": false
 			},
 			"cheapest_other": {
-				"price_usd": 53.59,
+				"price_usd": 54.28,
 				"finish": "nonfoil",
 				"set": "m15",
 				"set_name": "Magic 2015",
@@ -9594,6 +9594,6 @@
 			}
 		}
 	],
-	"prices_updated_at": "2026-12-11T07:39:24+00:00",
+	"prices_updated_at": "2026-12-12T07:45:10+00:00",
 	"price_source": "Scryfall (TCGplayer market, USD). printings.*.price_usd is that exact Zeta printing; cheapest is the lowest price in any finish across tournament-legal paper printings, Zeta's included; cheapest_other excludes Zeta."
 }
